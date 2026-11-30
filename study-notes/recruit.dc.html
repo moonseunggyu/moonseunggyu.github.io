@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&amp;family=Gowun+Dodum&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
 <style>
-@font-face{font-family:'NanumSquareRound';src:url('./assets/c5df95e4cffafdf6b4f721b31336730c.woff2') format('woff2');font-weight:100 799;font-display:swap}@font-face{font-family:'NanumSquareRound';src:url('./assets/6d0ca818852fb3df00dba28c6f0630f8.woff2') format('woff2');font-weight:800 900;font-display:swap}
+@font-face{font-family:'NanumSquareRound';src:url('./assets/f954351586135b3b90d5e6c8349fcab3.woff2') format('woff2');font-weight:300;font-display:swap}@font-face{font-family:'NanumSquareRound';src:url('./assets/58c4b65eb54a38a5e9740502dd698688.woff2') format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'NanumSquareRound';src:url('./assets/c5df95e4cffafdf6b4f721b31336730c.woff2') format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'NanumSquareRound';src:url('./assets/6d0ca818852fb3df00dba28c6f0630f8.woff2') format('woff2');font-weight:800;font-display:swap}
+html{scroll-behavior:smooth}.gnb{position:sticky;top:0;z-index:300;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #E3EEF6}.gnbNav{display:flex;gap:4px}.gnbP{text-decoration:none;color:#2C4563;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}.gnbP:hover,.gnbP.on{background:#E6F4FC;color:#0A64C8}
 body{margin:0;background:#FFFFFF}
 a{color:#0A64C8}a:hover{color:#08498F}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -60,10 +61,10 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 <div style="font-family: 'Noto Sans KR', sans-serif; color: #10233F; background: #FFFFFF; min-width: 0; overflow-x: clip">
 
 <!-- 상단 바 -->
-<div style="background: #FFFFFF; border-bottom: 1px solid #E3EEF6">
-<div style="max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
-<img src="./assets/ea1b46c65e2f1892252bb26dcd05dd07.svg" alt="EBS 자기주도학습센터" style="height: 22px; width: auto">
-<span style="font-size: 13px; font-weight: 700; color: #0A64C8; background: #E6F4FC; padding: 6px 12px; border-radius: 999px">학습노트 우수작 특집</span>
+<div class="gnb">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#" aria-label="맨 위로" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; color: #10233F"><img src="./assets/ed293959bb1a29cfc076c06b08975b20.svg" alt="EBS" style="height: 36px; width: 36px; flex: none"><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 800; font-size: 18px; line-height: 1.2; white-space: nowrap">나만의 학습노트 공모전</span><span style="font-size: 12px; font-weight: 500; color: #2C4563; white-space: nowrap">EBS 자기주도학습센터</span></span></a>
+<nav class="gnbNav deskOnly" aria-label="페이지 메뉴"><a class="{{gA}}" href="#about" onClick="{{goA}}" aria-current="{{cA}}">공모 안내</a><a class="{{gJ}}" href="#judge" onClick="{{goJ}}" aria-current="{{cJ}}">심사 기준</a><a class="{{gR}}" href="#archive" onClick="{{goR}}" aria-current="{{cR}}">수상 노트</a><a class="{{gN}}" href="#apply" onClick="{{goN}}" aria-current="{{cN}}">신청하기</a></nav>
 </div>
 </div>
 
@@ -76,7 +77,7 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 <span style="display: block; transform: rotate(-10deg) scaleX(-1); margin: -10px 0 -4px"><img class="bob" src="./assets/d2b19f921cd756db8a28ebd017bf79fe.png" alt="" style="display: block; width: 60px; height: auto"></span>
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #D23F25; background: #FFFFFF; border: 2px solid #E94E33; padding: 6px 14px; border-radius: 999px">모집 기간 2026. 9. 14. ~ 10. 30.</span>
 </div>
-<h1 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(40px, 6.4vw, 78px); line-height: 1.12; letter-spacing: -0.5px; color: #10233F; text-wrap: balance">나만의 학습노트<br><span class="{{markCls}}" style="background-image: linear-gradient(#FFE066, #FFE066); background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 40%; padding: 0 6px">우수학생 도전!</span></h1>
+<h1 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(40px, 6.4vw, 78px); line-height: 1.12; letter-spacing: -0.5px; color: #10233F; text-wrap: balance">나만의 학습노트<br><span class="{{markCls}}" style="background-image: linear-gradient(#FFE066, #FFE066); background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 40%; padding: 0 6px">우수학생 도전!</span></h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #2C4563; max-width: 620px">내 노트도 우수작이 될 수 있어요! 나만의 공부법이 담긴 학습노트를 찍어 올리고<br>학습노트 우수학생에 도전해 보세요.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
 <a href="#join" style="text-decoration: none; background: #0A64C8; color: #FFFFFF; font-weight: 700; font-size: 16px; padding: 15px 24px; border-radius: 14px; box-shadow: 0 4px 0 #08498F">공모전 참여하기</a>
@@ -147,31 +148,31 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 </div>
 
 <!-- 왜 참여해야 할까 -->
-<div style="max-width: 1200px; margin: 0 auto; padding: 56px 20px 24px; padding-top: 80px">
+<div id="about" style="scroll-margin-top: 64px; max-width: 1200px; margin: 0 auto; padding: 56px 20px 24px; padding-top: 80px">
 <span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">왜 참여해야 할까?</span>
-<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px)">학습노트 공모전, 이래서 해 볼 만해요</h2>
+<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px)">학습노트 공모전, 이래서 해 볼 만해요</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
 <div style="background: #E6F4FC; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 236px; overflow: hidden">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #0A64C8">01</span>
-<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3">정리하면<br>공부가 쉬워져요</h3>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #0A64C8">01</span>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.3">정리하면<br>공부가 쉬워져요</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #2C4563">그림으로 정리하니 외우던 개념이 쉽게 이해돼요.</p>
 <img class="wig" src="./assets/a736c7afbafcc9b96013b23ef07ee0b5.png" alt="" style="position: absolute; right: -1px; bottom: -8px; height: 120px; opacity: .95">
 </div>
 <div style="background: #E6F7EF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 236px; overflow: hidden">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #0A64C8">02</span>
-<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3">성적도<br>쑥쑥 올라가요</h3>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #0A64C8">02</span>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.3">성적도<br>쑥쑥 올라가요</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #2C4563">꾸준히 쓴 친구는 모의고사 2~3등급이 올랐어요.</p>
 <img class="wig" src="./assets/3c94afc1ec1aa632515691718f881023.png" alt="" style="position: absolute; right: -6px; bottom: -9px; height: 128px; width: auto; opacity: .95">
 </div>
 <div style="background: #FFF6D6; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 236px; overflow: hidden">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #0A64C8">03</span>
-<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3">내게 맞는<br>공부법을 찾아요</h3>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #0A64C8">03</span>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.3">내게 맞는<br>공부법을 찾아요</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #2C4563">노하우를 적다 보면 나에게 맞는 방법이 보여요.</p>
 <img class="wig" src="./assets/c70a5ed42d8bb8e874e729ef65073f6a.png" alt="" style="position: absolute; right: -6px; bottom: -9px; height: 128px; width: auto; opacity: .95">
 </div>
 <div style="background: #FDEBE7; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 236px; overflow: hidden">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #0A64C8">04</span>
-<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3">상도 받고<br>전국에 소개돼요</h3>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #0A64C8">04</span>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.3">상도 받고<br>전국에 소개돼요</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #2C4563">대상은 EBS 사장상과 상품! 우수작은 전국에 소개돼요.</p>
 <img class="wig" src="./assets/e53ea777c8748e819cb47b6ba2bf8757.png" alt="" style="position: absolute; right: -11px; bottom: -10px; height: 136px; width: auto; opacity: .95">
 </div>
@@ -179,20 +180,20 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 </div>
 
 <!-- 참여 방법 -->
-<div id="join" style="max-width: 1200px; margin: 0 auto; padding: 48px 20px 40px; scroll-margin-top: 16px; padding-top: 64px; padding-bottom: 64px">
+<div id="join" style="max-width: 1200px; margin: 0 auto; padding: 48px 20px 40px; scroll-margin-top: 64px; padding-top: 64px; padding-bottom: 64px">
 <span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">참여는 이렇게!</span>
-<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px); margin-bottom: 48px">딱 3단계면 끝나요</h2>
+<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); margin-bottom: 48px">딱 3단계면 끝나요</h2>
 <div style="max-width: 820px; margin: 30px auto 56px; display: flex; flex-direction: column; gap: 34px; position: relative">
 <span class="deskOnly" style="position: absolute; right: 50px; top: 0; transform: scaleX(-1) rotate(-6deg); z-index: 2" aria-hidden="true"><img class="bob" src="./assets/b095621a5476e2908dec0cfe081805ac.png" alt="" style="display: block; width: 104px; height: auto"></span>
 <div class="card" style="align-self: flex-start; width: 100%; max-width: 500px; margin-left: clamp(-20px, 30px - 4vw, 0px); height: 124px; position: relative; will-change: transform; backface-visibility: hidden; outline: 1px solid transparent; transform: rotate(-1.4deg)">
 <div style="position: absolute; left: -12px; top: -16px; width: 100%; height: 84%; border-radius: 4px; transform: rotate(3.2deg); background-color: #FFF1B8; background-image: linear-gradient(90deg, rgba(255,200,61,.45) 48%, rgba(255,200,61,0) 54%), linear-gradient(rgba(255,200,61,.45) 48%, rgba(255,200,61,0) 54%); background-size: 18px 18px; box-shadow: 0 6px 14px -8px rgba(16,35,63,.35)" aria-hidden="true"></div>
 <div style="position: relative; height: 100%; display: flex; border-radius: 3px; background-color: #FFFBF1; background-image: linear-gradient(90deg, rgba(242,179,170,0) 83.5px, #F2B3AA 84.5px, #F2B3AA 85.5px, rgba(242,179,170,0) 86.5px), repeating-linear-gradient(rgba(234,223,201,0) 0 22.5px, #EADFC9 23.5px, rgba(234,223,201,0) 24.5px 25px); box-shadow: 0 8px 16px -10px rgba(16,35,63,.4)">
 <div style="flex: none; width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">1</span>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">1</span>
 <span style="font-family: 'Gaegu', cursive; font-size: 17px; color: #2C4563">단계</span>
 </div>
 <div style="flex: 1 1 auto; min-width: 0; padding: 0 20px 0 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
-<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">시험 기간에 학습노트 작성</h3>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">시험 기간에 학습노트 작성</h3>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2C4563">나만의 방식으로 학습노트를 만들어 보세요.</p>
 </div>
 </div>
@@ -203,11 +204,11 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 <div style="position: absolute; left: -12px; top: -16px; width: 100%; height: 84%; border-radius: 4px; transform: rotate(-3deg); background-color: #E6F4FC; background-image: repeating-linear-gradient(45deg, #BFE3F5 0 6.5px, rgba(191,227,245,0) 8px 14px, #BFE3F5 15.5px); box-shadow: 0 6px 14px -8px rgba(16,35,63,.35)" aria-hidden="true"></div>
 <div style="position: relative; height: 100%; display: flex; border-radius: 3px; background-color: #FFFBF1; background-image: linear-gradient(90deg, rgba(242,179,170,0) 83.5px, #F2B3AA 84.5px, #F2B3AA 85.5px, rgba(242,179,170,0) 86.5px), repeating-linear-gradient(rgba(234,223,201,0) 0 22.5px, #EADFC9 23.5px, rgba(234,223,201,0) 24.5px 25px); box-shadow: 0 8px 16px -10px rgba(16,35,63,.4)">
 <div style="flex: none; width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">2</span>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">2</span>
 <span style="font-family: 'Gaegu', cursive; font-size: 17px; color: #2C4563">단계</span>
 </div>
 <div style="flex: 1 1 auto; min-width: 0; padding: 0 20px 0 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
-<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">나만의 학습 노하우 촬영</h3>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">나만의 학습 노하우 촬영</h3>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2C4563">노트와 활용법이 잘 보이게 찍어 주세요.</p>
 </div>
 </div>
@@ -218,11 +219,11 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 <div style="position: absolute; left: -12px; top: -16px; width: 100%; height: 84%; border-radius: 4px; transform: rotate(2.6deg); background-color: #DDF5EA; background-image: radial-gradient(#8ED9B8 22%, rgba(142,217,184,0) 28%), radial-gradient(#8ED9B8 22%, rgba(142,217,184,0) 28%); background-size: 18px 18px; background-position: 0 0, 9px 9px; box-shadow: 0 6px 14px -8px rgba(16,35,63,.35)" aria-hidden="true"></div>
 <div style="position: relative; height: 100%; display: flex; border-radius: 3px; background-color: #FFFBF1; background-image: linear-gradient(90deg, rgba(242,179,170,0) 83.5px, #F2B3AA 84.5px, #F2B3AA 85.5px, rgba(242,179,170,0) 86.5px), repeating-linear-gradient(rgba(234,223,201,0) 0 22.5px, #EADFC9 23.5px, rgba(234,223,201,0) 24.5px 25px); box-shadow: 0 8px 16px -10px rgba(16,35,63,.4)">
 <div style="flex: none; width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">3</span>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">3</span>
 <span style="font-family: 'Gaegu', cursive; font-size: 17px; color: #2C4563">단계</span>
 </div>
 <div style="flex: 1 1 auto; min-width: 0; padding: 0 20px 0 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
-<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">구글폼에 사진 제출</h3>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">구글폼에 사진 제출</h3>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2C4563">공부법과 활용 팁을 함께 적어 보내면 끝!</p>
 </div>
 </div>
@@ -234,8 +235,8 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 <div class="infoGrid" style="width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
 <div class="span2" style="background: #EEEBFB; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; position: relative; isolation: isolate"><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #5B47B8; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#5B47B8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.3" fill="#5B47B8" fill-opacity=".2"></circle><path d="M12 9.6v3.7l2.4 1.6M4.6 6.6L7 4.3M19.4 6.6L17 4.3M7.2 19.4L6 21M16.8 19.4L18 21"></path></svg>모집 기간</span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 23px; line-height: 1.3; color: #10233F; font-weight: 700">2026. 9. 14.(월) ~ 10. 30.(금)</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">기간 안에 구글폼으로 노트 사진과 학습 노하우를 제출해요.</span></div>
 <div class="span2" style="background: #E6F4FC; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; position: relative; isolation: isolate"><svg width="34" height="68" viewBox="0 0 24 48" style="position: absolute; right: 52px; top: -24px; transform: rotate(10deg); z-index: 2" aria-hidden="true"><path d="M8 10v24a6 6 0 0 0 12 0V8a4.5 4.5 0 0 0-9 0v25a2.5 2.5 0 0 0 5 0V12" fill="none" stroke="#4A8FD9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #0A64C8; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#0A64C8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l9 4-9 4-9-4z" fill="#0A64C8" fill-opacity=".2"></path><path d="M6.5 10.3v4.2c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.2"></path><path d="M21 8.5v5"></path></svg>참여 대상</span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 20px; line-height: 1.3; color: #10233F; font-weight: 700">전국 EBS 자기주도학습센터 참여 학생 누구나</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">초등, 중등, 고등 학교급별로 나눠서 심사해요.</span></div>
-<div class="span2" style="background: #FFF1C2; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; position: relative; isolation: isolate"><span style="position: absolute; right: 34px; top: -11px; width: 76px; height: 22px; transform: rotate(5deg); background-color: rgba(255,200,61,.55); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 5.5px, rgba(255,255,255,0) 6.5px 11.5px, rgba(255,255,255,.3) 12.5px)" aria-hidden="true"></span><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #8A5F00; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#8A5F00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="12.6" width="13" height="8" rx="1.4" fill="#8A5F00" fill-opacity=".2"></rect><rect x="4" y="9" width="16" height="3.6" rx="1"></rect><path d="M12 9v11.6M12 9c-1.6-3.6-5-4-5.5-2.2C6 8.4 8.6 9 12 9zm0 0c1.6-3.6 5-4 5.5-2.2C18 8.4 15.4 9 12 9z"></path></svg>시상</span><div style="display: flex; flex-direction: column"><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #8A5F00">대상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">EBS 사장 명의 상장, 10만 원 상당 상품</span></div><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px dashed #E8D48A;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #8A5F00">최우수상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">8만 원 상당 상품</span></div><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px dashed #E8D48A;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #8A5F00">우수상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">5만 원 상당 상품</span></div></div><span style="font-size: 12px; line-height: 1.5; color: #6B5A2E">※ 센터 운영 상황에 따라 같은 금액의 다른 상품으로 바뀔 수 있어요.</span></div>
-<div class="span2" style="display: flex; flex-direction: column; gap: 12px"><div style="background: #DFF5EA; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; flex: 1 1 auto; position: relative; isolation: isolate"><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #0F7A52; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#0F7A52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.6 4.4l4 4L9 19l-5 1.1L5 15z" fill="#0F7A52" fill-opacity=".2"></path><path d="M13.6 6.4l4 4"></path></svg><span>제출 항목</span></span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 20px; line-height: 1.3; color: #10233F; font-weight: 700">개념요약노트, 오답노트, 단권화노트 중 1개와 나만의 학습 노하우</span></div><div style="background: #FDEBE7; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; flex: 1 1 auto; position: relative; isolation: isolate"><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #A8361F; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#A8361F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10v4h3l8.5 4.5v-13L6.5 10z" fill="#A8361F" fill-opacity=".2"></path><path d="M7 14.2l1.3 4.8h2.4l-1-4.2M18 9.5a3.5 3.5 0 0 1 0 5M20.3 7.4a6.5 6.5 0 0 1 0 9.2"></path></svg>발표</span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 20px; line-height: 1.3; color: #10233F">[발표일] [발표 방법]</span></div></div>
+<div class="span2" style="background: #FFF1C2; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; position: relative; isolation: isolate"><span style="position: absolute; right: 34px; top: -11px; width: 76px; height: 22px; transform: rotate(5deg); background-color: rgba(255,200,61,.55); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 5.5px, rgba(255,255,255,0) 6.5px 11.5px, rgba(255,255,255,.3) 12.5px)" aria-hidden="true"></span><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #8A5F00; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#8A5F00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="12.6" width="13" height="8" rx="1.4" fill="#8A5F00" fill-opacity=".2"></rect><rect x="4" y="9" width="16" height="3.6" rx="1"></rect><path d="M12 9v11.6M12 9c-1.6-3.6-5-4-5.5-2.2C6 8.4 8.6 9 12 9zm0 0c1.6-3.6 5-4 5.5-2.2C18 8.4 15.4 9 12 9z"></path></svg>시상</span><div style="display: flex; flex-direction: column"><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #8A5F00">대상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">EBS 사장 명의 상장, 10만 원 상당 상품</span></div><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px dashed #E8D48A;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #8A5F00">최우수상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">8만 원 상당 상품</span></div><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px dashed #E8D48A;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #8A5F00">우수상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">5만 원 상당 상품</span></div></div><span style="font-size: 12px; line-height: 1.5; color: #6B5A2E">※ 센터 운영 상황에 따라 같은 금액의 다른 상품으로 바뀔 수 있어요.</span></div>
+<div class="span2" style="display: flex; flex-direction: column; gap: 12px"><div style="background: #DFF5EA; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; flex: 1 1 auto; position: relative; isolation: isolate"><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #0F7A52; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#0F7A52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.6 4.4l4 4L9 19l-5 1.1L5 15z" fill="#0F7A52" fill-opacity=".2"></path><path d="M13.6 6.4l4 4"></path></svg><span>제출 항목</span></span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 20px; line-height: 1.3; color: #10233F; font-weight: 700">개념요약노트, 오답노트, 단권화노트 중 1개와 나만의 학습 노하우</span></div><div style="background: #FDEBE7; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; flex: 1 1 auto; position: relative; isolation: isolate"><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #A8361F; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#A8361F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10v4h3l8.5 4.5v-13L6.5 10z" fill="#A8361F" fill-opacity=".2"></path><path d="M7 14.2l1.3 4.8h2.4l-1-4.2M18 9.5a3.5 3.5 0 0 1 0 5M20.3 7.4a6.5 6.5 0 0 1 0 9.2"></path></svg>발표</span><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; color: #10233F">2026. 11. 11.(수)</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">셀공 사이트 공지사항으로 발표해요.</span></div></div>
 </div>
 
 </div>
@@ -245,35 +246,35 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 
 
 <!-- 숫자 -->
-<div style="background: #F4F9FD">
+<div id="judge" style="background: #F4F9FD; scroll-margin-top: 64px">
 <div style="max-width: 1200px; margin: 0 auto; padding: 64px 20px">
 <span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">뽑히는 노트의 비밀</span>
-<h2 style="margin: 4px 0 10px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px)">이렇게 심사해요</h2>
+<h2 style="margin: 4px 0 10px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px)">이렇게 심사해요</h2>
 
 <div class="judgeGrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px">
-<div style="background: #FFFFFF; border: 2px solid #10233F; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; font-family: 'NanumSquareRound', sans-serif; font-size: 15px; color: #FFFFFF; background: #10233F; padding: 6px 12px; border-radius: 999px">1차 심사</span><span style="font-size: 15px; line-height: 1.6">초등, 중등, 고등 학교급별로 <b>10건씩, 총 30건</b>을 골라요. 노트 작성 상태와 내용이 얼마나 충실한지 봐요.</span></div>
-<div style="background: #FFFFFF; border: 2px solid #10233F; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; font-family: 'NanumSquareRound', sans-serif; font-size: 15px; color: #FFFFFF; background: #10233F; padding: 6px 12px; border-radius: 999px">2차 심사</span><span style="font-size: 15px; line-height: 1.6">이름 같은 개인 정보는 가리고 <b>블라인드</b>로 심사해요. 아래 기준표로 점수를 매겨 최종 수상자를 정해요.</span></div>
+<div style="background: #FFFFFF; border: 2px solid #10233F; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF; background: #10233F; padding: 6px 12px; border-radius: 999px">1차 심사</span><span style="font-size: 15px; line-height: 1.6">초등, 중등, 고등 학교급별로 <b>10건씩, 총 30건</b>을 골라요. 노트 작성 상태와 내용이 얼마나 충실한지 봐요.</span></div>
+<div style="background: #FFFFFF; border: 2px solid #10233F; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF; background: #10233F; padding: 6px 12px; border-radius: 999px">2차 심사</span><span style="font-size: 15px; line-height: 1.6">이름 같은 개인 정보는 가리고 <b>블라인드</b>로 심사해요. 아래 기준표로 점수를 매겨 최종 수상자를 정해요.</span></div>
 </div>
-<div style="display: flex; height: 44px; border-radius: 14px; overflow: hidden; margin-bottom: 22px; font-family: 'NanumSquareRound', sans-serif; font-size: 17px">
+<div style="display: flex; height: 44px; border-radius: 14px; overflow: hidden; margin-bottom: 22px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px">
 <div style="flex: 7 1 0; background: #0A64C8; color: #FFFFFF; display: flex; align-items: center; padding: 0 18px">학습노트 70점</div>
 <div style="flex: 3 1 0; background: #FFC83D; color: #10233F; display: flex; align-items: center; padding: 0 18px">학습 노하우 30점</div>
 </div>
 <div class="judgeGrid" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: stretch">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 22px; color: #0A64C8">학습노트 <span style="font-size: 16px; color: #2C4563">7개 항목, 70점</span></span>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">내용 충실성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">공부에 필요한 내용을 빠짐없이, 구체적으로 적었나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">독창성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">나만의 정리 방법과 특징이 드러나나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">체계성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">기준을 정해서 논리적으로 정리했나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">가독성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">필기를 쉽게 읽고 구분할 수 있나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">핵심 전달력</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">중요한 내용이 한눈에 들어오나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">학습 활용성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">암기, 복습, 문제 확인에 바로 쓸 수 있나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">공유 가치</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">다른 친구에게도 도움이 되는 노트인가요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; color: #0A64C8">학습노트 <span style="font-size: 16px; color: #2C4563">7개 항목, 70점</span></span>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 19px; color: #10233F">내용 충실성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">공부에 필요한 내용을 빠짐없이, 구체적으로 적었나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 19px; color: #10233F">독창성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">나만의 정리 방법과 특징이 드러나나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 19px; color: #10233F">체계성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">기준을 정해서 논리적으로 정리했나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 19px; color: #10233F">가독성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">필기를 쉽게 읽고 구분할 수 있나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 19px; color: #10233F">핵심 전달력</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">중요한 내용이 한눈에 들어오나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 19px; color: #10233F">학습 활용성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">암기, 복습, 문제 확인에 바로 쓸 수 있나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 19px; color: #10233F">공유 가치</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">다른 친구에게도 도움이 되는 노트인가요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; height: 100%">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 22px; color: #8A5F00">학습 노하우 <span style="font-size: 16px; color: #2C4563">3개 항목, 30점</span></span>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F; font-weight: 400">노트 소개와 특징</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">왜 이 노트를 만들었고, 어떻게 정리했는지 설명했나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F; font-weight: 400">활용 경험</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">실제 공부할 때 노트를 어떻게 썼는지 구체적인가요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
-<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">학습 변화와 성장</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">노트를 쓰면서 공부 습관이나 방법이 어떻게 달라졌나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; color: #8A5F00">학습 노하우 <span style="font-size: 16px; color: #2C4563">3개 항목, 30점</span></span>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F; font-weight: 700">노트 소개와 특징</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">왜 이 노트를 만들었고, 어떻게 정리했는지 설명했나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F; font-weight: 700">활용 경험</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">실제 공부할 때 노트를 어떻게 썼는지 구체적인가요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 19px; color: #10233F">학습 변화와 성장</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">노트를 쓰면서 공부 습관이나 방법이 어떻게 달라졌나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
 <div style="flex: 1 1 0; min-height: 240px; position: relative; margin-top: 22px"><div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
 <div style="position: relative; background: #FFFFFF; border: 2px solid #10233F; border-radius: 22px; padding: 14px 20px; box-shadow: 3px 3px 0 #10233F; max-width: 340px; text-align: center">
 <p style="margin: 0; font-family: &quot;Gowun Dodum&quot;; font-size: 18px; line-height: 1.6">노하우 답변도 30점이나 돼!<br>노트 사진만큼 꼼꼼하게 적어 줘.</p>
@@ -286,7 +287,7 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 </div>
 </div><div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 24px; padding-top: 64px; padding-bottom: 24px">
 <span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">지난 회차 돌아보기</span>
-<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px)">지난번에 함께한 분들</h2>
+<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px)">지난번에 함께한 분들</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
 <div style="border: 2px solid #10233F; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; box-shadow: 4px 4px 0 #1BACE4"><span style="font-family: 'Gaegu', cursive; font-size: 22px; line-height: 1.2; color: #2C4563">이벤트에 참여한 학생</span><span style="align-self: flex-start; margin-left: -6px; padding: 0 6px; font-family: 'NanumSquareRound', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.05; color: #0A64C8; background-image: linear-gradient(#BFE6F8, #BFE6F8); background-repeat: no-repeat; background-position: 0 88%; background-size: {{mkW}} 40%">{{n1}}<span style="font-family: 'Gaegu', cursive; font-size: 30px; margin-left: 4px; color: #10233F">명</span></span></div>
 <div style="border: 2px solid #10233F; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; box-shadow: 4px 4px 0 #00AE7B"><span style="font-family: 'Gaegu', cursive; font-size: 22px; line-height: 1.2; color: #2C4563">제출된 학습노트 사진</span><span style="align-self: flex-start; margin-left: -6px; padding: 0 6px; font-family: 'NanumSquareRound', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.05; color: #0A64C8; background-image: linear-gradient(#B5EBD5, #B5EBD5); background-repeat: no-repeat; background-position: 0 88%; background-size: {{mkW}} 40%">{{n2}}<span style="font-family: 'Gaegu', cursive; font-size: 30px; margin-left: 4px; color: #10233F">장</span></span></div>
@@ -296,10 +297,10 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 </div>
 
 <!-- 아카이브 -->
-<div id="archive" style="background: #FFFFFF">
+<div id="archive" style="background: #FFFFFF; scroll-margin-top: 64px">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 20px; padding-top: 64px; padding-bottom: 64px">
 <span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">지난 회차 수상 노트</span>
-<h2 style="margin: 4px 0 8px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px)">이런 노트가 뽑혔어요</h2>
+<h2 style="margin: 4px 0 8px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px)">이런 노트가 뽑혔어요</h2>
 <p style="margin: 0 0 24px; font-size: 16px; color: #2C4563">노트를 누르면 수프리가 자세히 설명해 줘요.</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px" role="group" aria-label="학교급 필터">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
@@ -312,7 +313,7 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 <div style="position: relative"><img src="{{n.img}}" alt="{{n.title}} 사진" style="width: 100%; height: 190px; object-fit: cover; display: block"><img class="wig" src="{{n.char}}" alt="" style="position: absolute; right: 8px; bottom: {{n.charB}}; height: {{n.charH}}; width: auto"><sc-if value="{{n.crown}}" hint-placeholder-val="{{ false }}"><svg width="56" height="44" viewBox="0 0 56 44" aria-label="대상" role="img" style="position: absolute; left: 12px; top: 10px; transform: rotate(-12deg); filter: drop-shadow(2px 2px 0 #10233F)"><path d="M8 31 L5 11 L17 21 L28 6 L39 21 L51 11 L48 31 Z" fill="#FFC83D" stroke="#10233F" stroke-width="2.2" stroke-linejoin="round"></path><rect x="7" y="31" width="42" height="7" rx="2.5" fill="#FFB020" stroke="#10233F" stroke-width="2.2"></rect><circle cx="5" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="5" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="51" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="34.5" r="2.4" fill="#1BACE4" stroke="#10233F" stroke-width="1.4"></circle></svg></sc-if></div>
 <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; gap: 6px"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #10233F; color: #FFFFFF">{{n.level}}</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: {{n.badgeBg}}; color: #10233F">{{n.award}}</span></div>
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 22px; line-height: 1.25">{{n.title}}</span>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">{{n.title}}</span>
 <span style="font-size: 14px; line-height: 1.55; color: #2C4563">{{n.tagline}}</span>
 <span style="font-size: 14px; font-weight: 700; color: #0A64C8">수프리 해설 보기 →</span>
 </div>
@@ -327,7 +328,7 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 <img src="{{sel.img}}" alt="{{sel.title}} 사진" style="width: 100%; height: auto; border-radius: 16px; display: block">
 <div style="display: flex; gap: 12px; align-items: center; background: #E6F4FC; border-radius: 16px; padding: 14px 16px">
 <img class="bob" src="{{sel.char}}" alt="" style="width: 76px; height: auto; flex: none">
-<p style="margin: 0; font-family: &quot;NanumSquareRound&quot;; font-size: 16px; line-height: 1.6">{{sel.supri}}</p>
+<p style="margin: 0; font-family: &quot;NanumSquareRound&quot;; font-weight: 700; font-size: 16px; line-height: 1.6">{{sel.supri}}</p>
 </div>
 </div>
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -345,7 +346,7 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 </div>
 <p class="{{tabCls}}" style="margin: 0; font-size: 16px; line-height: 1.75; min-height: 150px">{{tabText}}</p>
 <div style="background: #FFF6D6; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; margin-top: auto">
-<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #10233F">GOOD POINT</span>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #10233F">GOOD POINT</span>
 <sc-for list="{{sel.points}}" as="p" hint-placeholder-count="4">
 <span style="font-size: 15px">✓ {{p}}</span>
 </sc-for>
@@ -371,7 +372,7 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 <div style="background: #10233F; color: #FFFFFF; border-radius: 28px; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #FFE066">우수작 8개의 공통점</span>
-<h2 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(26px, 3.6vw, 38px)">내 노트에도 적용해 보고 도전해요</h2>
+<h2 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(26px, 3.6vw, 38px)">내 노트에도 적용해 보고 도전해요</h2>
 <sc-for list="{{tips}}" as="c" hint-placeholder-count="4">
 <button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" style="display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px 16px; border-radius: 16px; border: 2px solid {{c.bd}}; background: {{c.bg}}; color: #FFFFFF; cursor: pointer; font-family: 'Noto Sans KR', sans-serif">
 <span style="flex: none; width: 30px; height: 30px; border-radius: 10px; border: 2px solid #FFE066; background: {{c.box}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="{{c.tick}}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
@@ -389,10 +390,10 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 </div>
 
 <!-- 마무리 CTA -->
-<div style="background: #E6F4FC">
+<div id="apply" style="background: #E6F4FC; scroll-margin-top: 64px">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 20px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-top: 40px">
 <img class="bob" src="./assets/4ce0b7166319612c5ef2b0fea9bc2156.png" alt="" style="width: 185px; height: 185px">
-<h2 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(30px, 4.6vw, 48px); line-height: 1.25">다음 우수학생은<br>바로 여러분!</h2>
+<h2 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(30px, 4.6vw, 48px); line-height: 1.25">다음 우수학생은<br>바로 여러분!</h2>
 <p style="margin: 0; font-size: 17px; color: #2C4563">10월 30일(금)까지 구글폼으로 제출해 주세요.</p>
 <a href="#" style="text-decoration: none; background: #0A64C8; color: #FFFFFF; font-weight: 700; font-size: 18px; padding: 17px 32px; border-radius: 16px; box-shadow: 0 5px 0 #08498F">공모전 참여하기</a>
 </div>
@@ -426,7 +427,7 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { line: 0, jump: 0, p: 0, filter: 'all', sel: null, tab: 'feature', worry: null, wjump: 0, checks: {}, tabKey: 0, openKey: 0 };
+    this.state = { line: 0, jump: 0, p: 0, filter: 'all', sel: null, tab: 'feature', worry: null, wjump: 0, checks: {}, tabKey: 0, openKey: 0, gnb: '' };
     this.detailEl = null;
     this.setupCrowd();
   }
@@ -682,6 +683,38 @@ class Component extends DCLogic {
     this.measureLanes();
     this.onResize = () => this.measureLanes();
     window.addEventListener('resize', this.onResize);
+    // GNB 활성 표시: 메뉴를 누르면 그 메뉴를 바로 켜고, 스크롤이 멈출 때까지 스크롤 감지를 잠근다(이동 중 지나가는 구역이 켜지지 않게).
+    this.gnbCur = '';
+    this.setGnb = (id) => { if (id !== this.gnbCur) { this.gnbCur = id; this.setState({ gnb: id }); } };
+    this.spyCheck = () => {
+      if (this.spyLock) return;
+      let cur = '';
+      // 공모 안내(about)는 3단계·모집 정보(join)까지 포함. 신청하기(apply)는 맨 아래 CTA라 끝까지 내리면 켠다.
+      ['about', 'judge', 'archive', 'apply'].forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 90) cur = id; });
+      const doc = document.documentElement;
+      if (cur && window.scrollY + window.innerHeight >= doc.scrollHeight - 4) cur = 'apply';
+      this.setGnb(cur);
+    };
+    this.unlockSpy = () => { clearTimeout(this.spySettle); clearTimeout(this.spyMax); this.spyLock = null; this.spyCheck(); };
+    this.onSpy = () => {
+      if (this.spyLock) { clearTimeout(this.spySettle); this.spySettle = setTimeout(this.unlockSpy, 180); return; }
+      if (this.spyRaf) return;
+      this.spyRaf = requestAnimationFrame(() => { this.spyRaf = 0; this.spyCheck(); });
+    };
+    this.goSection = (e, id) => {
+      const el = document.getElementById(id); if (!el) return;
+      if (e && e.preventDefault) e.preventDefault();
+      const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 64);
+      this.spyLock = id; this.setGnb(id);
+      clearTimeout(this.spySettle); clearTimeout(this.spyMax);
+      this.spySettle = setTimeout(this.unlockSpy, 400);
+      this.spyMax = setTimeout(this.unlockSpy, 2500);
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    window.addEventListener('scroll', this.onSpy, { passive: true });
+    this.spyCheck();
     const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.tick(0);
     if (!reduce) {
@@ -702,6 +735,8 @@ class Component extends DCLogic {
     clearInterval(this.heroTimer);
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.onResize) window.removeEventListener('resize', this.onResize);
+    if (this.onSpy) window.removeEventListener('scroll', this.onSpy);
+    clearTimeout(this.spySettle); clearTimeout(this.spyMax); if (this.spyRaf) cancelAnimationFrame(this.spyRaf);
     (this.timers || []).forEach((t) => { clearTimeout(t); clearInterval(t); });
     clearInterval(this.countTimer);
   }
@@ -796,6 +831,9 @@ class Component extends DCLogic {
       worryPop: s.wjump % 2 ? 'popA' : 'popB',
       worryCta: wNote ? ("'" + wNote.title + "' 자세히 보기") : '',
       goWorryNote: () => { if (wSel) { this.setState({ filter: 'all' }); this.openNote(wSel.note); } },
+      gA: s.gnb === 'about' ? 'gnbP on' : 'gnbP', gJ: s.gnb === 'judge' ? 'gnbP on' : 'gnbP', gR: s.gnb === 'archive' ? 'gnbP on' : 'gnbP', gN: s.gnb === 'apply' ? 'gnbP on' : 'gnbP',
+      cA: s.gnb === 'about' ? 'true' : 'false', cJ: s.gnb === 'judge' ? 'true' : 'false', cR: s.gnb === 'archive' ? 'true' : 'false', cN: s.gnb === 'apply' ? 'true' : 'false',
+      goA: (e) => this.goSection(e, 'about'), goJ: (e) => this.goSection(e, 'judge'), goR: (e) => this.goSection(e, 'archive'), goN: (e) => this.goSection(e, 'apply'),
       tips: tips, checkCount: count, checkPct: count * 25, cheer: cheers[count], cheerCls: count === 4 ? 'cheer' : 'bob', cheerImg: ['./assets/e40f8c89a673f4c155f5ed27bac1de59.png', './assets/c70a5ed42d8bb8e874e729ef65073f6a.png', './assets/ae8b7398a0684a975af29cb77bec014d.png', './assets/78f5688859f635cefe6904a2f2596ef9.png', './assets/e53ea777c8748e819cb47b6ba2bf8757.png'][count],
       friends: friends
     };
