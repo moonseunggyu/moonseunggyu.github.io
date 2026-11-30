@@ -64,3 +64,4 @@
 | 메인 모바일 | (반응형으로 대체, 사용 안 함) |
 | WYD 화면 대응표 | reference/screen-map.dc.html |
 | (201.zip) QR 웹 (공모전 참여 홍보 버전) | study-notes/recruit.dc.html |
+| (203.zip) QR 웹 (공모전 참여 홍보 모바일 버전) | (recruit.dc.html 반응형으로 대체, 사용 안 함) |

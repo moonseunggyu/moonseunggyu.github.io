@@ -5,6 +5,13 @@
   - 파일명은 영어 소문자로(Recruit.dc.html → recruit.dc.html).
   - 스크립트 안 `'/_blob/' + id` 이미지 경로는 GitHub Pages에서 깨지므로 `'./assets/' + id + 확장자`로 바꾼다.
   - `<head>`에 `<meta name="viewport" content="width=device-width, initial-scale=1">`를 넣는다(없으면 폰에서 PC 화면이 축소돼 보임).
-  - GNB 메뉴 클릭 보정(202부터): 원본은 스크롤 중 지나가는 구역 메뉴가 깜빡 켜진다(메뉴 순서 ≠ 화면 순서). 메뉴 `<a>`에 `onClick="{{goA/goJ/goR/goN}}"`·`aria-current`를 달고, componentDidMount의 onSpy를 `goSection`(누른 메뉴 바로 켜고 스크롤 멈출 때까지 감지 잠금) 버전으로 바꾼다. 새 zip을 반영할 때 이전 recruit.dc.html에서 옮겨 온다.
+  - GNB 메뉴 클릭 보정: 203부터 원본에 `goTo(id)`(onClick `{{go.about}}` 등)와 감지 잠금이 들어왔지만 잠금이 1.2초 고정이라 긴 이동 중엔 다시 깜빡인다. `goTo`의 `spyLock = Date.now() + 1200 …` 줄을 "스크롤 멈출 때까지 잠금"(`spySettle` 400ms·`spyMax` 2.5s 타이머 + `unlockSpy`, onSpy는 잠금 중이면 settle 타이머만 연장) 버전으로 바꾸고, 데스크톱 메뉴 `<a>`에 `aria-current="{{cA/cJ/cR/cN}}"`를 단다. 새 zip을 반영할 때 이전 recruit.dc.html에서 옮겨 온다.
+  - 수상 노트 상세 스크롤: 원본 `openNote`는 `scrollIntoView({block:'start'})`라 상세 위쪽이 GNB에 가린다. GNB 아래 보이는 영역의 세로 가운데로 스크롤하는 버전(화면보다 길면 GNB 바로 아래 8px)으로 바꾼다. 새 zip을 반영할 때 이전 recruit.dc.html에서 옮겨 온다.
+  - 지난 회차 돌아보기 숫자 카운트: 원본은 페이지 로드 때 1.4초로 끝나 내려가면 이미 멈춰 있다. 구역에 `id="stats"`를 달고, componentDidMount의 countTimer를 IntersectionObserver(35% 보이면 시작)로 2.5초 동안 한 번 세는 버전으로 바꾼다. 새 zip을 반영할 때 이전 recruit.dc.html에서 옮겨 온다.
+  - 등장 애니메이션(은은하게): 원본에 없다. `<helmet>` 스타일 끝의 `.rv` CSS 4줄과 `setupReveal()` 메서드(componentDidMount 끝에서 호출, unmount에서 `rvObs.disconnect()`)를 옮겨 온다. 대상은 마크업이 아니라 `setupReveal()` 안의 선택자 목록으로 정하니, 새 zip에서 구역 클래스·id(whyCard, stepCard, infoGrid, judge, stats, archive, tipBox, ctaTop 등)가 바뀌었는지만 확인한다. 값: 16px(모바일 12px) 위로, 0.5초, 동시 등장 0.07초 간격(최대 0.28초), 한 번만. 움직임 줄이기 설정이면 끈다.
+  - 왜 참여해야 할까 카드(모바일): 원본은 01~03 보조 텍스트가 오른쪽 아래 캐릭터와 겹친다(04만 `<br class="mbr">` 있음). 01~03 문장에도 `<br class="mbr">`(모바일 전용 줄바꿈)를 넣고, `@media (max-width:720px){.whyCard p{padding-right:100px}}`로 그림 자리를 비운다.
+  - 이미지 보호: `<helmet>` 스타일의 `img{-webkit-touch-callout:none;…}` 한 줄과 `setupImgGuard()`(이미지 위 contextmenu·dragstart 막기, componentDidMount 끝에서 호출, unmount에서 해제)를 옮겨 온다. pointer-events는 쓰지 않는다(버튼 안 이미지 탭이 죽음).
+  - 심사 기준 모바일 말풍선 "노하우도 30점이나 돼!": 원본 16px 한 줄은 너무 작다. 20px · 패딩 12px 18px, `노하우도<br><b style="font-size: 24px">30점</b>이나 돼!` 두 줄로 바꾼다(한 줄로 키우면 옆 수프리와 겹침). 말풍선이 좁아져 왼쪽에 떨어지므로 감싼 줄의 `justify-content: space-between`을 `flex-end`로 바꿔 수프리와 살짝 겹치게 붙인다. 겹침은 수프리 버튼 margin-left -28px → -16px. 수프리 위치(오른쪽 끝)는 바꾸지 않는다.
+  - 모바일: 별도 파일 없이 recruit.dc.html의 반응형(≤720px)으로 보여 준다. RecruitMobile.dc.html은 Recruit와 같은 코드(하단 고정 바 `.mbar`만 삭제)라 반영하지 않는다. 203 Recruit는 `.mbar` CSS만 지워지고 요소가 남아 PC에도 바가 뜨므로 `.mbar` 요소를 지운다.
   - GNB '신청하기'는 맨 아래 마무리 CTA(`id="apply"`, "다음 우수학생은 바로 여러분!" + 공모전 참여하기 버튼)로 간다(#join 아님). 감지 순서 about(3단계·모집 정보 포함) → judge → archive → apply, 페이지 끝까지 내리면 apply.
 - `_runtime/`은 이 폴더 전용 런타임(루트 support.js와 별개). 루트 GNB·Footer를 불러오지 않는다.
