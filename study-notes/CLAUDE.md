@@ -12,6 +12,8 @@
   - 왜 참여해야 할까 카드(모바일): 원본은 01~03 보조 텍스트가 오른쪽 아래 캐릭터와 겹친다(04만 `<br class="mbr">` 있음). 01~03 문장에도 `<br class="mbr">`(모바일 전용 줄바꿈)를 넣고, `@media (max-width:720px){.whyCard p{padding-right:100px}}`로 그림 자리를 비운다.
   - 이미지 보호: `<helmet>` 스타일의 `img{-webkit-touch-callout:none;…}` 한 줄과 `setupImgGuard()`(이미지 위 contextmenu·dragstart 막기, componentDidMount 끝에서 호출, unmount에서 해제)를 옮겨 온다. pointer-events는 쓰지 않는다(버튼 안 이미지 탭이 죽음).
   - 심사 기준 모바일 말풍선 "노하우도 30점이나 돼!": 원본 16px 한 줄은 너무 작다. 20px · 패딩 12px 18px, `노하우도<br><b style="font-size: 24px">30점</b>이나 돼!` 두 줄로 바꾼다(한 줄로 키우면 옆 수프리와 겹침). 말풍선이 좁아져 왼쪽에 떨어지므로 감싼 줄의 `justify-content: space-between`을 `flex-end`로 바꿔 수프리와 살짝 겹치게 붙인다. 겹침은 수프리 버튼 margin-left -28px → -16px. 수프리 위치(오른쪽 끝)는 바꾸지 않는다.
+  - 수상 노트 사진 확대 보기(원본에 없음): PC는 노트 상세 사진(`{{sel.img}}`)을 `zoomBtn` 버튼으로 감싸 `{{zoomSel}}`, 모바일은 카드 앞면 div에 `position: relative`를 주고 사진 오른쪽 위에 🔍 버튼(`{{c.zoom}}`, 사진 탭은 원래대로 카드 뒤집기)을 단다. 푸터 바로 앞에 `<sc-if value="{{hasZoom}}">` 확대 창(`zoomBox`·`zoomImg`·`zoomClose`)을 두고, `openZoom`/`closeZoom` 메서드, list 매핑의 `zoom`, renderVals의 `zoomSel·hasZoom·zoomSrc·zoomAlt·closeZoom`, Esc 키(`onZoomKey`), 스타일 3줄(zoomFade·zoomPop)을 옮겨 온다. 배경·사진·닫기·Esc로 닫히고, 열린 동안 배경 스크롤을 막는다.
+  - 히어로 포물선(모바일): 원본은 보내는 방향에 따라 수프리 폭의 22%·78%에서 출발해 옆에서 내려오는 것처럼 보인다. r.st = 3 블록의 `sx` 계산에서 `g2.W < 720`이면 0.5(가운데)로 고정한다. PC는 원본 그대로.
   - 모바일: 별도 파일 없이 recruit.dc.html의 반응형(≤720px)으로 보여 준다. RecruitMobile.dc.html은 Recruit와 같은 코드(하단 고정 바 `.mbar`만 삭제)라 반영하지 않는다. 203 Recruit는 `.mbar` CSS만 지워지고 요소가 남아 PC에도 바가 뜨므로 `.mbar` 요소를 지운다.
   - GNB '신청하기'는 맨 아래 마무리 CTA(`id="apply"`, "다음 우수학생은 바로 여러분!" + 공모전 참여하기 버튼)로 간다(#join 아님). 감지 순서 about(3단계·모집 정보 포함) → judge → archive → apply, 페이지 끝까지 내리면 apply.
 - `_runtime/`은 이 폴더 전용 런타임(루트 support.js와 별개). 루트 GNB·Footer를 불러오지 않는다.

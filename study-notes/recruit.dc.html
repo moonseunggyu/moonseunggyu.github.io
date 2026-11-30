@@ -58,6 +58,9 @@ h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* 이미지 보호: 꾹 눌러 저장 메뉴(iOS 콜아웃)·선택·드래그 막기. 안드로이드·PC 우클릭 메뉴와 파이어폭스 드래그는 setupImgGuard()가 막는다. */
 img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+/* 수상 노트 사진 확대 보기: 배경은 페이드, 사진은 살짝 커지며 등장. */
+@keyframes zoomFade{0%{opacity:0}100%{opacity:1}}@keyframes zoomPop{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
+.zoomBox{animation:zoomFade .2s ease-out}.zoomImg{animation:zoomPop .25s cubic-bezier(.2,.7,.2,1)}.zoomBtn:focus-visible,.zoomClose:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
 /* 왜 참여해야 할까 카드(모바일): 보조 텍스트가 오른쪽 아래 캐릭터(120px)와 겹치지 않게 그림 폭만큼 비워 둔다. */
 @media (max-width:720px){.whyCard p{padding-right:100px}}
 /* 등장 애니메이션(은은하게): setupReveal()이 html.rv-on과 .rv를 붙이고, 화면에 들어오면 .rv-in → 끝나면 두 클래스를 지운다. translate 속성을 써서 요소의 기존 transform(회전 등)을 건드리지 않는다. */
@@ -352,8 +355,9 @@ html.rv-on .rv.rv-in{opacity:1!important;translate:0 0!important;transition:opac
 <sc-for list="{{list}}" as="c" hint-placeholder-count="3">
 <div style="perspective: 1400px">
 <div style="display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,1.2,.5,1); transform: {{c.fRot}}">
-<div style="grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: {{c.fPE}}; background: #FFFFFF; border: 3px solid {{c.mRing}}; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 0 #CFE3F1">
+<div style="position: relative; grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: {{c.fPE}}; background: #FFFFFF; border: 3px solid {{c.mRing}}; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 0 #CFE3F1">
 <button type="button" onClick="{{c.flip}}" aria-expanded="{{c.exp}}" style="display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; color: #10233F"><div style="position: relative; width: 100%"><img src="{{c.img}}" alt="{{c.title}} 사진" style="width: 100%; height: 190px; object-fit: cover; display: block"><img class="wig" src="{{c.char}}" alt="" style="position: absolute; right: 8px; bottom: {{c.charB}}; height: {{c.charH}}; width: auto"><sc-if value="{{c.crown}}" hint-placeholder-val="{{ false }}"><svg width="56" height="44" viewBox="0 0 56 44" aria-label="대상" role="img" style="position: absolute; left: 12px; top: 10px; transform: rotate(-12deg); filter: drop-shadow(2px 2px 0 #10233F)"><path d="M8 31 L5 11 L17 21 L28 6 L39 21 L51 11 L48 31 Z" fill="#FFC83D" stroke="#10233F" stroke-width="2.2" stroke-linejoin="round"></path><rect x="7" y="31" width="42" height="7" rx="2.5" fill="#FFB020" stroke="#10233F" stroke-width="2.2"></rect><circle cx="5" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="5" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="51" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="34.5" r="2.4" fill="#1BACE4" stroke="#10233F" stroke-width="1.4"></circle></svg></sc-if></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 6px"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #10233F; color: #FFFFFF">{{c.level}}</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: {{c.badgeBg}}; color: #10233F">{{c.award}}</span></div><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">{{c.title}}</span><span style="font-size: 14px; line-height: 1.55; color: #2C4563; height: 43px; overflow: hidden; padding-bottom: 10px">{{c.tagline}}</span><span style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: #0A64C8; text-align: right; justify-content: flex-end"><span>{{c.cta}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transition: transform .25s; transform: {{c.ctaRot}}"><path d="M6 9l6 6 6-6"></path></svg></span></div></button>
+<button type="button" class="zoomBtn" onClick="{{c.zoom}}" aria-label="{{c.title}} 사진 크게 보기" style="position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid #10233F; background: rgba(255,255,255,.94); box-shadow: 2px 2px 0 #10233F; cursor: zoom-in; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10233F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"></path></svg></button>
 <sc-if value="{{c.isOpen}}" hint-placeholder-val="{{ false }}">
 <div class="popA" style="border-top: 1px dashed #CFE3F1; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 10px; align-items: center; background: #E6F4FC; border-radius: 14px; padding: 10px 12px"><img src="{{c.char}}" alt="" style="width: 52px; height: auto; flex: none"><p style="margin: 0; font-family: 'Gowun Dodum', sans-serif; font-size: 15px; line-height: 1.55">{{c.supri}}</p></div><div style="background: #FFF6D6; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 16px; color: #10233F">GOOD POINT</span><sc-for list="{{c.points}}" as="pt" hint-placeholder-count="3"><span style="font-size: 14px; line-height: 1.5">✓ {{pt}}</span></sc-for></div><button type="button" onClick="{{c.goBack}}" style="min-height: 44px; border-radius: 12px; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; border: 0; background: #0A64C8; color: #FFFFFF">자세히 보기<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button></div>
 </sc-if>
@@ -370,7 +374,7 @@ html.rv-on .rv.rv-in{opacity:1!important;translate:0 0!important;transition:opac
 <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
 <div class="{{detailCls}}" style="background: #FFFFFF; border: 3px solid #10233F; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; box-shadow: 6px 6px 0 #1BACE4">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<img src="{{sel.img}}" alt="{{sel.title}} 사진" style="width: 100%; height: auto; border-radius: 16px; display: block">
+<button type="button" class="zoomBtn" onClick="{{zoomSel}}" aria-label="{{sel.title}} 사진 크게 보기" style="position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; background: transparent; cursor: zoom-in"><img src="{{sel.img}}" alt="{{sel.title}} 사진" style="width: 100%; height: auto; border-radius: 16px; display: block"><span aria-hidden="true" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 12px; border: 2px solid #10233F; background: rgba(255,255,255,.94); box-shadow: 2px 2px 0 #10233F; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10233F" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"></path></svg></span></button>
 <div style="display: flex; gap: 12px; align-items: center; background: #E6F4FC; border-radius: 16px; padding: 14px 16px">
 <img class="bob" src="{{sel.char}}" alt="" style="width: 76px; height: auto; flex: none">
 <p style="margin: 0; font-family: &quot;NanumSquareRound&quot;; font-weight: 700; font-size: 16px; line-height: 1.6">{{sel.supri}}</p>
@@ -462,6 +466,13 @@ html.rv-on .rv.rv-in{opacity:1!important;translate:0 0!important;transition:opac
 </div>
 </div>
 </div>
+<!-- 수상 노트 사진 확대 보기 -->
+<sc-if value="{{hasZoom}}" hint-placeholder-val="{{ false }}">
+<div class="zoomBox" role="dialog" aria-modal="true" aria-label="{{zoomAlt}}" onClick="{{closeZoom}}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1000; background: rgba(10,22,40,.88); display: flex; align-items: center; justify-content: center; padding: 68px 16px 24px; box-sizing: border-box; cursor: zoom-out">
+<img class="zoomImg" src="{{zoomSrc}}" alt="{{zoomAlt}}" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; background: #FFFFFF; box-shadow: 0 16px 48px rgba(0,0,0,.45)">
+<button type="button" class="zoomClose" onClick="{{closeZoom}}" aria-label="확대 보기 닫기" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10233F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-if>
 <div style="background: #10233F">
 <div style="max-width: 1200px; margin: 0 auto; padding: 28px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
 <img src="./assets/2c49ef3a42614151daa90836624315dc.svg" alt="EBS 자기주도학습센터" style="height: 22px; width: auto">
@@ -747,8 +758,9 @@ class Component extends DCLogic {
     this.later(1950, () => {
       r.st = 3; if (this.compose && this.compose.r === r) this.compose = null;
       const g2 = this.geo(); const p2 = this.wPos(pick, g2); const sb = this.supriEl ? this.supriEl.getBoundingClientRect() : null;
+      // 모바일은 포물선을 수프리 가운데에서 시작(PC는 원본대로 보내는 쪽 22%·78%).
       if (g2 && p2 && sb) {
-        const sx = (sb.left + sb.width * (p2.x > g2.W / 2 ? 0.78 : 0.22) - g2.r.left) / g2.k, sy = (sb.top + sb.height * 0.66 - g2.r.top) / g2.k;
+        const sx = (sb.left + sb.width * (g2.W < 720 ? 0.5 : (p2.x > g2.W / 2 ? 0.78 : 0.22)) - g2.r.left) / g2.k, sy = (sb.top + sb.height * 0.66 - g2.r.top) / g2.k;
         const hx = p2.x, hy = p2.top + p2.h * 0.3;
         const cx = (sx + hx) / 2, cy = Math.min(sy, hy) - (50 + Math.abs(hx - sx) * 0.12);
         r.arc = { d: 'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + hx.toFixed(1) + ' ' + hy.toFixed(1), vb: '0 0 ' + g2.W + ' ' + g2.H };
@@ -800,6 +812,8 @@ class Component extends DCLogic {
     this.onImgGuard = (e) => { const t = e.target; if (t && t.tagName === 'IMG') e.preventDefault(); };
     document.addEventListener('contextmenu', this.onImgGuard);
     document.addEventListener('dragstart', this.onImgGuard);
+    this.onZoomKey = (e) => { if (this.state.zoom && (e.key === 'Escape' || e.key === 'Esc')) this.closeZoom(); };
+    document.addEventListener('keydown', this.onZoomKey);
   }
   // 등장 애니메이션: 화면에 들어오면 아래에서 살짝 올라오며 한 번 나타난다(0.5초, 같이 들어온 요소끼리 0.07초 간격, 최대 0.28초).
   setupReveal() {
@@ -843,11 +857,28 @@ class Component extends DCLogic {
     if (this.countObs) this.countObs.disconnect();
     if (this.rvObs) this.rvObs.disconnect();
     if (this.onImgGuard) { document.removeEventListener('contextmenu', this.onImgGuard); document.removeEventListener('dragstart', this.onImgGuard); }
+    if (this.onZoomKey) document.removeEventListener('keydown', this.onZoomKey);
+    document.documentElement.style.overflow = '';
     clearInterval(this.countTimer);
   }
   nextLine(tapped) {
     const n = this.lines().length;
     this.setState({ line: (this.state.line + 1) % n, jump: tapped ? this.state.jump + 1 : this.state.jump });
+  }
+  // 수상 노트 사진 확대 보기: 열면 배경 스크롤을 막고 닫기 버튼에 초점, 닫으면(배경·사진 탭, 닫기, Esc) 누른 자리로 초점을 돌려준다.
+  openZoom(src, alt) {
+    if (!src) return;
+    this.zoomReturn = document.activeElement;
+    document.documentElement.style.overflow = 'hidden';
+    this.setState({ zoom: { src: src, alt: alt || '' } });
+    setTimeout(() => { const b = document.querySelector('.zoomClose'); if (b) b.focus(); }, 30);
+  }
+  closeZoom() {
+    if (!this.state.zoom) return;
+    document.documentElement.style.overflow = '';
+    this.setState({ zoom: null });
+    const r = this.zoomReturn; this.zoomReturn = null;
+    if (r && r.focus) setTimeout(() => r.focus({ preventScroll: true }), 0);
   }
   openNote(id) {
     this.setState({ sel: id, tab: 'feature', tabKey: this.state.tabKey + 1, openKey: this.state.openKey + 1 });
@@ -873,7 +904,7 @@ class Component extends DCLogic {
       return { label: f[1], pressed: on ? 'true' : 'false', pick: () => this.setState({ filter: f[0] }), bg: on ? '#10233F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10233F', bd: on ? '#10233F' : '#9CC3E0' };
     });
     const list = N.filter((n) => n.id === 'daesang' || s.filter === 'all' || n.level === s.filter).map((n) => Object.assign({}, n, {
-      crown: n.id === 'daesang', charH: n.id === 'daesang' ? '103px' : '86px', charB: n.id === 'daesang' ? '-26px' : '-22px', badgeBg: badge(n.award), ring: s.sel === n.id ? '#0A64C8' : '#CFE3F1', open: () => this.openNote(n.id),
+      crown: n.id === 'daesang', charH: n.id === 'daesang' ? '103px' : '86px', charB: n.id === 'daesang' ? '-26px' : '-22px', badgeBg: badge(n.award), ring: s.sel === n.id ? '#0A64C8' : '#CFE3F1', open: () => this.openNote(n.id), zoom: () => this.openZoom(n.img, n.title + ' 사진'),
       lv: n.id === 'daesang' ? '대상작' : n.level, pts: (n.points || []).slice(0, 3), rot: s.flipId === n.id ? 'rotateY(180deg)' : 'none', isOpen: s.flipId === n.id, fRot: s.backId === n.id ? 'rotateY(180deg)' : 'none', fPE: s.backId === n.id ? 'none' : 'auto', bPE: s.backId === n.id ? 'auto' : 'none', showBack: s.backShow === n.id, goBack: () => this.setState({ backId: n.id, backShow: n.id, mtab: 'feature', mtk: (this.state.mtk || 0) + 1 }), goFront: () => { this.setState({ backId: null }); this.later(720, () => { if (!this.state.backId) this.setState({ backShow: null }); }); }, mTabText: n[s.mtab || 'feature'], mTabCls: (s.mtk || 0) % 2 ? 'txtA' : 'txtB', mTabs: [['feature', '노트 특징'], ['how', '이렇게 활용했어요'], ['change', '달라진 점']].map((t) => { const on = (s.mtab || 'feature') === t[0]; return { label: t[1], sel: on ? 'true' : 'false', bg: on ? '#10233F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10233F', pick: () => this.setState({ mtab: t[0], mtk: (this.state.mtk || 0) + 1 }) }; }), exp: s.flipId === n.id ? 'true' : 'false', mRing: s.flipId === n.id ? '#0A64C8' : '#CFE3F1', cta: s.flipId === n.id ? '해설 접기' : '수프리 해설 보기', ctaRot: s.flipId === n.id ? 'rotate(180deg)' : 'none', flip: () => this.setState({ flipId: this.state.flipId === n.id ? null : n.id, backId: null, backShow: null })
     }));
     const selN = N.find((n) => n.id === s.sel) || null;
@@ -935,6 +966,8 @@ class Component extends DCLogic {
       mkW: (ease * 100).toFixed(1) + '%', n1: Math.round(118 * ease), n2: Math.round(434 * ease), n3: Math.round(30 * ease), n4: Math.round(8 * ease),
       filters: filters, list: list, railRef: this.railRefFn || (this.railRefFn = (el) => { this.railEl = el; }), onRail: this.onRailFn || (this.onRailFn = () => this.onRail()), railPos: Math.min(s.railPos, list.length), railTotal: list.length,
       hasSel: !!selN, noSel: !selN, sel: sel,
+      zoomSel: () => { if (selN) this.openZoom(selN.img, selN.title + ' 사진'); },
+      hasZoom: !!s.zoom, zoomSrc: s.zoom ? s.zoom.src : '', zoomAlt: s.zoom ? s.zoom.alt : '', closeZoom: this.clZoom || (this.clZoom = () => this.closeZoom()),
       detailCls: s.openKey % 2 ? 'popA' : 'popB',
       detailRef: (el) => { this.detailEl = el; },
       closeSel: () => this.setState({ sel: null }),
