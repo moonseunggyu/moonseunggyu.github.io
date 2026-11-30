@@ -37,6 +37,11 @@
 │   └─ screen-map.dc.html             WYD 화면 대응표
 │
 ├─ EBS/                     기존 EBS 수기 공모전 페이지
+├─ study-notes/             나만의 학습노트 우수학생 QR 웹 (별개 프로젝트, study-notes/CLAUDE.md)
+│   ├─ index.html           → recruit.dc.html 로 이동 (QR 주소: /study-notes/)
+│   ├─ recruit.dc.html      공모전 참여 홍보 QR 웹
+│   ├─ assets/              이미지 · 폰트
+│   └─ _runtime/            이 폴더 전용 런타임
 └─ CLAUDE.md                디자인 · 개발 규칙
 ```
 
@@ -58,3 +63,4 @@
 | 교육 과정 모바일 · 나의 학습 모바일 · 지원센터 모바일 | reference/…-mobile.dc.html |
 | 메인 모바일 | (반응형으로 대체, 사용 안 함) |
 | WYD 화면 대응표 | reference/screen-map.dc.html |
+| (201.zip) QR 웹 (공모전 참여 홍보 버전) | study-notes/recruit.dc.html |

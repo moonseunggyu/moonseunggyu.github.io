@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 학습노트 공모전 참여 안내</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&amp;family=Gowun+Dodum&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+@font-face{font-family:'NanumSquareRound';src:url('./assets/c5df95e4cffafdf6b4f721b31336730c.woff2') format('woff2');font-weight:100 799;font-display:swap}@font-face{font-family:'NanumSquareRound';src:url('./assets/6d0ca818852fb3df00dba28c6f0630f8.woff2') format('woff2');font-weight:800 900;font-display:swap}
+body{margin:0;background:#FFFFFF}
+a{color:#0A64C8}a:hover{color:#08498F}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes waveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg)}}
+@keyframes swayR{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
+@keyframes hat{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-2px)}}
+@keyframes jumpA{0%{transform:translateY(0)}30%{transform:translateY(-40px) scale(1.04,.96)}60%{transform:translateY(0) scale(1.07,.9)}100%{transform:none}}
+@keyframes jumpB{0%{transform:translateY(0)}30%{transform:translateY(-40px) scale(1.04,.96)}60%{transform:translateY(0) scale(1.07,.9)}100%{transform:none}}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-46px,-26px) rotate(-10deg)}50%{transform:translate(-12px,-52px) rotate(6deg)}75%{transform:translate(26px,-20px) rotate(-4deg)}}
+@keyframes popA{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes popB{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.sp-eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.sp-armL{transform-box:fill-box;transform-origin:90% 85%;animation:waveL 1.4s ease-in-out infinite}
+.sp-armR{transform-box:fill-box;transform-origin:20% 10%;animation:swayR 2.2s ease-in-out infinite}
+.sp-hat{transform-box:fill-box;transform-origin:50% 100%;animation:hat 2.4s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.wig{animation:wig 2.8s ease-in-out infinite;transform-origin:50% 100%}.wig2{animation:wig 3.4s ease-in-out .7s infinite;transform-origin:50% 100%}.bob2{animation:bob 2.2s ease-in-out .6s infinite}
+.bob{animation:bob 2.6s ease-in-out infinite}.fly{animation:fly 7s ease-in-out infinite}
+.jumpA{animation:jumpA .6s ease-out}.jumpB{animation:jumpB .6s ease-out}
+.frBtn:hover img{animation:jumpA .6s ease-out}@media (prefers-reduced-motion: reduce){.frBtn:hover img{animation:none}}.cheer{animation:jumpA .8s ease-out infinite}
+.popA{animation:popA .35s ease-out}.popB{animation:popB .35s ease-out}@keyframes txtA{0%{opacity:0}100%{opacity:1}}@keyframes txtB{0%{opacity:0}100%{opacity:1}}.txtA{animation:txtA .25s ease-out}.txtB{animation:txtB .25s ease-out}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 14px 28px rgba(16,35,63,.16)}
+.chip{transition:transform .15s}.chip:hover{transform:translateY(-2px)}
+@keyframes walkR{from{left:-14%}to{left:114%}}@keyframes walkL{from{left:114%}to{left:-14%}}
+.walkR{animation-name:walkR;animation-timing-function:linear;animation-iteration-count:infinite}.walkL{animation-name:walkL;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes step{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}.step{animation:step .56s ease-in-out infinite}
+@keyframes march{to{stroke-dashoffset:-22}}.aim{stroke-dasharray:4 7;animation:march .6s linear infinite}
+@keyframes flyNote{0%{offset-distance:0%;opacity:0}12%,88%{opacity:1}100%{offset-distance:100%;opacity:0}}.note{position:absolute;left:0;top:0;offset-anchor:50% 50%;offset-rotate:0deg;animation:flyNote .85s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.9);opacity:0}}.ringfx{animation:ring .65s ease-out forwards}
+@keyframes flipIn{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}.flipIn{animation:flipIn .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mkA{0%{background-size:0% 40%}100%{background-size:100% 40%}}@keyframes mkB{0%{background-size:0% 40%}100%{background-size:100% 40%}}.mkA{animation:mkA 1.1s cubic-bezier(.5,0,.2,1) .7s both}.mkB{animation:mkB 1s cubic-bezier(.5,0,.2,1)}
+@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}
+.paper{background-image:url(./assets/72bc09c572d602de8d9cbaebe82e8534.jpg);background-size:cover;background-position:center;mix-blend-mode:multiply}
+.mbar{display:none}@media (max-width:720px){.mbar{display:flex}}
+@media (max-width:720px){.deskOnly{display:none}}
+.span2{grid-column:span 2}@media (max-width:760px){.infoGrid{grid-template-columns:minmax(0,1fr)!important}.span2{grid-column:auto}}
+@media (max-width:760px){.judgeGrid{grid-template-columns:minmax(0,1fr)!important}}
+h1,h2,h3,h4,p,span,a,b,div{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,h4{text-wrap:balance}p{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #10233F; background: #FFFFFF; min-width: 0; overflow-x: clip">
+
+<!-- 상단 바 -->
+<div style="background: #FFFFFF; border-bottom: 1px solid #E3EEF6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<img src="./assets/ea1b46c65e2f1892252bb26dcd05dd07.svg" alt="EBS 자기주도학습센터" style="height: 22px; width: auto">
+<span style="font-size: 13px; font-weight: 700; color: #0A64C8; background: #E6F4FC; padding: 6px 12px; border-radius: 999px">학습노트 우수작 특집</span>
+</div>
+</div>
+
+<!-- 히어로: 걸어다니는 친구들에게 수프리가 비법을 보내는 장면 -->
+<div style="background: #E6F4FC; position: relative; overflow: hidden">
+<div class="paper" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none" aria-hidden="true"></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 20px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; position: relative; z-index: 30">
+
+<div style="display: flex; align-items: center; gap: 6px">
+<span style="display: block; transform: rotate(-10deg) scaleX(-1); margin: -10px 0 -4px"><img class="bob" src="./assets/d2b19f921cd756db8a28ebd017bf79fe.png" alt="" style="display: block; width: 60px; height: auto"></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #D23F25; background: #FFFFFF; border: 2px solid #E94E33; padding: 6px 14px; border-radius: 999px">모집 기간 2026. 9. 14. ~ 10. 30.</span>
+</div>
+<h1 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(40px, 6.4vw, 78px); line-height: 1.12; letter-spacing: -0.5px; color: #10233F; text-wrap: balance">나만의 학습노트<br><span class="{{markCls}}" style="background-image: linear-gradient(#FFE066, #FFE066); background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 40%; padding: 0 6px">우수학생 도전!</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #2C4563; max-width: 620px">내 노트도 우수작이 될 수 있어요! 나만의 공부법이 담긴 학습노트를 찍어 올리고<br>학습노트 우수학생에 도전해 보세요.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a href="#join" style="text-decoration: none; background: #0A64C8; color: #FFFFFF; font-weight: 700; font-size: 16px; padding: 15px 24px; border-radius: 14px; box-shadow: 0 4px 0 #08498F">공모전 참여하기</a>
+<a href="#archive" style="text-decoration: none; background: #FFFFFF; color: #10233F; font-weight: 700; font-size: 16px; padding: 15px 24px; border-radius: 14px; border: 2px solid #10233F">지난 우수작 구경하기</a>
+</div>
+</div>
+
+<div ref="{{stageRef}}" style="position: relative; height: 500px; margin-top: 44px">
+<div style="position: absolute; left: -10%; right: -10%; bottom: 0; height: 250px; background: #CFEAF8; border-radius: 50% 50% 0 0 / 60px 60px 0 0; box-shadow: 0 -3px 0 rgba(255,255,255,.7), 0 -6px 14px rgba(16,35,63,.08)" aria-hidden="true"></div>
+<div style="position: absolute; left: -10%; right: -10%; bottom: 0; height: 120px; background: #BFE3F5; border-radius: 50% 50% 0 0 / 40px 40px 0 0; box-shadow: 0 -3px 0 rgba(255,255,255,.7), 0 -6px 14px rgba(16,35,63,.1)" aria-hidden="true"></div>
+
+<sc-for list="{{arcs}}" as="a" hint-placeholder-count="0">
+<sc-if value="{{a.show}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="{{a.vb}}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; overflow: visible" aria-hidden="true"><path class="aim" d="{{a.d}}" fill="none" stroke="#0A64C8" stroke-width="2.5" stroke-linecap="round" style="opacity: {{a.op}}; transition: opacity 1s ease"></path></svg>
+</sc-if>
+<sc-if value="{{a.fly}}" hint-placeholder-val="{{ false }}">
+<div class="note" style="offset-path: path('{{a.d}}'); z-index: 45" aria-hidden="true"><svg width="34" height="26" viewBox="0 0 34 26"><rect x="2" y="2" width="30" height="22" rx="4" fill="#FFFFFF" stroke="#0A64C8" stroke-width="2.4"></rect><path d="M5 6l12 9 12-9" fill="none" stroke="#0A64C8" stroke-width="2.4" stroke-linejoin="round"></path></svg></div>
+</sc-if>
+</sc-for>
+
+<div style="position: absolute; left: 50%; top: 40px; width: 210px; margin-left: -105px; z-index: 35">
+<button type="button" ref="{{supriRef}}" onClick="{{tapSupri}}" aria-label="수프리 누르기, 친구에게 비법 보내기" style="display: block; width: 210px; height: 210px; padding: 0; border: 0; background: transparent; cursor: pointer">
+<div class="bob" style="width: 100%; height: 100%">
+<div class="{{jumpCls}}" style="width: 100%; height: 100%; position: relative; transform-origin: 50% 100%">
+<img src="./assets/b328df5c248c4fedf9e71d8bc7b95dcb.png" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: {{poseCompose}}; transition: opacity .15s">
+<img src="./assets/218236144f82fe26f56a812e7f4dc8ff.png" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: {{poseHappy}}; transition: opacity .15s">
+</div>
+</div>
+</button>
+</div>
+
+<sc-if value="{{hasCompose}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 50; pointer-events: none">
+<div class="popA" style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 2px solid #10233F; border-radius: 999px; padding: 6px 14px 6px 6px; white-space: nowrap; box-shadow: 0 10px 20px -10px rgba(16,35,63,.45)">
+<span style="font-size: 12px; font-weight: 700; background: #10233F; color: #FFE066; padding: 4px 10px; border-radius: 999px">{{composeLab}}</span>
+<span style="font-size: 14px; font-weight: 700; color: #10233F">{{composeText}}</span>
+<span class="caret" style="width: 2px; height: 16px; background: #0A64C8"></span>
+</div>
+</div>
+</sc-if>
+
+<sc-for list="{{crowd}}" as="w" hint-placeholder-count="19">
+<div ref="{{w.ref}}" style="position: absolute; left: 0; bottom: {{w.bottom}}px; width: {{w.w}}px; margin-left: -{{w.half}}px; z-index: {{w.z}}; will-change: transform">
+<sc-if value="{{w.hasTip}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 100%; margin-bottom: 10px; transform: translateX(-50%); z-index: 5; pointer-events: none; perspective: 400px">
+<div class="{{w.tipCls}}" style="display: flex; align-items: center; gap: 7px; background: #FFFFFF; border: 2px solid #10233F; border-radius: 12px; padding: 6px 12px 6px 6px; white-space: nowrap; font-size: 13px; font-weight: 700; color: #10233F; box-shadow: 0 12px 24px -12px rgba(16,35,63,.5)">
+<span style="font-size: 12px; padding: 3px 8px; border-radius: 7px; background: {{w.tagBg}}; color: {{w.tagFg}}">{{w.tag}}</span>{{w.tipText}}
+</div>
+</div>
+</sc-if>
+<button type="button" onClick="{{w.tap}}" aria-label="{{w.label}}" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative">
+<div class="step" style="animation-duration: {{w.stepDur}}s; animation-delay: {{w.stepDelay}}s; transform-origin: 50% 100%">
+<div class="{{w.hopCls}}" style="transform-origin: 50% 100%">
+<img src="{{w.src}}" alt="" draggable="false" style="display: block; width: 100%; height: auto; transform: scaleX({{w.flip}}); filter: {{w.filter}}">
+</div>
+</div>
+<sc-if value="{{w.hasDone}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; right: 6%; top: 4%; width: 24px; height: 24px; border-radius: 50%; background: #00AE7B; box-shadow: 0 0 0 3px #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+</sc-if>
+<sc-if value="{{w.hasRing}}" hint-placeholder-val="{{ false }}">
+<span class="ringfx" style="position: absolute; left: 50%; top: 20%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 3px solid #0A64C8; pointer-events: none"></span>
+</sc-if>
+</button>
+</div>
+</sc-for>
+</div>
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display: block; width: 100%; height: 40px; position: absolute; bottom: -1px; left: 0; z-index: 60" aria-hidden="true"><path d="M0 30 C240 0 480 60 720 30 C960 0 1200 60 1440 30 L1440 60 L0 60 Z" fill="#FFFFFF"></path></svg>
+</div>
+
+<!-- 왜 참여해야 할까 -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 20px 24px; padding-top: 80px">
+<span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">왜 참여해야 할까?</span>
+<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px)">학습노트 공모전, 이래서 해 볼 만해요</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #E6F4FC; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 236px; overflow: hidden">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #0A64C8">01</span>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3">정리하면<br>공부가 쉬워져요</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #2C4563">그림으로 정리하니 외우던 개념이 쉽게 이해돼요.</p>
+<img class="wig" src="./assets/a736c7afbafcc9b96013b23ef07ee0b5.png" alt="" style="position: absolute; right: -1px; bottom: -8px; height: 120px; opacity: .95">
+</div>
+<div style="background: #E6F7EF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 236px; overflow: hidden">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #0A64C8">02</span>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3">성적도<br>쑥쑥 올라가요</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #2C4563">꾸준히 쓴 친구는 모의고사 2~3등급이 올랐어요.</p>
+<img class="wig" src="./assets/3c94afc1ec1aa632515691718f881023.png" alt="" style="position: absolute; right: -6px; bottom: -9px; height: 128px; width: auto; opacity: .95">
+</div>
+<div style="background: #FFF6D6; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 236px; overflow: hidden">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #0A64C8">03</span>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3">내게 맞는<br>공부법을 찾아요</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #2C4563">노하우를 적다 보면 나에게 맞는 방법이 보여요.</p>
+<img class="wig" src="./assets/c70a5ed42d8bb8e874e729ef65073f6a.png" alt="" style="position: absolute; right: -6px; bottom: -9px; height: 128px; width: auto; opacity: .95">
+</div>
+<div style="background: #FDEBE7; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 236px; overflow: hidden">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #0A64C8">04</span>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3">상도 받고<br>전국에 소개돼요</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #2C4563">대상은 EBS 사장상과 상품! 우수작은 전국에 소개돼요.</p>
+<img class="wig" src="./assets/e53ea777c8748e819cb47b6ba2bf8757.png" alt="" style="position: absolute; right: -11px; bottom: -10px; height: 136px; width: auto; opacity: .95">
+</div>
+</div>
+</div>
+
+<!-- 참여 방법 -->
+<div id="join" style="max-width: 1200px; margin: 0 auto; padding: 48px 20px 40px; scroll-margin-top: 16px; padding-top: 64px; padding-bottom: 64px">
+<span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">참여는 이렇게!</span>
+<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px); margin-bottom: 48px">딱 3단계면 끝나요</h2>
+<div style="max-width: 820px; margin: 30px auto 56px; display: flex; flex-direction: column; gap: 34px; position: relative">
+<span class="deskOnly" style="position: absolute; right: 50px; top: 0; transform: scaleX(-1) rotate(-6deg); z-index: 2" aria-hidden="true"><img class="bob" src="./assets/b095621a5476e2908dec0cfe081805ac.png" alt="" style="display: block; width: 104px; height: auto"></span>
+<div class="card" style="align-self: flex-start; width: 100%; max-width: 500px; margin-left: clamp(-20px, 30px - 4vw, 0px); height: 124px; position: relative; will-change: transform; backface-visibility: hidden; outline: 1px solid transparent; transform: rotate(-1.4deg)">
+<div style="position: absolute; left: -12px; top: -16px; width: 100%; height: 84%; border-radius: 4px; transform: rotate(3.2deg); background-color: #FFF1B8; background-image: linear-gradient(90deg, rgba(255,200,61,.45) 48%, rgba(255,200,61,0) 54%), linear-gradient(rgba(255,200,61,.45) 48%, rgba(255,200,61,0) 54%); background-size: 18px 18px; box-shadow: 0 6px 14px -8px rgba(16,35,63,.35)" aria-hidden="true"></div>
+<div style="position: relative; height: 100%; display: flex; border-radius: 3px; background-color: #FFFBF1; background-image: linear-gradient(90deg, rgba(242,179,170,0) 83.5px, #F2B3AA 84.5px, #F2B3AA 85.5px, rgba(242,179,170,0) 86.5px), repeating-linear-gradient(rgba(234,223,201,0) 0 22.5px, #EADFC9 23.5px, rgba(234,223,201,0) 24.5px 25px); box-shadow: 0 8px 16px -10px rgba(16,35,63,.4)">
+<div style="flex: none; width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">1</span>
+<span style="font-family: 'Gaegu', cursive; font-size: 17px; color: #2C4563">단계</span>
+</div>
+<div style="flex: 1 1 auto; min-width: 0; padding: 0 20px 0 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">시험 기간에 학습노트 작성</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2C4563">나만의 방식으로 학습노트를 만들어 보세요.</p>
+</div>
+</div>
+<span style="position: absolute; left: 50%; top: -13px; width: 86px; height: 24px; margin-left: -43px; transform: rotate(-4deg); background-color: rgba(255,200,61,.75); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 5.5px, rgba(255,255,255,0) 6.5px 11.5px, rgba(255,255,255,.35) 12.5px)" aria-hidden="true"></span>
+<span style="position: absolute; right: -16px; top: -18px; transform: rotate(14deg)" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L1.9 9.2 9 8.6z" fill="#FFC83D" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path></svg></span>
+</div>
+<div class="card" style="align-self: flex-end; width: 100%; max-width: 500px; height: 124px; position: relative; will-change: transform; backface-visibility: hidden; outline: 1px solid transparent; transform: rotate(1.2deg)">
+<div style="position: absolute; left: -12px; top: -16px; width: 100%; height: 84%; border-radius: 4px; transform: rotate(-3deg); background-color: #E6F4FC; background-image: repeating-linear-gradient(45deg, #BFE3F5 0 6.5px, rgba(191,227,245,0) 8px 14px, #BFE3F5 15.5px); box-shadow: 0 6px 14px -8px rgba(16,35,63,.35)" aria-hidden="true"></div>
+<div style="position: relative; height: 100%; display: flex; border-radius: 3px; background-color: #FFFBF1; background-image: linear-gradient(90deg, rgba(242,179,170,0) 83.5px, #F2B3AA 84.5px, #F2B3AA 85.5px, rgba(242,179,170,0) 86.5px), repeating-linear-gradient(rgba(234,223,201,0) 0 22.5px, #EADFC9 23.5px, rgba(234,223,201,0) 24.5px 25px); box-shadow: 0 8px 16px -10px rgba(16,35,63,.4)">
+<div style="flex: none; width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">2</span>
+<span style="font-family: 'Gaegu', cursive; font-size: 17px; color: #2C4563">단계</span>
+</div>
+<div style="flex: 1 1 auto; min-width: 0; padding: 0 20px 0 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">나만의 학습 노하우 촬영</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2C4563">노트와 활용법이 잘 보이게 찍어 주세요.</p>
+</div>
+</div>
+<span style="position: absolute; left: 50%; top: -13px; width: 86px; height: 24px; margin-left: -43px; transform: rotate(-4deg); background-color: rgba(27,172,228,.55); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 5.5px, rgba(255,255,255,0) 6.5px 11.5px, rgba(255,255,255,.35) 12.5px)" aria-hidden="true"></span>
+<span style="position: absolute; right: -16px; top: -18px; transform: rotate(14deg)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12.0,1.0 13.9,6.1 18.5,3.1 17.0,8.4 22.5,8.6 18.2,12.0 22.5,15.4 17.0,15.6 18.5,20.9 13.9,17.9 12.0,23.0 10.1,17.9 5.5,20.9 7.0,15.6 1.5,15.4 5.8,12.0 1.5,8.6 7.0,8.4 5.5,3.1 10.1,6.1" fill="#1BACE4" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"></polygon></svg></span>
+</div>
+<div class="card" style="align-self: flex-start; width: 100%; max-width: 500px; margin-left: clamp(0px, 12vw - 40px, 110px); height: 124px; position: relative; will-change: transform; backface-visibility: hidden; outline: 1px solid transparent; transform: rotate(-1deg)">
+<div style="position: absolute; left: -12px; top: -16px; width: 100%; height: 84%; border-radius: 4px; transform: rotate(2.6deg); background-color: #DDF5EA; background-image: radial-gradient(#8ED9B8 22%, rgba(142,217,184,0) 28%), radial-gradient(#8ED9B8 22%, rgba(142,217,184,0) 28%); background-size: 18px 18px; background-position: 0 0, 9px 9px; box-shadow: 0 6px 14px -8px rgba(16,35,63,.35)" aria-hidden="true"></div>
+<div style="position: relative; height: 100%; display: flex; border-radius: 3px; background-color: #FFFBF1; background-image: linear-gradient(90deg, rgba(242,179,170,0) 83.5px, #F2B3AA 84.5px, #F2B3AA 85.5px, rgba(242,179,170,0) 86.5px), repeating-linear-gradient(rgba(234,223,201,0) 0 22.5px, #EADFC9 23.5px, rgba(234,223,201,0) 24.5px 25px); box-shadow: 0 8px 16px -10px rgba(16,35,63,.4)">
+<div style="flex: none; width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 40px; line-height: 1; color: #10233F; background-image: none; padding: 0 6px; background-color: transparent">3</span>
+<span style="font-family: 'Gaegu', cursive; font-size: 17px; color: #2C4563">단계</span>
+</div>
+<div style="flex: 1 1 auto; min-width: 0; padding: 0 20px 0 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.3; color: #10233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">구글폼에 사진 제출</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2C4563">공부법과 활용 팁을 함께 적어 보내면 끝!</p>
+</div>
+</div>
+<span style="position: absolute; left: 50%; top: -13px; width: 86px; height: 24px; margin-left: -43px; transform: rotate(-4deg); background-color: rgba(0,174,123,.45); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 5.5px, rgba(255,255,255,0) 6.5px 11.5px, rgba(255,255,255,.35) 12.5px)" aria-hidden="true"></span>
+<span style="position: absolute; right: -16px; top: -18px; transform: rotate(14deg)" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><g fill="#E94E33" stroke="#FFFFFF" stroke-width="1.2"><circle cx="12" cy="6" r="4.4"></circle><circle cx="17.7" cy="10.2" r="4.4"></circle><circle cx="15.5" cy="17" r="4.4"></circle><circle cx="8.5" cy="17" r="4.4"></circle><circle cx="6.3" cy="10.2" r="4.4"></circle></g><circle cx="12" cy="12" r="3.2" fill="#FFF6D6"></circle></svg></span>
+</div>
+</div>
+<div style="width: 100%; margin: 8px 0 0; display: flex; flex-direction: column; gap: 24px">
+<div class="infoGrid" style="width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div class="span2" style="background: #EEEBFB; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; position: relative; isolation: isolate"><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #5B47B8; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#5B47B8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.3" fill="#5B47B8" fill-opacity=".2"></circle><path d="M12 9.6v3.7l2.4 1.6M4.6 6.6L7 4.3M19.4 6.6L17 4.3M7.2 19.4L6 21M16.8 19.4L18 21"></path></svg>모집 기간</span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 23px; line-height: 1.3; color: #10233F; font-weight: 700">2026. 9. 14.(월) ~ 10. 30.(금)</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">기간 안에 구글폼으로 노트 사진과 학습 노하우를 제출해요.</span></div>
+<div class="span2" style="background: #E6F4FC; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; position: relative; isolation: isolate"><svg width="34" height="68" viewBox="0 0 24 48" style="position: absolute; right: 52px; top: -24px; transform: rotate(10deg); z-index: 2" aria-hidden="true"><path d="M8 10v24a6 6 0 0 0 12 0V8a4.5 4.5 0 0 0-9 0v25a2.5 2.5 0 0 0 5 0V12" fill="none" stroke="#4A8FD9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #0A64C8; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#0A64C8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l9 4-9 4-9-4z" fill="#0A64C8" fill-opacity=".2"></path><path d="M6.5 10.3v4.2c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.2"></path><path d="M21 8.5v5"></path></svg>참여 대상</span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 20px; line-height: 1.3; color: #10233F; font-weight: 700">전국 EBS 자기주도학습센터 참여 학생 누구나</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">초등, 중등, 고등 학교급별로 나눠서 심사해요.</span></div>
+<div class="span2" style="background: #FFF1C2; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; position: relative; isolation: isolate"><span style="position: absolute; right: 34px; top: -11px; width: 76px; height: 22px; transform: rotate(5deg); background-color: rgba(255,200,61,.55); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 5.5px, rgba(255,255,255,0) 6.5px 11.5px, rgba(255,255,255,.3) 12.5px)" aria-hidden="true"></span><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #8A5F00; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#8A5F00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="12.6" width="13" height="8" rx="1.4" fill="#8A5F00" fill-opacity=".2"></rect><rect x="4" y="9" width="16" height="3.6" rx="1"></rect><path d="M12 9v11.6M12 9c-1.6-3.6-5-4-5.5-2.2C6 8.4 8.6 9 12 9zm0 0c1.6-3.6 5-4 5.5-2.2C18 8.4 15.4 9 12 9z"></path></svg>시상</span><div style="display: flex; flex-direction: column"><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #8A5F00">대상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">EBS 사장 명의 상장, 10만 원 상당 상품</span></div><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px dashed #E8D48A;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #8A5F00">최우수상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">8만 원 상당 상품</span></div><div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px dashed #E8D48A;"><span style="flex: none; width: 78px; font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #8A5F00">우수상</span><span style="font-size: 15px; line-height: 1.5; color: #10233F">5만 원 상당 상품</span></div></div><span style="font-size: 12px; line-height: 1.5; color: #6B5A2E">※ 센터 운영 상황에 따라 같은 금액의 다른 상품으로 바뀔 수 있어요.</span></div>
+<div class="span2" style="display: flex; flex-direction: column; gap: 12px"><div style="background: #DFF5EA; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; flex: 1 1 auto; position: relative; isolation: isolate"><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #0F7A52; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#0F7A52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.6 4.4l4 4L9 19l-5 1.1L5 15z" fill="#0F7A52" fill-opacity=".2"></path><path d="M13.6 6.4l4 4"></path></svg><span>제출 항목</span></span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 20px; line-height: 1.3; color: #10233F; font-weight: 700">개념요약노트, 오답노트, 단권화노트 중 1개와 나만의 학습 노하우</span></div><div style="background: #FDEBE7; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 110px; box-sizing: border-box; justify-content: center; flex: 1 1 auto; position: relative; isolation: isolate"><span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #A8361F; margin-bottom: 8px"><svg width="28" height="28" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#A8361F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10v4h3l8.5 4.5v-13L6.5 10z" fill="#A8361F" fill-opacity=".2"></path><path d="M7 14.2l1.3 4.8h2.4l-1-4.2M18 9.5a3.5 3.5 0 0 1 0 5M20.3 7.4a6.5 6.5 0 0 1 0 9.2"></path></svg>발표</span><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 20px; line-height: 1.3; color: #10233F">[발표일] [발표 방법]</span></div></div>
+</div>
+
+</div>
+</div>
+
+<!-- 이렇게 심사해요 -->
+
+
+<!-- 숫자 -->
+<div style="background: #F4F9FD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 20px">
+<span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">뽑히는 노트의 비밀</span>
+<h2 style="margin: 4px 0 10px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px)">이렇게 심사해요</h2>
+
+<div class="judgeGrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px">
+<div style="background: #FFFFFF; border: 2px solid #10233F; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; font-family: 'NanumSquareRound', sans-serif; font-size: 15px; color: #FFFFFF; background: #10233F; padding: 6px 12px; border-radius: 999px">1차 심사</span><span style="font-size: 15px; line-height: 1.6">초등, 중등, 고등 학교급별로 <b>10건씩, 총 30건</b>을 골라요. 노트 작성 상태와 내용이 얼마나 충실한지 봐요.</span></div>
+<div style="background: #FFFFFF; border: 2px solid #10233F; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; font-family: 'NanumSquareRound', sans-serif; font-size: 15px; color: #FFFFFF; background: #10233F; padding: 6px 12px; border-radius: 999px">2차 심사</span><span style="font-size: 15px; line-height: 1.6">이름 같은 개인 정보는 가리고 <b>블라인드</b>로 심사해요. 아래 기준표로 점수를 매겨 최종 수상자를 정해요.</span></div>
+</div>
+<div style="display: flex; height: 44px; border-radius: 14px; overflow: hidden; margin-bottom: 22px; font-family: 'NanumSquareRound', sans-serif; font-size: 17px">
+<div style="flex: 7 1 0; background: #0A64C8; color: #FFFFFF; display: flex; align-items: center; padding: 0 18px">학습노트 70점</div>
+<div style="flex: 3 1 0; background: #FFC83D; color: #10233F; display: flex; align-items: center; padding: 0 18px">학습 노하우 30점</div>
+</div>
+<div class="judgeGrid" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 22px; color: #0A64C8">학습노트 <span style="font-size: 16px; color: #2C4563">7개 항목, 70점</span></span>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">내용 충실성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">공부에 필요한 내용을 빠짐없이, 구체적으로 적었나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">독창성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">나만의 정리 방법과 특징이 드러나나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">체계성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">기준을 정해서 논리적으로 정리했나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">가독성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">필기를 쉽게 읽고 구분할 수 있나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">핵심 전달력</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">중요한 내용이 한눈에 들어오나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">학습 활용성</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">암기, 복습, 문제 확인에 바로 쓸 수 있나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">공유 가치</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">다른 친구에게도 도움이 되는 노트인가요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #E6F4FC; color: #0A64C8; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; height: 100%">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 22px; color: #8A5F00">학습 노하우 <span style="font-size: 16px; color: #2C4563">3개 항목, 30점</span></span>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F; font-weight: 400">노트 소개와 특징</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">왜 이 노트를 만들었고, 어떻게 정리했는지 설명했나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F; font-weight: 400">활용 경험</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">실제 공부할 때 노트를 어떻게 썼는지 구체적인가요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div class="card" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 0 #D5E6F2"><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'NanumSquareRound', sans-serif; font-size: 19px; color: #10233F">학습 변화와 성장</span><span style="font-size: 14px; line-height: 1.5; color: #2C4563">노트를 쓰면서 공부 습관이나 방법이 어떻게 달라졌나요?</span></div><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1C2; color: #8A5F00; font-family: 'NanumSquareRound', sans-serif; font-size: 17px; display: flex; align-items: center; justify-content: center">10점</span></div>
+<div style="flex: 1 1 0; min-height: 240px; position: relative; margin-top: 22px"><div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="position: relative; background: #FFFFFF; border: 2px solid #10233F; border-radius: 22px; padding: 14px 20px; box-shadow: 3px 3px 0 #10233F; max-width: 340px; text-align: center">
+<p style="margin: 0; font-family: &quot;Gowun Dodum&quot;; font-size: 18px; line-height: 1.6">노하우 답변도 30점이나 돼!<br>노트 사진만큼 꼼꼼하게 적어 줘.</p>
+<svg width="30" height="20" viewBox="0 0 30 20" style="position: absolute; left: 50%; bottom: -18px; margin-left: -14px; overflow: visible" aria-hidden="true"><polygon points="6,3 17,19 28,3" fill="#10233F"></polygon><polygon points="3,0 14,16 25,0" fill="#FFFFFF"></polygon><polyline points="4.4,2 14,16 23.6,2" fill="none" stroke="#10233F" stroke-width="2" stroke-linejoin="miter"></polyline></svg>
+</div>
+<span style="flex: 1 1 0; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: flex-end"><img src="./assets/f2969413e5e93d68253cda53afff48d8.png" alt="" style="display: block; height: 279px; width: 279px; max-width: 100%; aspect-ratio: 1 / 1; object-fit: contain; object-position: 50% 100%; transform: translate(-8%, 5.7%)"></span>
+</div></div>
+</div>
+</div>
+</div>
+</div><div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 24px; padding-top: 64px; padding-bottom: 24px">
+<span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">지난 회차 돌아보기</span>
+<h2 style="margin: 4px 0 24px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px)">지난번에 함께한 분들</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="border: 2px solid #10233F; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; box-shadow: 4px 4px 0 #1BACE4"><span style="font-family: 'Gaegu', cursive; font-size: 22px; line-height: 1.2; color: #2C4563">이벤트에 참여한 학생</span><span style="align-self: flex-start; margin-left: -6px; padding: 0 6px; font-family: 'NanumSquareRound', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.05; color: #0A64C8; background-image: linear-gradient(#BFE6F8, #BFE6F8); background-repeat: no-repeat; background-position: 0 88%; background-size: {{mkW}} 40%">{{n1}}<span style="font-family: 'Gaegu', cursive; font-size: 30px; margin-left: 4px; color: #10233F">명</span></span></div>
+<div style="border: 2px solid #10233F; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; box-shadow: 4px 4px 0 #00AE7B"><span style="font-family: 'Gaegu', cursive; font-size: 22px; line-height: 1.2; color: #2C4563">제출된 학습노트 사진</span><span style="align-self: flex-start; margin-left: -6px; padding: 0 6px; font-family: 'NanumSquareRound', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.05; color: #0A64C8; background-image: linear-gradient(#B5EBD5, #B5EBD5); background-repeat: no-repeat; background-position: 0 88%; background-size: {{mkW}} 40%">{{n2}}<span style="font-family: 'Gaegu', cursive; font-size: 30px; margin-left: 4px; color: #10233F">장</span></span></div>
+<div style="border: 2px solid #10233F; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; box-shadow: 4px 4px 0 #FFC83D"><span style="font-family: 'Gaegu', cursive; font-size: 22px; line-height: 1.2; color: #2C4563">1차 심사 선정 작품</span><span style="align-self: flex-start; margin-left: -6px; padding: 0 6px; font-family: 'NanumSquareRound', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.05; color: #0A64C8; background-image: linear-gradient(#FFE066, #FFE066); background-repeat: no-repeat; background-position: 0 88%; background-size: {{mkW}} 40%">{{n3}}<span style="font-family: 'Gaegu', cursive; font-size: 30px; margin-left: 4px; color: #10233F">건</span></span></div>
+<div style="border: 2px solid #10233F; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; box-shadow: 4px 4px 0 #E94E33"><span style="font-family: 'Gaegu', cursive; font-size: 22px; line-height: 1.2; color: #2C4563">최종 수상자</span><span style="align-self: flex-start; margin-left: -6px; padding: 0 6px; font-family: 'NanumSquareRound', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.05; color: #0A64C8; background-image: linear-gradient(#FFCDBF, #FFCDBF); background-repeat: no-repeat; background-position: 0 88%; background-size: {{mkW}} 40%">{{n4}}<span style="font-family: 'Gaegu', cursive; font-size: 30px; margin-left: 4px; color: #10233F">명</span></span><span style="font-size: 14px; color: #2C4563">대상 1, 최우수 3, 우수 4</span></div>
+</div>
+</div>
+
+<!-- 아카이브 -->
+<div id="archive" style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 20px; padding-top: 64px; padding-bottom: 64px">
+<span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">지난 회차 수상 노트</span>
+<h2 style="margin: 4px 0 8px; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px)">이런 노트가 뽑혔어요</h2>
+<p style="margin: 0 0 24px; font-size: 16px; color: #2C4563">노트를 누르면 수프리가 자세히 설명해 줘요.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px" role="group" aria-label="학교급 필터">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" class="chip" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; background: {{f.bg}}; color: {{f.fg}}; border: 2px solid {{f.bd}}">{{f.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{list}}" as="n" hint-placeholder-count="6">
+<button type="button" class="card" onClick="{{n.open}}" style="text-align: left; padding: 0; background: #FFFFFF; border: 3px solid {{n.ring}}; border-radius: 20px; overflow: hidden; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; color: #10233F; display: flex; flex-direction: column; box-shadow: 0px 4px 0px 0px #cfe3f1">
+<div style="position: relative"><img src="{{n.img}}" alt="{{n.title}} 사진" style="width: 100%; height: 190px; object-fit: cover; display: block"><img class="wig" src="{{n.char}}" alt="" style="position: absolute; right: 8px; bottom: {{n.charB}}; height: {{n.charH}}; width: auto"><sc-if value="{{n.crown}}" hint-placeholder-val="{{ false }}"><svg width="56" height="44" viewBox="0 0 56 44" aria-label="대상" role="img" style="position: absolute; left: 12px; top: 10px; transform: rotate(-12deg); filter: drop-shadow(2px 2px 0 #10233F)"><path d="M8 31 L5 11 L17 21 L28 6 L39 21 L51 11 L48 31 Z" fill="#FFC83D" stroke="#10233F" stroke-width="2.2" stroke-linejoin="round"></path><rect x="7" y="31" width="42" height="7" rx="2.5" fill="#FFB020" stroke="#10233F" stroke-width="2.2"></rect><circle cx="5" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="5" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="51" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="34.5" r="2.4" fill="#1BACE4" stroke="#10233F" stroke-width="1.4"></circle></svg></sc-if></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 6px"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #10233F; color: #FFFFFF">{{n.level}}</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: {{n.badgeBg}}; color: #10233F">{{n.award}}</span></div>
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 22px; line-height: 1.25">{{n.title}}</span>
+<span style="font-size: 14px; line-height: 1.55; color: #2C4563">{{n.tagline}}</span>
+<span style="font-size: 14px; font-weight: 700; color: #0A64C8">수프리 해설 보기 →</span>
+</div>
+</button>
+</sc-for>
+</div>
+
+<div ref="{{detailRef}}" style="margin-top: 32px; scroll-margin-top: 16px">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<div class="{{detailCls}}" style="background: #FFFFFF; border: 3px solid #10233F; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; box-shadow: 6px 6px 0 #1BACE4">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<img src="{{sel.img}}" alt="{{sel.title}} 사진" style="width: 100%; height: auto; border-radius: 16px; display: block">
+<div style="display: flex; gap: 12px; align-items: center; background: #E6F4FC; border-radius: 16px; padding: 14px 16px">
+<img class="bob" src="{{sel.char}}" alt="" style="width: 76px; height: auto; flex: none">
+<p style="margin: 0; font-family: &quot;NanumSquareRound&quot;; font-size: 16px; line-height: 1.6">{{sel.supri}}</p>
+</div>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #10233F; color: #FFFFFF">{{sel.level}}</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: {{sel.badgeBg}}; color: #10233F">{{sel.award}}</span></div>
+<h3 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.2">{{sel.title}}</h3>
+</div>
+<button type="button" onClick="{{closeSel}}" aria-label="해설 닫기" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 2px solid #CFE3F1; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="#10233F" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap" role="tablist">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.pressed}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; background: {{t.bg}}; color: {{t.fg}}; border: 2px solid #10233F">{{t.label}}</button>
+</sc-for>
+</div>
+<p class="{{tabCls}}" style="margin: 0; font-size: 16px; line-height: 1.75; min-height: 150px">{{tabText}}</p>
+<div style="background: #FFF6D6; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; margin-top: auto">
+<span style="font-family: 'NanumSquareRound', sans-serif; font-size: 18px; color: #10233F">GOOD POINT</span>
+<sc-for list="{{sel.points}}" as="p" hint-placeholder-count="4">
+<span style="font-size: 15px">✓ {{p}}</span>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
+<div style="border: 2px dashed #9CC3E0; border-radius: 20px; padding: 20px; display: flex; align-items: center; gap: 16px; background: #FFFFFF">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M9 9l11 4-4.6 1.6L13.8 19.5z" fill="#0A64C8" fill-opacity=".2" stroke="#0A64C8" stroke-width="1.7" stroke-linejoin="round"></path><path d="M15.4 14.6l4.2 4.2M6 3.2v2.4M2.6 6.4H5M3.8 3.8l1.6 1.6M9.8 4.2L8.5 5.7M4.2 9.6l1.5-1.2" stroke="#0A64C8" stroke-width="1.7" stroke-linecap="round"></path></svg>
+<p style="margin: 0; font-family: 'Gowun Dodum', sans-serif; font-size: 18px; line-height: 1.6">궁금한 노트를 눌러 봐! 여기서 내가 하나씩 설명해 줄게.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+
+<!-- 고민 상담소 -->
+
+
+<!-- 따라하기 체크 -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 64px; padding-top: 64px">
+<div style="background: #10233F; color: #FFFFFF; border-radius: 28px; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #FFE066">우수작 8개의 공통점</span>
+<h2 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(26px, 3.6vw, 38px)">내 노트에도 적용해 보고 도전해요</h2>
+<sc-for list="{{tips}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" style="display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px 16px; border-radius: 16px; border: 2px solid {{c.bd}}; background: {{c.bg}}; color: #FFFFFF; cursor: pointer; font-family: 'Noto Sans KR', sans-serif">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 10px; border: 2px solid #FFE066; background: {{c.box}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="{{c.tick}}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 16px">{{c.t}}</span><span style="font-size: 14px; color: #C9DCEB">{{c.d}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; justify-content: flex-start">
+<p style="margin: 0; background: #FFFFFF; color: #10233F; border-radius: 18px; padding: 14px 18px; font-family: 'Gowun Dodum', sans-serif; font-size: 18px; text-align: center; max-width: 280px; line-height: 1.6">{{cheer}}</p>
+<img class="{{cheerCls}}" src="{{cheerImg}}" alt="" style="width: 192px; height: 192px; margin-top: 24px; max-width: 100%; object-fit: contain; object-position: 50% 100%; margin-bottom: 24px">
+<div style="width: 220px; height: 12px; border-radius: 999px; background: #2C4563; overflow: hidden"><div style="height: 100%; width: {{checkPct}}%; background: #FFE066; transition: width .3s"></div></div>
+<span style="font-weight: 700; font-size: 15px">{{checkCount}} / 4 완료</span>
+</div>
+</div>
+</div>
+
+<!-- 마무리 CTA -->
+<div style="background: #E6F4FC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 20px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-top: 40px">
+<img class="bob" src="./assets/4ce0b7166319612c5ef2b0fea9bc2156.png" alt="" style="width: 185px; height: 185px">
+<h2 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 400; font-size: clamp(30px, 4.6vw, 48px); line-height: 1.25">다음 우수학생은<br>바로 여러분!</h2>
+<p style="margin: 0; font-size: 17px; color: #2C4563">10월 30일(금)까지 구글폼으로 제출해 주세요.</p>
+<a href="#" style="text-decoration: none; background: #0A64C8; color: #FFFFFF; font-weight: 700; font-size: 18px; padding: 17px 32px; border-radius: 16px; box-shadow: 0 5px 0 #08498F">공모전 참여하기</a>
+</div>
+</div>
+<div style="background: #E6F4FC; padding-top: 64px">
+<div style="padding: 8px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+
+<div style="width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{friends}}" as="fr" hint-placeholder-count="7">
+<button type="button" class="frBtn" onClick="{{fr.tap}}" aria-label="{{fr.label}}" style="padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end; min-width: 44px; min-height: 44px">
+<img class="{{fr.cls}}" src="{{fr.src}}" alt="" style="height: {{fr.h}}px; width: auto; display: block; transform-origin: 50% 100%">
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="background: #10233F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<img src="./assets/2c49ef3a42614151daa90836624315dc.svg" alt="EBS 자기주도학습센터" style="height: 22px; width: auto">
+<span style="font-size: 13px; color: #C9DCEB">스스로 공부하는 힘을 키우는 공공학습지원공간</span>
+</div>
+</div>
+
+<div class="mbar" style="position: sticky; bottom: 0; z-index: 200; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); border-top: 1px solid #D5E6F2; align-items: center; gap: 10px">
+<span style="flex: 1 1 auto; font-size: 13px; font-weight: 700; color: #2C4563; line-height: 1.35">나만의 학습노트 공모전<br>10. 30.(금)까지</span>
+<a href="#" style="flex: none; text-decoration: none; background: #0A64C8; color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 13px 20px; border-radius: 12px">참여하기</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8550}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { line: 0, jump: 0, p: 0, filter: 'all', sel: null, tab: 'feature', worry: null, wjump: 0, checks: {}, tabKey: 0, openKey: 0 };
+    this.detailEl = null;
+    this.setupCrowd();
+  }
+  lines() {
+    return [
+      '안녕! 나는 수프리야. 오늘은 친구들의 학습노트를 소개해 줄게!',
+      '이번 이벤트에 118명이 학습노트 사진 434장을 보내 줬어.',
+      '그중에서 딱 8개의 노트가 뽑혔어. 어떤 노트일까?',
+      '아래로 내려가면 친구들의 공부 비법이 기다리고 있어!'
+    ];
+  }
+  notes() {
+    if (this._notes) return this._notes;
+    const reviewFeature = "이 노트는 '리뷰 노트'로, 교과서와 문제집의 핵심 개념을 요약해 정리한 노트입니다. 중요한 내용은 색깔펜이나 형광펜으로 강조하고, 틀린 문제는 오답 풀이를 포스트잇으로 붙여 반복하며 복습합니다. 또한 비교가 필요한 내용은 표로 정리해 한눈에 이해할 수 있도록 했습니다.";
+    const reviewHow = '수업 시간이나 혼자 공부할 때 자주 보며 복습했습니다. 핵심만 요약해 정리해 짧은 시간에 중요한 내용을 확인할 수 있었고, 시험 기간에는 교과서 대신 가볍게 들고 다니며 틈틈이 복습했습니다.';
+    const reviewChange = '수업 중 중요한 내용을 바로 정리하는 습관이 생겼고, 오답을 기록해 한 번 더 복습하면서 비슷한 유형의 문제를 다시는 틀리지 않게 되었습니다.';
+    const reviewTag = '핵심 개념을 요약하고 반복 복습하는 학습노트';
+    this._notes = [
+      { id: 'daesang', char: './assets/53cb8afde870d913f740b80a51438ef6.png', level: '전체', award: '대상', title: '한눈에 보는 과학노트', tagline: '핵심 개념을 한 페이지에 정리해 이해와 복습이 쉬운 학습노트', img: './assets/1bd29ebcfae48eba5cf51a4b581d38a2.jpg',
+        feature: "이 노트는 '한눈에 보는 과학 노트'로, 한 단원의 핵심 개념과 내용을 한 페이지에 정리해 쉽게 이해할 수 있도록 만든 노트입니다. 직접 그린 그림과 화살표로 구조와 기능, 자극의 전달 과정을 연결했고, 형광펜과 색 구분으로 중요한 내용을 빠르게 찾을 수 있도록 정리했습니다.",
+        how: '수업 후 배운 내용을 복습할 때 활용하고, 교과서 내용을 그대로 옮기기보다 이해하기 쉬운 문장과 그림으로 다시 정리했습니다. 헷갈리는 내용은 추가 메모를 남기고, 시험 기간에는 형광펜 표시와 별표 부분을 중심으로 빠르게 복습했습니다. 아래쪽에는 복습 횟수를 기록해 반복 학습 계획도 함께 관리했습니다.',
+        change: '글로만 외우던 과학 개념을 그림과 함께 정리하면서 이해가 쉬워졌고, 복잡한 감각 기관의 구조와 기능도 더 정확하게 파악할 수 있게 되었습니다. 복습 횟수를 기록하며 부족한 부분을 다시 보는 습관이 생겼고, 중요한 내용을 빠르게 찾아 복습하는 힘도 길러졌습니다.',
+        points: ['핵심 개념을 한 페이지에 체계적으로 정리', '그림과 화살표로 복잡한 개념을 시각화', '형광펜과 색 구분으로 중요 내용을 빠르게 확인', '학습 횟수 기록으로 반복 학습까지 관리'],
+        supri: '한 단원을 딱 한 페이지에! 맨 아래에 복습 횟수까지 적어 둔 게 대상 포인트야.' },
+      { id: 'cho', char: './assets/ae8b7398a0684a975af29cb77bec014d.png', level: '초등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/5ebb106b2bc3711804c0f99c37a4f94b.jpg',
+        feature: reviewFeature, how: reviewHow, change: reviewChange,
+        points: ['핵심 개념을 요약해 빠르게 복습 가능', '색깔펜으로 중요한 내용 강조', '오답 풀이로 틀린 내용까지 반복 학습', '표로 비교하고 정리해 개념을 한눈에 이해'],
+        supri: '초등학생인데 표로 비교까지 했어! 색깔펜으로 핵심을 콕콕 짚은 것도 봐 봐.' },
+      { id: 'jung1', char: './assets/c70a5ed42d8bb8e874e729ef65073f6a.png', level: '중등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/0efc0b61050a8f9eacdfff2514901db1.jpg',
+        feature: reviewFeature, how: reviewHow, change: reviewChange,
+        points: ['핵심 개념을 요약해 빠르게 복습 가능', '색깔펜과 형광펜으로 중요한 내용 강조', '오답 풀이로 틀린 내용까지 반복 학습', '표로 비교하고 정리해 개념을 한눈에 이해'],
+        supri: '형광펜으로 핵심만 강조하고, 오답은 포스트잇으로 붙여서 추가 정리했어.' },
+      { id: 'go1', char: './assets/8629c00f8a626189970c507e8b5d0ae4.png', level: '고등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/d0afab1a610c118bea969df55922784b.jpg',
+        feature: reviewFeature, how: reviewHow, change: reviewChange,
+        points: ['핵심 개념을 요약해 빠르게 복습 가능', '색깔펜과 형광펜으로 중요한 내용 강조', '오답 풀이로 틀린 내용까지 반복 학습', '표로 비교하고 정리해 개념을 한눈에 이해'],
+        supri: '핵심 개념을 카드로 만들었어! 들고 다니면서 틈틈이 넘겨 보기 딱 좋아.' },
+      { id: 'jung-link', char: './assets/fc776d46fe98507ea577f8d9280c4076.png', level: '중등', award: '우수', title: '한눈에 쏙 들어오는 개념 연결 노트', tagline: '중요한 개념을 연결하고 비교하며 한눈에 복습하는 학습노트', img: './assets/15c50b23c64365e1c5736dc67f841fdf.jpg',
+        feature: "이 노트는 '한눈에 쏙 들어오는 개념 연결 노트'로, 수업에서 배운 핵심을 자신의 방식으로 정리한 노트입니다. 중요한 단어와 공식은 색깔로 표시하고, 비슷한 개념은 표로 정리했으며, 복잡한 내용은 그림과 화살표로 연결했습니다.",
+        how: '수업 후 교과서와 문제집에서 중요한 개념을 추려 노트에 정리했습니다. 공부하면서 새롭게 알게 된 내용이나 헷갈리는 부분도 추가로 보완했습니다. 시험 때는 노트를 보며 핵심 내용만 찾아 여러 번 복습했습니다.',
+        change: '처음에는 내용을 단순히 빼곡히 적기만 했지만, 시행착오를 겪으며 중요한 내용을 이해하고 정리하는 습관을 가지게 되었습니다. 그 결과, 개념 이해가 쉬워지고 복습 효율이 좋아졌으며, 스스로 학습하는 자신감도 생겼습니다.',
+        points: ['핵심 개념을 스스로 선별해 요약', '표로 비교하고 화살표로 관계 연결', '그림과 색 표시로 복잡한 개념 시각화', '시험 전 빠르게 찾고 반복 복습'],
+        supri: '개념끼리 화살표로 이어 놓으니까 흐름이 한눈에 보이지? 비슷한 건 표로 나란히!' },
+      { id: 'jung-dora', char: './assets/b5f24bc8605090e661ea43e3994d0858.png', level: '중등', award: '우수', title: '도라에몽 노트', tagline: '한 권에 과목별로 정리하고 빠르게 찾아보는 학습노트', img: './assets/84415dfc7e95c14ff17b89cb002fdc85.jpg',
+        feature: "이 노트는 '도라에몽 노트'로, 두꺼운 노트 한 권에 인덱스로 과목별 섹션을 나누어 필기한 노트입니다. 여러 노트를 가지고 다니지 않아도 되고, 인덱스로 표시해 두어 어느 과목인지 헷갈리지 않아 필요한 내용을 빠르게 찾아볼 수 있는 것이 특징입니다.",
+        how: '1차로 개념을 필기하고, 문제를 풀면서 틀린 문제의 개념을 다시 찾아볼 때 활용했습니다. 또한 시험 전에 교과서의 중요한 부분만 따로 정리해 두고 직전에 보면서 핵심 개념을 다시 익혔습니다.',
+        change: '손으로 직접 쓰면서 개념이 더 오래 기억에 남았고, 새로운 개념을 정리할 때마다 앞의 내용을 다시 보며 자연스럽게 복습할 수 있었습니다. 내가 쓴 노트로 공부하다 보니 더 자주 읽고 반복 학습하게 되었고, 그 과정이 성적 향상에도 도움이 되었습니다.',
+        points: ['한 권에 과목별로 정리해 관리가 편리', '인덱스로 필요한 내용 빠르게 확인', '그림과 도식화로 개념을 쉽게 이해', '반복 학습으로 기억에 오래 남음'],
+        supri: '노트 한 권에 모든 과목이! 인덱스만 넘기면 필요한 게 바로 나와서 도라에몽 주머니 같아.' },
+      { id: 'go-tamgu', char: './assets/3c94afc1ec1aa632515691718f881023.png', level: '고등', award: '우수', title: '탐구 1등급 노트', tagline: '개념을 쌓고 오답을 표시하며 반복 복습하는 학습노트', img: './assets/45614b7aab8c71b05c353c9eca8da3b3.jpg',
+        feature: "이 노트는 '탐구 1등급 노트'로, 탐구 과목의 개념을 체계적으로 쌓고 반복 복습하기 위해 만든 노트입니다. 처음 개념은 연필로 정리하고, 문제를 풀며 틀린 개념은 빨간 볼펜, 모의고사 오답은 노란 형광펜, 계속 헷갈리는 부분은 색연필로 표시해 한눈에 확인할 수 있도록 정리했습니다. 특히 지리 과목은 직접 지도를 제작해 위치와 개념을 함께 익힐 수 있게 했습니다.",
+        how: '인강을 들으며 개념을 노트에 정리한 뒤 관련 문제를 풀고, 모의고사 오답은 챕터별로 다시 정리해 복기했습니다. 유형별 문제집을 풀면서 오개념이나 헷갈리는 내용은 볼펜과 색연필로 계속 체크하며 반복 확인했습니다.',
+        change: '학습노트를 꾸준히 쓰면서 개념 실수와 오개념이 눈에 띄게 줄었고, 틀린 내용을 그냥 넘기지 않고 다시 복기하는 습관이 생겼습니다. 노트에 직접 표시하며 공부하니 집중력과 자신감이 높아졌고, 모의고사 성적도 2~3등급 상승하는 변화로 이어졌습니다.',
+        points: ['색깔별 표시로 오개념과 오답을 빠르게 확인', '지도를 직접 제작해 지리 개념과 위치를 함께 학습', '인강과 문제풀이, 오답복기를 한 권에 연결', '반복 복습으로 실수 감소와 성적 향상'],
+        supri: '빨간 볼펜은 틀린 개념, 노란 형광펜은 모의고사 오답! 색마다 역할이 딱 정해져 있어.' },
+      { id: 'go-rainbow', char: './assets/e53ea777c8748e819cb47b6ba2bf8757.png', level: '고등', award: '우수', title: '무지개노트', tagline: '색깔로 개념을 연결하고 흐름을 만드는 학습노트', img: './assets/1f783261ef483ac46b22d57eab6d124c.jpg',
+        feature: "이 노트는 '무지개노트'로, 색깔을 활용해 개념을 연결하고 흐름을 만드는 학습노트입니다. 중요한 내용의 중요도와 성격을 색으로 구분하고, 별표와 밑줄, 화살표, 표 등을 활용해 개념을 구조화했습니다. 특히 역사에서는 사건의 흐름과 관계를, 국어 문법에서는 개념과 예문을 함께 정리한 것이 특징입니다.",
+        how: '수업 중에는 개념을 정리하고, 이후 문제를 풀며 틀린 내용은 노트에 표시해 보완했습니다. 역사 과목은 사건의 배경→전개→결과를 흐름으로 정리하고, 국어 문법은 개념과 예문을 함께 기록하며 이해했습니다. 시험 전에는 색으로 표시한 핵심 개념을 중심으로 빠르게 복습하고, 부족한 부분을 다시 정리했습니다.',
+        change: '개념을 단순히 적는 것이 아니라 핵심을 연결해 이해하는 습관이 생겼습니다. 역사에서는 사건을 흐름으로 파악하고, 국어 문법에서는 예문에 적용하며 정확히 이해하게 되었습니다. 복습 시간이 효율적으로 줄었고, 특히 모의고사 등급이 2~3등급 상승하는 등 성적과 자신감이 함께 향상되었습니다.',
+        points: ['색깔로 중요도와 성격을 구분해 가독성 UP', '화살표로 개념 간 흐름과 관계 연결', '과목별 특성에 맞는 정리 방식 활용', '오답과 추가 개념까지 담아 완성도 높은 복습'],
+        supri: '색깔로 중요도를 나누고, 역사는 배경에서 결과까지 흐름으로 쭉 이어서 정리했어.' }
+    ];
+    return this._notes;
+  }
+  worryList() {
+    return [
+      { id: 'forget', q: '공부한 걸 금방 까먹어', note: 'daesang', line: '복습한 횟수를 노트에 적어 봐! 대상 노트처럼 몇 번 봤는지 보이면 부족한 부분이 눈에 띄어.' },
+      { id: 'wrong', q: '틀린 문제를 또 틀려', note: 'go-tamgu', line: '틀린 이유마다 색을 정해 봐. 탐구 1등급 노트는 틀린 개념은 빨간 볼펜, 모의고사 오답은 노란 형광펜으로 표시했어.' },
+      { id: 'mix', q: '비슷한 개념이 자꾸 헷갈려', note: 'jung-link', line: '헷갈리는 개념은 표로 나란히 놓고, 관계는 화살표로 이어 봐. 개념 연결 노트가 딱 그 방법이야.' },
+      { id: 'messy', q: '노트가 여러 권이라 정신없어', note: 'jung-dora', line: '한 권에 과목별 인덱스를 붙여 봐! 도라에몽 노트는 두꺼운 노트 한 권으로 과목을 다 정리했어.' },
+      { id: 'flow', q: '외울 게 많아서 흐름이 안 잡혀', note: 'go-rainbow', line: '배경, 전개, 결과처럼 흐름으로 이어서 적어 봐. 무지개노트는 색깔로 중요도까지 나눴어.' },
+      { id: 'time', q: '시험 직전에 볼 시간이 없어', note: 'go1', line: '핵심만 카드로 만들어서 들고 다녀 봐! 고등 최우수 리뷰 노트는 카드로 틈틈이 복습했어.' }
+    ];
+  }
+  tipList() {
+    return [
+      { id: 'color', t: '색깔마다 역할 정하기', d: '핵심은 형광펜, 틀린 건 빨간 펜처럼 색에 뜻을 붙여요.' },
+      { id: 'wrong', t: '틀린 문제는 따로 표시하기', d: '포스트잇이나 색 표시로 오답을 다시 볼 수 있게 남겨요.' },
+      { id: 'table', t: '표와 그림으로 한눈에', d: '비교는 표로, 과정과 관계는 그림과 화살표로 정리해요.' },
+      { id: 'count', t: '복습한 횟수 적기', d: '몇 번 봤는지 기록하면 부족한 부분이 보여요.' }
+    ];
+  }
+  heroData() {
+    return [
+      { signal: '틀린 문제를 또 틀려요', lab: '탐구 1등급 노트 비법', line: '틀린 개념은 빨간 볼펜, 오답은 노란 형광펜!', reply: '색으로 표시해 볼게!' },
+      { signal: '공부한 게 금방 잊혀요', lab: '대상 과학노트 비법', line: '노트 아래에 복습 횟수를 적어 봐', reply: '몇 번 봤는지 기록할게!' },
+      { signal: '비슷한 개념이 헷갈려요', lab: '개념 연결 노트 비법', line: '표로 나란히, 관계는 화살표로!', reply: '표로 비교해 볼게!' },
+      { signal: '노트가 너무 여러 권이에요', lab: '도라에몽 노트 비법', line: '한 권에 과목별 인덱스를 붙여 봐', reply: '한 권으로 합칠래!' },
+      { signal: '역사 흐름이 안 잡혀요', lab: '무지개노트 비법', line: '배경, 전개, 결과로 이어서 적기', reply: '흐름으로 정리할게!' },
+      { signal: '시험 직전에 볼 게 없어요', lab: '리뷰 노트 비법', line: '핵심만 요약해서 들고 다니기', reply: '요약 노트 만들래!' }
+    ];
+  }
+  setupCrowd() {
+    const B = './assets/';
+    this.SP = { cap: [B + '3c94afc1ec1aa632515691718f881023.png', 1, 1], tree: [B + 'b5f24bc8605090e661ea43e3994d0858.png', 1, 1], study: [B + 'c70a5ed42d8bb8e874e729ef65073f6a.png', 1, 1], party: [B + 'e53ea777c8748e819cb47b6ba2bf8757.png', 1, 1], big: [B + 'fc776d46fe98507ea577f8d9280c4076.png', 1, 1], book: [B + '8629c00f8a626189970c507e8b5d0ae4.png', 1, 1], q: [B + '97108beedf0f28e31a3428b37deb2797.png', 1, 1], duo: [B + 'ae8b7398a0684a975af29cb77bec014d.png', 1, 1], bush: [B + '6de99799b6e69fa9bb8adee82becd05c.png', 1, 1], tglass: [B + 'a736c7afbafcc9b96013b23ef07ee0b5.png', 1, 1], sweat: [B + '78f5688859f635cefe6904a2f2596ef9.png', 1, 1], hungry: [B + 'a07ae1304204a70cc14387da04c87abb.png', 1, 1] };
+    let seed = 11;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    this.rows = [
+      { d: 0, list: ['tree', 'hungry', 'duo', 'bush', 'book', 'sweat', 'cap'], dur: 64, dir: 1, bottom: 196, h: 86, gap: 125 },
+      { d: 1, list: ['big', 'study', 'sweat', 'tglass', 'book', 'duo'], dur: 48, dir: -1, bottom: 104, h: 118, gap: 175 },
+      { d: 2, list: ['q', 'party', 'bush', 'study', 'cap', 'tglass'], dur: 38, dir: 1, bottom: 12, h: 150, gap: 210 }
+    ];
+    this.walkers = []; let i = 0, off = 0;
+    this.rows.forEach((row) => row.list.forEach((name, k) => {
+      const h = row.h * this.SP[name][2] * (0.95 + rnd() * 0.1), w = Math.round(h * this.SP[name][1]);
+      this.walkers.push({ id: 'w' + i, s: name, d: row.d, k: k, dir: rnd() < 0.5 ? 1 : -1, dur: row.dur, w: w, half: Math.round(w / 2), bottom: row.bottom + (off = Math.round(rnd() * 10)), stepDur: (0.48 + rnd() * 0.2).toFixed(2), stepDelay: (-rnd()).toFixed(2), z: 10 + row.d * 10 + (10 - off) });
+      i++;
+    }));
+    this.lanes = this.rows.map((r) => r.list.length);
+    this.R = [null, null]; this.done = {}; this.compose = null; this.di = 0; this.bumpN = 0; this.markN = 0; this.wEl = {}; this.wRefs = {}; this.timers = []; this.sim = {}; this.now = 0; this.started = false;
+  }
+  measureLanes() {
+    const st = this.stageEl; if (!st) return;
+    const travel = st.offsetWidth * 1.28;
+    const lanes = this.rows.map((r) => Math.max(2, Math.min(r.list.length, Math.floor(travel / r.gap))));
+    if (lanes.join() === this.lanes.join() && this.offsets) return;
+    this.lanes = lanes;
+    this.offsets = this.rows.map((r, ri) => {
+      const n = lanes[ri], minF = Math.min(0.9 / n, (r.h * 1.15) / travel);
+      const wts = []; for (let k = 0; k < n; k++) wts.push(0.15 + Math.random() * Math.random() * 1.6);
+      const sum = wts.reduce((a, b) => a + b, 0); const spare = 1 - n * minF;
+      const start = Math.random(); let acc = start; const out = [];
+      for (let k = 0; k < n; k++) { out.push(acc % 1); acc += minF + spare * (wts[k] / sum); }
+      return out;
+    });
+    this.bumpView();
+  }
+  simInit(w, W, spawn) {
+    const ri = w.d, s = { v: 0, base: [24, 32, 44][ri] * (0.72 + Math.random() * 0.6), pauseUntil: 0, nextPause: this.now + 2 + Math.random() * 9, moving: null };
+    const others = this.walkers.filter((o) => o !== w && o.d === ri && this.sim[o.id]);
+    let x, tries = 0;
+    do {
+      x = spawn ? (w.dir > 0 ? -w.w - Math.random() * 160 : W + w.w + Math.random() * 160) : Math.random() * (W + 160) - 80;
+      tries++;
+    } while (tries < 50 && others.some((o) => Math.abs(this.sim[o.id].x - x) < (o.w + w.w) / 4));
+    s.x = x; this.sim[w.id] = s;
+  }
+  tick(dt) {
+    const st = this.stageEl; if (!st) return;
+    const W = st.offsetWidth; this.now += dt;
+    const locked = {}; this.R.forEach((r) => { if (r) locked[r.wid] = true; });
+    const vis = this.walkers.filter((w) => w.k < this.lanes[w.d]);
+    vis.forEach((w) => { if (!this.sim[w.id]) this.simInit(w, W, this.started); });
+    const byId = {}; vis.forEach((w) => { byId[w.id] = w; });
+    vis.forEach((w) => {
+      const s = this.sim[w.id];
+      if (s.dy === undefined) { s.dy = 0; s.stuck = 0; s.passId = null; }
+      let target = s.base;
+      if (locked[w.id]) target = 0;
+      else if (this.now < s.pauseUntil) target = 0;
+      else if (this.now > s.nextPause) {
+        const tail = vis.some((o) => { if (o === w || o.d !== w.d || o.dir !== w.dir || !this.sim[o.id]) return false; const dx = (s.x - this.sim[o.id].x) * w.dir; return dx > 0 && dx - (o.w + w.w) / 2 < 90; });
+        if (tail) s.nextPause = this.now + 1.5;
+        else { s.pauseUntil = this.now + 0.7 + Math.random() * 2; s.nextPause = s.pauseUntil + 5 + Math.random() * 11; target = 0; }
+      }
+      let gap = Infinity, ahead = null, aheadW = null;
+      vis.forEach((o) => {
+        if (o === w || o.d !== w.d || o.dir !== w.dir || o.id === s.passId || !this.sim[o.id]) return;
+        const so = this.sim[o.id], dx = (so.x - s.x) * w.dir;
+        if (dx > 0) { const g = dx - (o.w + w.w) / 2; if (g < gap) { gap = g; ahead = so; aheadW = o; } }
+      });
+      const touch = -Math.min(w.w, 140) * 0.5;
+      if (ahead) {
+        if (gap < touch + 6) { target = 0; s.stuck += dt; }
+        else { s.stuck = 0; if (gap < 50) target = Math.min(target, ahead.v + (gap - touch) * 0.5); }
+        if (!locked[w.id] && !s.passId && s.stuck > 0.6 && ahead.v < s.base * 0.7 && this.now >= s.pauseUntil) {
+          s.passId = aheadW.id; s.passDir = locked[aheadW.id] ? -1 : (Math.random() < 0.5 ? -1 : 1); s.stuck = 0;
+        }
+      } else s.stuck = 0;
+      if (s.passId) {
+        const so = this.sim[s.passId], ow = byId[s.passId];
+        if (!so || !ow || (so.x - s.x) * w.dir < -(ow.w + w.w) / 2 - 6) {
+          s.passId = null;
+          const el0 = this.wEl[w.id]; if (el0) el0.style.zIndex = String(w.z);
+        }
+      }
+      let cross = 0;
+      if (!s.passId && !locked[w.id]) vis.forEach((o) => {
+        if (cross || o === w || o.d !== w.d || o.dir === w.dir || !this.sim[o.id]) return;
+        const dx = (this.sim[o.id].x - s.x) * w.dir, reach = (o.w + w.w) / 2 + 30;
+        if (dx > -reach && dx < reach + 40) cross = w.z > o.z ? 1 : -1;
+      });
+      s.dy += ((s.passId ? s.passDir * 12 : cross * 9) - s.dy) * Math.min(1, dt * 5);
+      s.v += (target - s.v) * Math.min(1, dt * 4);
+      s.x += w.dir * s.v * dt;
+      if ((w.dir > 0 && s.x > W + w.w) || (w.dir < 0 && s.x < -w.w)) { delete this.sim[w.id]; this.simInit(w, W, true); const e0 = this.wEl[w.id]; if (e0 && !locked[w.id]) e0.style.zIndex = String(w.z); }
+      const el = this.wEl[w.id], ss = this.sim[w.id];
+      if (el) {
+        el.style.transform = 'translate3d(' + ss.x.toFixed(1) + 'px,' + (ss.dy || 0).toFixed(1) + 'px,0)';
+        if (ss.passId) { const pw = byId[ss.passId]; el.style.zIndex = String((locked[ss.passId] ? 90 : pw.z) + ss.passDir); }
+        const moving = ss.v > 5;
+        if (moving !== ss.moving) { ss.moving = moving; const stp = el.querySelector('.step'); if (stp) stp.style.animationPlayState = moving ? 'running' : 'paused'; }
+      }
+    });
+    this.started = true;
+  }
+  rowBusy() {
+    const b = {}; this.R.forEach((r) => { if (r) { const w = this.walkers.find((x) => x.id === r.wid); if (w) b[w.d] = true; } }); return b;
+  }
+  geo() {
+    const st = this.stageEl; if (!st) return null;
+    const r = st.getBoundingClientRect(); const k = r.width / (st.offsetWidth || 1) || 1;
+    return { r: r, k: k, W: st.offsetWidth, H: st.offsetHeight };
+  }
+  wPos(id, g) {
+    const el = this.wEl[id]; if (!el || !g) return null;
+    const b = el.getBoundingClientRect();
+    return { x: (b.left + b.width / 2 - g.r.left) / g.k, top: (b.top - g.r.top) / g.k, h: b.height / g.k };
+  }
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+  bumpView() { this.setState({ v: (this.state.v || 0) + 1 }); }
+  startReach(forceId) {
+    const slot = this.R[0] ? (this.R[1] ? -1 : 1) : 0; if (slot < 0) return;
+    const g = this.geo(); if (!g) return;
+    const busy = {}; const xs = []; this.R.forEach((r) => { if (r) { busy[r.wid] = 1; xs.push(r.x); } });
+    let pick = null;
+    const rb = this.rowBusy();
+    if (forceId) { const fw = this.walkers.find((x) => x.id === forceId); if (busy[forceId] || !fw) return; pick = forceId; }
+    else {
+      const ok = this.walkers.filter((w) => {
+        if (w.d < 1 || busy[w.id] || w.k >= this.lanes[w.d]) return false;
+        const p = this.wPos(w.id, g); if (!p) return false;
+        return p.x > g.W * 0.1 && p.x < g.W * 0.9 && Math.abs(p.x - g.W / 2) > 110 && xs.every((x) => Math.abs(x - p.x) > 240);
+      });
+      if (!ok.length) return;
+      pick = ok[Math.floor(Math.random() * ok.length)].id;
+    }
+    const pos = this.wPos(pick, g); if (!pos) return;
+    const D = this.heroData(); const d = D[this.di++ % D.length];
+    const r = { wid: pick, d: d, st: 1, x: pos.x, arc: null };
+    this.R[slot] = r; this.bumpView();
+    this.later(900, () => {
+      r.st = 2; this.compose = { lab: d.lab, line: d.line, n: 0, r: r }; this.bumpView();
+      const c = this.compose;
+      const typer = setInterval(() => { if (this.compose !== c) { clearInterval(typer); return; } c.n = Math.min(d.line.length, c.n + 1); this.bumpView(); if (c.n >= d.line.length) clearInterval(typer); }, 45);
+      this.timers.push(typer);
+    });
+    this.later(1950, () => {
+      r.st = 3; if (this.compose && this.compose.r === r) this.compose = null;
+      const g2 = this.geo(); const p2 = this.wPos(pick, g2); const sb = this.supriEl ? this.supriEl.getBoundingClientRect() : null;
+      if (g2 && p2 && sb) {
+        const sx = (sb.left + sb.width * (p2.x > g2.W / 2 ? 0.78 : 0.22) - g2.r.left) / g2.k, sy = (sb.top + sb.height * 0.66 - g2.r.top) / g2.k;
+        const hx = p2.x, hy = p2.top + p2.h * 0.3;
+        const cx = (sx + hx) / 2, cy = Math.min(sy, hy) - (50 + Math.abs(hx - sx) * 0.12);
+        r.arc = { d: 'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + hx.toFixed(1) + ' ' + hy.toFixed(1), vb: '0 0 ' + g2.W + ' ' + g2.H };
+      }
+      this.bumpN++; this.bumpView();
+    });
+    this.later(2800, () => { r.st = 4; this.done[pick] = true; this.markN++; this.bumpView(); });
+    this.later(4300, () => { r.st = 5; this.bumpView(); });
+    this.later(5400, () => { const i = this.R.indexOf(r); if (i >= 0) this.R[i] = null; this.bumpView(); });
+  }
+  componentDidMount() {
+    this.measureLanes();
+    this.onResize = () => this.measureLanes();
+    window.addEventListener('resize', this.onResize);
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.tick(0);
+    if (!reduce) {
+      let last = performance.now();
+      const loop = (ms) => { const dt = Math.min(0.1, Math.max(0, (ms - last) / 1000)); last = ms; this.tick(dt); this.raf = requestAnimationFrame(loop); };
+      this.raf = requestAnimationFrame(loop);
+      this.later(900, () => this.startReach());
+      this.heroTimer = setInterval(() => this.startReach(), 2700);
+    }
+    const start = Date.now();
+    this.countTimer = setInterval(() => {
+      const p = Math.min(1, (Date.now() - start) / 1400);
+      this.setState({ p: p });
+      if (p >= 1) clearInterval(this.countTimer);
+    }, 40);
+  }
+  componentWillUnmount() {
+    clearInterval(this.heroTimer);
+    if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.onResize) window.removeEventListener('resize', this.onResize);
+    (this.timers || []).forEach((t) => { clearTimeout(t); clearInterval(t); });
+    clearInterval(this.countTimer);
+  }
+  nextLine(tapped) {
+    const n = this.lines().length;
+    this.setState({ line: (this.state.line + 1) % n, jump: tapped ? this.state.jump + 1 : this.state.jump });
+  }
+  openNote(id) {
+    this.setState({ sel: id, tab: 'feature', tabKey: this.state.tabKey + 1, openKey: this.state.openKey + 1 });
+    setTimeout(() => { if (this.detailEl && this.detailEl.scrollIntoView) this.detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  }
+  renderVals() {
+    const s = this.state;
+    const N = this.notes();
+    const ease = 1 - Math.pow(1 - s.p, 3);
+    const lines = this.lines();
+    const badge = (a) => (a === '최우수' ? '#FFE066' : a === '대상' ? '#FFC83D' : '#BFE6F8');
+    const filters = [['all', '전체'], ['초등', '초등'], ['중등', '중등'], ['고등', '고등']].map((f) => {
+      const on = s.filter === f[0];
+      return { label: f[1], pressed: on ? 'true' : 'false', pick: () => this.setState({ filter: f[0] }), bg: on ? '#10233F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10233F', bd: on ? '#10233F' : '#9CC3E0' };
+    });
+    const list = N.filter((n) => n.id === 'daesang' || s.filter === 'all' || n.level === s.filter).map((n) => Object.assign({}, n, {
+      crown: n.id === 'daesang', charH: n.id === 'daesang' ? '103px' : '86px', charB: n.id === 'daesang' ? '-26px' : '-22px', badgeBg: badge(n.award), ring: s.sel === n.id ? '#0A64C8' : '#CFE3F1', open: () => this.openNote(n.id)
+    }));
+    const selN = N.find((n) => n.id === s.sel) || null;
+    const sel = selN ? Object.assign({}, selN, { badgeBg: badge(selN.award), level: selN.id === 'daesang' ? '대상작' : selN.level }) : { img: '', char: '', title: '', level: '', award: '', supri: '', points: [], badgeBg: '#FFFFFF' };
+    const tabs = [['feature', '노트 특징'], ['how', '이렇게 활용했어요'], ['change', '달라진 점']].map((t) => {
+      const on = s.tab === t[0];
+      return { label: t[1], pressed: on ? 'true' : 'false', bg: on ? '#10233F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10233F', pick: () => this.setState({ tab: t[0], tabKey: s.tabKey + 1 }) };
+    });
+    const W = this.worryList();
+    const wSel = W.find((w) => w.id === s.worry) || null;
+    const worries = W.map((w) => {
+      const on = s.worry === w.id;
+      return { q: w.q, pressed: on ? 'true' : 'false', bg: on ? '#FFE066' : '#FFFFFF', fg: '#10233F', pick: () => this.setState({ worry: w.id, wjump: s.wjump + 1 }) };
+    });
+    const wNote = wSel ? N.find((n) => n.id === wSel.note) : null;
+    const T = this.tipList();
+    const tips = T.map((c) => {
+      const on = !!s.checks[c.id];
+      return { t: c.t, d: c.d, pressed: on ? 'true' : 'false', bg: on ? '#1B3A5E' : 'transparent', bd: on ? '#FFE066' : '#3A5576', box: on ? '#FFE066' : 'transparent', tick: on ? '#10233F' : 'transparent',
+        toggle: () => { const next = Object.assign({}, s.checks); next[c.id] = !on; this.setState({ checks: next }); } };
+    });
+    const count = T.filter((c) => s.checks[c.id]).length;
+    const FR = [['duo', 96, '꼬마 친구들'], ['tree', 96, '나무 친구'], ['study', 96, '공부하는 친구'], ['s6', 104, '안경 쓴 수프리'], ['party', 96, '파티 친구'], ['q', 96, '궁금한 친구'], ['sweat', 96, '땀 흘리는 친구'], ['cap', 96, '졸업모자 친구'], ['bush', 96, '덤불 친구'], ['tglass', 96, '책 읽는 친구'], ['hungry', 96, '배고픈 친구'], ['book', 96, '책 든 친구']];
+    const URL = {"duo": "./assets/ae8b7398a0684a975af29cb77bec014d.png", "tree": "./assets/b5f24bc8605090e661ea43e3994d0858.png", "study": "./assets/c70a5ed42d8bb8e874e729ef65073f6a.png", "s6": "./assets/f2969413e5e93d68253cda53afff48d8.png", "party": "./assets/e53ea777c8748e819cb47b6ba2bf8757.png", "q": "./assets/97108beedf0f28e31a3428b37deb2797.png", "sweat": "./assets/78f5688859f635cefe6904a2f2596ef9.png", "cap": "./assets/3c94afc1ec1aa632515691718f881023.png", "bush": "./assets/6de99799b6e69fa9bb8adee82becd05c.png", "tglass": "./assets/a736c7afbafcc9b96013b23ef07ee0b5.png", "hungry": "./assets/a07ae1304204a70cc14387da04c87abb.png", "book": "./assets/8629c00f8a626189970c507e8b5d0ae4.png"};
+    const fj = s.fj || {};
+    const friends = FR.map((f, i) => {
+      const k = fj[f[0]] || 0;
+      return { src: URL[f[0]], h: f[1], label: f[2] + ' 누르기', cls: k === 0 ? (i % 2 ? 'wig2' : 'wig') : (k % 2 ? 'jumpA' : 'jumpB'),
+        tap: () => { const next = Object.assign({}, fj); next[f[0]] = k + 1; this.setState({ fj: next }); } };
+    });
+    const act = {}; this.R.forEach((r) => { if (r) act[r.wid] = r; });
+    const poseName = this.R.some((r) => r && r.st === 4) ? 'happy' : 'laptop';
+    const rb = this.rowBusy();
+    const crowd = this.walkers.filter((w) => w.k < this.lanes[w.d]).map((w) => {
+      const r = act[w.id], st = r ? r.st : 0, rep = st >= 4;
+      if (!this.wRefs[w.id]) this.wRefs[w.id] = (el) => { this.wEl[w.id] = el; };
+      return { ref: this.wRefs[w.id], src: this.SP[w.s][0], w: w.w, half: w.half, bottom: w.bottom, z: r ? 90 : w.z, dur: w.dur, delay: (-(w.dur * (this.offsets ? this.offsets[w.d][w.k] : w.k / this.lanes[w.d]))).toFixed(2), stepDur: w.stepDur, stepDelay: w.stepDelay,
+        walkCls: w.dir > 0 ? 'walkR' : 'walkL', flip: w.dir > 0 ? 1 : -1, play: rb[w.d] ? 'paused' : 'running',
+        filter: w.d === 0 ? 'saturate(.55) brightness(1.15) opacity(.75)' : 'none',
+        hasTip: st >= 1 && st < 5, tipCls: rep ? 'flipIn' : 'popA', tag: rep ? '해결' : '고민', tagBg: rep ? '#DFF5EA' : '#FFF1C2', tagFg: rep ? '#0F6B45' : '#7A5A12', tipText: r ? (rep ? r.d.reply : r.d.signal) : '',
+        hopCls: st === 4 ? 'jumpA' : '', hasDone: rep, hasRing: st === 4,
+        tap: () => this.startReach(w.id), label: '지나가는 친구에게 비법 보내기' };
+    });
+    const cheers = ['하나씩 눌러서 체크해 봐!', '좋아, 시작이 반이야!', '벌써 절반! 나도 신났어.', '하나만 더 하면 완성이야!', '완벽해! 이제 너만의 학습노트를 시작해 봐.'];
+    return {
+      line: lines[s.line], lineNo: s.line + 1, lineTotal: lines.length,
+      bubbleCls: s.line % 2 ? 'popA' : 'popB',
+      jumpCls: (s.jump + this.bumpN) === 0 ? '' : ((s.jump + this.bumpN) % 2 ? 'jumpA' : 'jumpB'),
+      tapSupri: () => { this.setState({ jump: s.jump + 1 }); this.startReach(); },
+      markCls: 'mkA',
+      stageRef: (el) => { this.stageEl = el; },
+      supriRef: (el) => { this.supriEl = el; },
+      poseCompose: poseName === 'happy' ? '0' : '1', poseHappy: poseName === 'happy' ? '1' : '0',
+      hasCompose: !!this.compose,
+      composeLab: this.compose ? this.compose.lab : '',
+      composeText: this.compose ? this.compose.line.slice(0, this.compose.n) : '',
+      arcs: [0, 1].map((i) => { const r = this.R[i]; const on = !!(r && r.arc && r.st >= 3); return { show: on, d: on ? r.arc.d : 'M 0 0', vb: on ? r.arc.vb : '0 0 10 10', op: !on ? '0' : (r.st === 3 ? '0.9' : (r.st === 4 ? '0.45' : '0')), fly: on && r.st === 3 }; }),
+      crowd: crowd,
+      mkW: (ease * 100).toFixed(1) + '%', n1: Math.round(118 * ease), n2: Math.round(434 * ease), n3: Math.round(30 * ease), n4: Math.round(8 * ease),
+      filters: filters, list: list,
+      hasSel: !!selN, noSel: !selN, sel: sel,
+      detailCls: s.openKey % 2 ? 'popA' : 'popB',
+      detailRef: (el) => { this.detailEl = el; },
+      closeSel: () => this.setState({ sel: null }),
+      tabs: tabs, tabText: selN ? selN[s.tab] : '', tabCls: s.tabKey % 2 ? 'txtB' : 'txtA',
+      worries: worries, hasWorry: !!wSel,
+      worryLine: wSel ? wSel.line : '고민을 하나 골라 봐. 우수 노트 친구들의 비법 중에서 딱 맞는 걸 찾아 줄게!',
+      worryImg: wNote ? wNote.char : './assets/78f5688859f635cefe6904a2f2596ef9.png',
+      worryCls: wSel ? (s.wjump % 2 ? 'jumpA' : 'jumpB') : 'bob',
+      worryPop: s.wjump % 2 ? 'popA' : 'popB',
+      worryCta: wNote ? ("'" + wNote.title + "' 자세히 보기") : '',
+      goWorryNote: () => { if (wSel) { this.setState({ filter: 'all' }); this.openNote(wSel.note); } },
+      tips: tips, checkCount: count, checkPct: count * 25, cheer: cheers[count], cheerCls: count === 4 ? 'cheer' : 'bob', cheerImg: ['./assets/e40f8c89a673f4c155f5ed27bac1de59.png', './assets/c70a5ed42d8bb8e874e729ef65073f6a.png', './assets/ae8b7398a0684a975af29cb77bec014d.png', './assets/78f5688859f635cefe6904a2f2596ef9.png', './assets/e53ea777c8748e819cb47b6ba2bf8757.png'][count],
+      friends: friends
+    };
+  }
+}
+</script>
+</body>
+</html>
