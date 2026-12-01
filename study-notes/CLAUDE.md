@@ -8,14 +8,22 @@
   - GNB 메뉴 클릭 보정: 203부터 원본에 `goTo(id)`(onClick `{{go.about}}` 등)와 감지 잠금이 들어왔지만 잠금이 1.2초 고정이라 긴 이동 중엔 다시 깜빡인다. `goTo`의 `spyLock = Date.now() + 1200 …` 줄을 "스크롤 멈출 때까지 잠금"(`spySettle` 400ms·`spyMax` 2.5s 타이머 + `unlockSpy`, onSpy는 잠금 중이면 settle 타이머만 연장) 버전으로 바꾸고, 데스크톱 메뉴 `<a>`에 `aria-current="{{cA/cJ/cR/cN}}"`를 단다. 새 zip을 반영할 때 이전 recruit.dc.html에서 옮겨 온다.
   - 수상 노트 상세 스크롤: 원본 `openNote`는 `scrollIntoView({block:'start'})`라 상세 위쪽이 GNB에 가린다. GNB 아래 보이는 영역의 세로 가운데로 스크롤하는 버전(화면보다 길면 GNB 바로 아래 8px)으로 바꾼다. 새 zip을 반영할 때 이전 recruit.dc.html에서 옮겨 온다.
   - 지난 회차 돌아보기 숫자 카운트: 원본은 페이지 로드 때 1.4초로 끝나 내려가면 이미 멈춰 있다. 구역에 `id="stats"`를 달고, componentDidMount의 countTimer를 IntersectionObserver(35% 보이면 시작)로 2.5초 동안 한 번 세는 버전으로 바꾼다. 새 zip을 반영할 때 이전 recruit.dc.html에서 옮겨 온다.
-  - 등장 애니메이션(은은하게): 원본에 없다. `<helmet>` 스타일 끝의 `.rv` CSS 4줄과 `setupReveal()` 메서드(componentDidMount 끝에서 호출, unmount에서 `rvObs.disconnect()`)를 옮겨 온다. 대상은 마크업이 아니라 `setupReveal()` 안의 선택자 목록으로 정하니, 새 zip에서 구역 클래스·id(whyCard, stepCard, infoGrid, judge, stats, archive, tipBox, ctaTop 등)가 바뀌었는지만 확인한다. 값: 16px(모바일 12px) 위로, 0.5초, 동시 등장 0.07초 간격(최대 0.28초), 한 번만. 움직임 줄이기 설정이면 끈다.
-  - 왜 참여해야 할까 카드(모바일): 원본은 01~03 보조 텍스트가 오른쪽 아래 캐릭터와 겹친다(04만 `<br class="mbr">` 있음). 01~03 문장에도 `<br class="mbr">`(모바일 전용 줄바꿈)를 넣고, `@media (max-width:720px){.whyCard p{padding-right:100px}}`로 그림 자리를 비운다.
+  - 등장 애니메이션(은은하게): 원본에 없다. `<helmet>` 스타일 끝의 `.rv` CSS 4줄과 `setupReveal()` 메서드(componentDidMount 끝에서 호출, unmount에서 `rvObs.disconnect()`)를 옮겨 온다. 대상은 마크업이 아니라 `setupReveal()` 안의 선택자 목록으로 정하니, 새 zip에서 구역 클래스·id(whyCard, record·infoGrid, judge, stats·funnel, archive, teaser, tipBox, ctaTop 등)가 바뀌었는지만 확인한다. 값: 16px(모바일 12px) 위로, 0.5초, 동시 등장 0.07초 간격(최대 0.28초), 한 번만. 움직임 줄이기 설정이면 끈다.
+  - 참여 후기 카드(모바일, 원본 '왜 참여해야 할까'): 원본은 01~03 보조 텍스트가 오른쪽 아래 캐릭터와 겹친다(04만 `<br class="mbr">` 있음). 01~03 문장에도 `<br class="mbr">`(모바일 전용 줄바꿈)를 넣고, `@media (max-width:720px){.whyCard p{padding-right:100px}}`로 그림 자리를 비운다.
   - 이미지 보호: `<helmet>` 스타일의 `img{-webkit-touch-callout:none;…}` 한 줄과 `setupImgGuard()`(이미지 위 contextmenu·dragstart 막기, componentDidMount 끝에서 호출, unmount에서 해제)를 옮겨 온다. pointer-events는 쓰지 않는다(버튼 안 이미지 탭이 죽음).
-  - 심사 기준 모바일 말풍선 "노하우도 30점이나 돼!": 원본 16px 한 줄은 너무 작다. 20px · 패딩 12px 18px, `노하우도<br><b style="font-size: 24px">30점</b>이나 돼!` 두 줄로 바꾼다(한 줄로 키우면 옆 수프리와 겹침). 말풍선이 좁아져 왼쪽에 떨어지므로 감싼 줄의 `justify-content: space-between`을 `flex-end`로 바꿔 수프리와 살짝 겹치게 붙인다. 겹침은 수프리 버튼 margin-left -28px → -16px. 수프리 위치(오른쪽 끝)는 바꾸지 않는다.
+  - 심사 기준 모바일 말풍선 "노하우도 30점이나 됐어!"(원본 "…돼!"): 원본 16px 한 줄은 너무 작다. 20px · 패딩 12px 18px, `노하우도<br><b style="font-size: 24px">30점</b>이나 됐어!` 두 줄로 바꾼다(한 줄로 키우면 옆 수푸리와 겹침). 말풍선이 좁아져 왼쪽에 떨어지므로 감싼 줄의 `justify-content: space-between`을 `flex-end`로 바꿔 수푸리와 살짝 겹치게 붙인다. 겹침은 수푸리 버튼 margin-left -28px → -16px. 수푸리 위치(오른쪽 끝)는 바꾸지 않는다.
   - 수상 노트 사진 확대 보기(원본에 없음): PC는 노트 상세 사진(`{{sel.img}}`)을 `zoomBtn` 버튼으로 감싸 `{{zoomSel}}`, 모바일은 카드 앞면 div에 `position: relative`를 주고 사진 오른쪽 위에 🔍 버튼(`{{c.zoom}}`, 사진 탭은 원래대로 카드 뒤집기)을 단다. 푸터 바로 앞에 `<sc-if value="{{hasZoom}}">` 확대 창(`zoomBox`·`zoomImg`·`zoomClose`)을 두고, `openZoom`/`closeZoom` 메서드, list 매핑의 `zoom`, renderVals의 `zoomSel·hasZoom·zoomSrc·zoomAlt·closeZoom`, Esc 키(`onZoomKey`), 스타일 3줄(zoomFade·zoomPop)을 옮겨 온다. 배경·사진·닫기·Esc로 닫히고, 열린 동안 배경 스크롤을 막는다.
-  - 히어로 포물선(모바일): 원본은 보내는 방향에 따라 수프리 폭의 22%·78%에서 출발해 옆에서 내려오는 것처럼 보인다. r.st = 3 블록의 `sx` 계산에서 `g2.W < 720`이면 0.5(가운데)로 고정한다. PC는 원본 그대로.
-  - 히어로 정리: 제목 아래 버튼 2개(공모전 참여하기 · 지난 우수작 구경하기) 줄을 지우고, 캐릭터 무대(`ref="{{stageRef}}"`)의 margin-top 44px → 20px. 제목 위 배지 문구 "모집 기간" → "지난 활동"(날짜는 그대로). 
-  - 참여 방법 구역(`id="join"`, "참여는 이렇게!" 3단계 + 모집 정보)은 숨김 보관: 지우지 않고 `<sc-if value="{{showJoin}}">`로 감싸고 renderVals에 `showJoin: false`. 다시 보이려면 true로 바꾼다. 새 zip을 반영할 때도 같은 방식으로 감싼다.
+  - 히어로 걷는 친구들 방향: 원본은 모든 그림이 오른쪽을 본다고 가정해 뒤집는데, `q`(물음표 친구)와 `tglass`(안경·책 친구) 그림은 왼쪽을 봐서 뒤로 걷는다(문워크). setupCrowd의 `this.SP`에서 두 항목에 넷째 값 `-1`을 주고, renderVals crowd의 `flip`을 `(w.dir > 0 ? 1 : -1) * (this.SP[w.s][3] || 1)`로 바꾼다. 새 그림이 추가되면 보는 방향을 확인한다.
+  - 히어로 포물선(모바일): 원본은 보내는 방향에 따라 수푸리 폭의 22%·78%에서 출발해 옆에서 내려오는 것처럼 보인다. r.st = 3 블록의 `sx` 계산에서 `g2.W < 720`이면 0.5(가운데)로 고정한다. PC는 원본 그대로.
+  - 회고 페이지 전환(2026-12, 모집·발표 끝남): 페이지는 '모집 안내'가 아니라 '지난 공모전 회고 + 다음 회차 예고'다. 새 zip을 반영할 때 이전 recruit.dc.html의 문구를 그대로 옮겨 오고, 아래를 지킨다.
+    - 캐릭터 이름은 "수푸리"(수프리 아님). 새 zip에 "수프리"가 있으면 문구, aria-label, 주석까지 모두 고친다.
+    - 말투: 학생 대상 해요체, 모집 안내("도전해 보세요", "제출해 주세요")는 과거형으로. 정보 제목은 질문형. 가운데점(·) 나열, 말줄임표(…) 금지. 다음 회차 날짜는 쓰지 않는다.
+    - 히어로: 배지 "지난 활동 2026. 9. 14. ~ 10. 30.", 제목 "나만의 학습노트 / 우수작 결과 확인하기!"(노란 형광 밑줄은 "우수작 결과"에만, 모바일은 "확인하기!" 앞에서 줄바꿈 `<br class="mbr">`). 상단 GNB 이름은 "나만의 학습노트 공모전 결과", 버튼 없음. 캐릭터 무대 margin-top 20px.
+    - 참여 방법 3단계(stepCard)는 삭제. 그 아래 모집 정보 상자만 `id="record"` "지난 회차 기록"으로 남기고(발표 "2026. 11. 11.(수) 발표 완료"), 구글폼 안내는 과거형. 이 구역은 지금 숨김 보관: `<sc-if value="{{showRecord}}">`로 감싸고 renderVals에 `showRecord: false`(다시 보이려면 true).
+    - 심사 기준 제목 아래 반전 문구("노트 사진만 봤을 것 같죠?…")는 넣지 않는다.
+    - 참여 이유 카드 → 참여 후기(과거형). "모의고사 2~3등급" 같은 근거 없는 성적 문구는 쓰지 않는다.
+    - 지난 회차 숫자 118명 → 434장 → 30건 → 8명(대상 1, 최우수 3, 우수 4), 아래 강조 문구 "434장 중 단 8장"(`.funnel`). 공통점 상자 앞에 궁금증 문구(`.teaser`, "그런데 수상자 8명이 모두 공통점이 있었어요. 뭘까요?")를 두고, 답은 공통점 상자 제목 "정답은 '한눈에 보이는 노트'였어요"(설명: 색, 표, 그림 + 아래 4가지로 점검, 문장마다 줄바꿈)에서 공개한다. '반복 복습'처럼 체크리스트 한 항목만 가리키는 답은 쓰지 않는다.
+    - 마무리 구역(`id="apply"`)은 다음 회차 예고("다음 공모전, 내 노트로 미리 준비해 볼까?")만, 버튼 없음. 구글폼 링크는 어디에도 두지 않는다.
+    - GNB는 3개(공모 안내 · 심사 기준 · 수상 노트). '신청하기' 탭 없음, 감지 순서 about → judge → archive, goTo·go 목록에도 apply·join 없음.
   - 모바일: 별도 파일 없이 recruit.dc.html의 반응형(≤720px)으로 보여 준다. RecruitMobile.dc.html은 Recruit와 같은 코드(하단 고정 바 `.mbar`만 삭제)라 반영하지 않는다. 203 Recruit는 `.mbar` CSS만 지워지고 요소가 남아 PC에도 바가 뜨므로 `.mbar` 요소를 지운다.
-  - GNB는 3개(공모 안내 · 심사 기준 · 수상 노트). '신청하기' 탭은 PC 메뉴·모바일 메뉴 모두에서 지웠고, 감지 목록에서도 apply와 "페이지 끝이면 apply" 줄을 뺐다(감지 순서 about → judge → archive). 맨 아래 마무리 구역(`id="apply"`, "다음 우수학생은 바로 여러분!")은 남기되 공모전 참여하기 버튼은 지운다. 새 zip을 반영할 때도 같게 한다.
 - `_runtime/`은 이 폴더 전용 런타임(루트 support.js와 별개). 루트 GNB·Footer를 불러오지 않는다.
