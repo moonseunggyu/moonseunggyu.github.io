@@ -14,6 +14,8 @@
   - 심사 기준 모바일 말풍선 "노하우도 30점이나 돼!": 원본 16px 한 줄은 너무 작다. 20px · 패딩 12px 18px, `노하우도<br><b style="font-size: 24px">30점</b>이나 돼!` 두 줄로 바꾼다(한 줄로 키우면 옆 수프리와 겹침). 말풍선이 좁아져 왼쪽에 떨어지므로 감싼 줄의 `justify-content: space-between`을 `flex-end`로 바꿔 수프리와 살짝 겹치게 붙인다. 겹침은 수프리 버튼 margin-left -28px → -16px. 수프리 위치(오른쪽 끝)는 바꾸지 않는다.
   - 수상 노트 사진 확대 보기(원본에 없음): PC는 노트 상세 사진(`{{sel.img}}`)을 `zoomBtn` 버튼으로 감싸 `{{zoomSel}}`, 모바일은 카드 앞면 div에 `position: relative`를 주고 사진 오른쪽 위에 🔍 버튼(`{{c.zoom}}`, 사진 탭은 원래대로 카드 뒤집기)을 단다. 푸터 바로 앞에 `<sc-if value="{{hasZoom}}">` 확대 창(`zoomBox`·`zoomImg`·`zoomClose`)을 두고, `openZoom`/`closeZoom` 메서드, list 매핑의 `zoom`, renderVals의 `zoomSel·hasZoom·zoomSrc·zoomAlt·closeZoom`, Esc 키(`onZoomKey`), 스타일 3줄(zoomFade·zoomPop)을 옮겨 온다. 배경·사진·닫기·Esc로 닫히고, 열린 동안 배경 스크롤을 막는다.
   - 히어로 포물선(모바일): 원본은 보내는 방향에 따라 수프리 폭의 22%·78%에서 출발해 옆에서 내려오는 것처럼 보인다. r.st = 3 블록의 `sx` 계산에서 `g2.W < 720`이면 0.5(가운데)로 고정한다. PC는 원본 그대로.
+  - 히어로 정리: 제목 아래 버튼 2개(공모전 참여하기 · 지난 우수작 구경하기) 줄을 지우고, 캐릭터 무대(`ref="{{stageRef}}"`)의 margin-top 44px → 20px. 제목 위 배지 문구 "모집 기간" → "지난 활동"(날짜는 그대로). 
+  - 참여 방법 구역(`id="join"`, "참여는 이렇게!" 3단계 + 모집 정보)은 숨김 보관: 지우지 않고 `<sc-if value="{{showJoin}}">`로 감싸고 renderVals에 `showJoin: false`. 다시 보이려면 true로 바꾼다. 새 zip을 반영할 때도 같은 방식으로 감싼다.
   - 모바일: 별도 파일 없이 recruit.dc.html의 반응형(≤720px)으로 보여 준다. RecruitMobile.dc.html은 Recruit와 같은 코드(하단 고정 바 `.mbar`만 삭제)라 반영하지 않는다. 203 Recruit는 `.mbar` CSS만 지워지고 요소가 남아 PC에도 바가 뜨므로 `.mbar` 요소를 지운다.
-  - GNB '신청하기'는 맨 아래 마무리 CTA(`id="apply"`, "다음 우수학생은 바로 여러분!" + 공모전 참여하기 버튼)로 간다(#join 아님). 감지 순서 about(3단계·모집 정보 포함) → judge → archive → apply, 페이지 끝까지 내리면 apply.
+  - GNB는 3개(공모 안내 · 심사 기준 · 수상 노트). '신청하기' 탭은 PC 메뉴·모바일 메뉴 모두에서 지웠고, 감지 목록에서도 apply와 "페이지 끝이면 apply" 줄을 뺐다(감지 순서 about → judge → archive). 맨 아래 마무리 구역(`id="apply"`, "다음 우수학생은 바로 여러분!")은 남기되 공모전 참여하기 버튼은 지운다. 새 zip을 반영할 때도 같게 한다.
 - `_runtime/`은 이 폴더 전용 런타임(루트 support.js와 별개). 루트 GNB·Footer를 불러오지 않는다.
