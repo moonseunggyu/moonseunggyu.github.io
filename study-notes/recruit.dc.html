@@ -63,6 +63,10 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 .zoomBox{animation:zoomFade .2s ease-out}.zoomImg{animation:zoomPop .25s cubic-bezier(.2,.7,.2,1)}.zoomBtn:focus-visible,.zoomClose:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
 /* 터치 표시 정리: 폰에서 캐릭터 등 버튼을 누르면 파란 사각형(탭 하이라이트·터치 후 남는 포커스 테두리)이 뜨는 것을 없앤다. 키보드로 이동할 때의 포커스 테두리(:focus-visible)는 그대로 둔다. */
 button,a{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+/* 수상 노트 필터 전환(switchFilter): 새 목록이 그려진 첫 프레임에 제자리에서 번쩍 보이지 않게 잠깐 숨긴다. */
+.flWait > *{opacity:0!important}
+/* 바람 줄(.windFx, z-index 0)은 수상 노트 구역 맨 아래 층에 깔고, 내용(카드 목록)은 그 위 층에 둬서 선이 카드 뒤로 지나가게 한다. */
+#archive > div:not(.windFx){position:relative;z-index:1}
 /* 왜 참여해야 할까 카드(모바일): 보조 텍스트가 오른쪽 아래 캐릭터(120px)와 겹치지 않게 그림 폭만큼 비워 둔다. */
 @media (max-width:720px){.whyCard p{padding-right:100px}}
 /* 등장 애니메이션(은은하게): setupReveal()이 html.rv-on과 .rv를 붙이고, 화면에 들어오면 .rv-in → 끝나면 두 클래스를 지운다. translate 속성을 써서 요소의 기존 transform(회전 등)을 건드리지 않는다. */
@@ -278,7 +282,7 @@ html.rv-on .rv.rv-in{opacity:1!important;translate:0 0!important;transition:opac
 </div>
 
 <!-- 아카이브 -->
-<div id="archive" style="background: #FFFFFF; scroll-margin-top: 64px">
+<div id="archive" style="background: #FFFFFF; scroll-margin-top: 64px; position: relative">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 20px; padding-top: 64px; padding-bottom: 64px">
 <span style="font-family: 'Gaegu', cursive; font-size: 22px; color: #0A64C8">지난 회차 수상 노트</span>
 <h2 style="margin: 4px 0 8px; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px)">되짚어 보면 비결이 보여요</h2>
@@ -309,7 +313,7 @@ html.rv-on .rv.rv-in{opacity:1!important;translate:0 0!important;transition:opac
 <div style="perspective: 1400px">
 <div style="display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,1.2,.5,1); transform: {{c.fRot}}">
 <div style="position: relative; grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: {{c.fPE}}; background: #FFFFFF; border: 3px solid {{c.mRing}}; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 0 #CFE3F1">
-<button type="button" onClick="{{c.flip}}" aria-expanded="{{c.exp}}" style="display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; color: #10233F"><div style="position: relative; width: 100%"><img src="{{c.img}}" alt="{{c.title}} 사진" style="width: 100%; height: 190px; object-fit: cover; display: block"><img class="wig" src="{{c.char}}" alt="" style="position: absolute; right: 8px; bottom: {{c.charB}}; height: {{c.charH}}; width: auto"><sc-if value="{{c.crown}}" hint-placeholder-val="{{ false }}"><svg width="56" height="44" viewBox="0 0 56 44" aria-label="대상" role="img" style="position: absolute; left: 12px; top: 10px; transform: rotate(-12deg); filter: drop-shadow(2px 2px 0 #10233F)"><path d="M8 31 L5 11 L17 21 L28 6 L39 21 L51 11 L48 31 Z" fill="#FFC83D" stroke="#10233F" stroke-width="2.2" stroke-linejoin="round"></path><rect x="7" y="31" width="42" height="7" rx="2.5" fill="#FFB020" stroke="#10233F" stroke-width="2.2"></rect><circle cx="5" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="5" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="51" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="34.5" r="2.4" fill="#1BACE4" stroke="#10233F" stroke-width="1.4"></circle></svg></sc-if></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 6px"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #10233F; color: #FFFFFF">{{c.level}}</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: {{c.badgeBg}}; color: #10233F">{{c.award}}</span></div><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">{{c.title}}</span><span style="font-size: 14px; line-height: 1.55; color: #2C4563; height: 43px; overflow: hidden; padding-bottom: 10px">{{c.tagline}}</span><span style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: #0A64C8; text-align: right; justify-content: flex-end"><span>{{c.cta}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transition: transform .25s; transform: {{c.ctaRot}}"><path d="M6 9l6 6 6-6"></path></svg></span></div></button>
+<button type="button" onClick="{{c.flip}}" aria-expanded="{{c.exp}}" style="display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; color: #10233F"><div style="position: relative; width: 100%"><img src="{{c.img}}" alt="{{c.title}} 사진" style="width: 100%; height: 190px; object-fit: cover; display: block"><img class="wig" src="{{c.char}}" alt="" style="position: absolute; right: 8px; bottom: {{c.charB}}; height: {{c.charH}}; width: auto"><sc-if value="{{c.crown}}" hint-placeholder-val="{{ false }}"><svg width="56" height="44" viewBox="0 0 56 44" aria-label="대상" role="img" style="position: absolute; left: 12px; top: 10px; transform: rotate(-12deg); filter: drop-shadow(2px 2px 0 #10233F)"><path d="M8 31 L5 11 L17 21 L28 6 L39 21 L51 11 L48 31 Z" fill="#FFC83D" stroke="#10233F" stroke-width="2.2" stroke-linejoin="round"></path><rect x="7" y="31" width="42" height="7" rx="2.5" fill="#FFB020" stroke="#10233F" stroke-width="2.2"></rect><circle cx="5" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="5" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="51" cy="10" r="3.2" fill="#E94E33" stroke="#10233F" stroke-width="1.8"></circle><circle cx="28" cy="34.5" r="2.4" fill="#1BACE4" stroke="#10233F" stroke-width="1.4"></circle></svg></sc-if></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 6px"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #10233F; color: #FFFFFF">{{c.level}}</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: {{c.badgeBg}}; color: #10233F">{{c.award}}</span></div><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">{{c.title}}</span><span style="font-size: 14px; line-height: 1.55; color: #2C4563; height: 43px; overflow: hidden; padding-bottom: 10px">{{c.tagline}}</span><span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="noteBy" style="min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.4; color: #2C4563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">- {{c.by}}</span><span style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: #0A64C8; text-align: right; justify-content: flex-end"><span>{{c.cta}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transition: transform .25s; transform: {{c.ctaRot}}"><path d="M6 9l6 6 6-6"></path></svg></span></span></div></button>
 <button type="button" class="zoomBtn" onClick="{{c.zoom}}" aria-label="{{c.title}} 사진 크게 보기" style="position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid #10233F; background: rgba(255,255,255,.94); box-shadow: 2px 2px 0 #10233F; cursor: zoom-in; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10233F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"></path></svg></button>
 <sc-if value="{{c.isOpen}}" hint-placeholder-val="{{ false }}">
 <div class="popA" style="border-top: 1px dashed #CFE3F1; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 10px; align-items: center; background: #E6F4FC; border-radius: 14px; padding: 10px 12px"><img src="{{c.char}}" alt="" style="width: 52px; height: auto; flex: none"><p style="margin: 0; font-family: 'Gowun Dodum', sans-serif; font-size: 15px; line-height: 1.55">{{c.supri}}</p></div><div style="background: #FFF6D6; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 16px; color: #10233F">GOOD POINT</span><sc-for list="{{c.points}}" as="pt" hint-placeholder-count="3"><span style="font-size: 14px; line-height: 1.5">✓ {{pt}}</span></sc-for></div><button type="button" onClick="{{c.goBack}}" style="min-height: 44px; border-radius: 12px; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; border: 0; background: #0A64C8; color: #FFFFFF">자세히 보기<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button></div>
@@ -347,7 +351,8 @@ html.rv-on .rv.rv-in{opacity:1!important;translate:0 0!important;transition:opac
 </sc-for>
 </div>
 <p class="{{tabCls}}" style="margin: 0; font-size: 16px; line-height: 1.75; min-height: 150px">{{tabText}}</p>
-<div style="background: #FFF6D6; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; margin-top: auto">
+<p class="noteBy" style="margin: auto 0 0; text-align: right; font-size: 15px; font-weight: 500; line-height: 1.5; color: #2C4563">- {{sel.by}}</p>
+<div style="background: #FFF6D6; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start">
 <span style="font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: 18px; color: #10233F">GOOD POINT</span>
 <sc-for list="{{sel.points}}" as="p" hint-placeholder-count="4">
 <span style="font-size: 15px">✓ {{p}}</span>
@@ -458,43 +463,43 @@ class Component extends DCLogic {
     const reviewChange = '수업 중 중요한 내용을 바로 정리하는 습관이 생겼고, 오답을 기록해 한 번 더 복습하면서 비슷한 유형의 문제를 다시는 틀리지 않게 되었습니다.';
     const reviewTag = '핵심 개념을 요약하고 반복 복습하는 학습노트';
     this._notes = [
-      { id: 'daesang', char: './assets/53cb8afde870d913f740b80a51438ef6.png', level: '전체', award: '대상', title: '한눈에 보는 과학노트', tagline: '핵심 개념을 한 페이지에 정리해 이해와 복습이 쉬운 학습노트', img: './assets/1bd29ebcfae48eba5cf51a4b581d38a2.jpg',
+      { id: 'daesang', by: '창녕여중학교 강xx', char: './assets/53cb8afde870d913f740b80a51438ef6.png', level: '중등', award: '대상', title: '한눈에 보는 과학노트', tagline: '핵심 개념을 한 페이지에 정리해 이해와 복습이 쉬운 학습노트', img: './assets/1bd29ebcfae48eba5cf51a4b581d38a2.jpg',
         feature: "이 노트는 '한눈에 보는 과학 노트'로, 한 단원의 핵심 개념과 내용을 한 페이지에 정리해 쉽게 이해할 수 있도록 만든 노트입니다. 직접 그린 그림과 화살표로 구조와 기능, 자극의 전달 과정을 연결했고, 형광펜과 색 구분으로 중요한 내용을 빠르게 찾을 수 있도록 정리했습니다.",
         how: '수업 후 배운 내용을 복습할 때 활용하고, 교과서 내용을 그대로 옮기기보다 이해하기 쉬운 문장과 그림으로 다시 정리했습니다. 헷갈리는 내용은 추가 메모를 남기고, 시험 기간에는 형광펜 표시와 별표 부분을 중심으로 빠르게 복습했습니다. 아래쪽에는 복습 횟수를 기록해 반복 학습 계획도 함께 관리했습니다.',
         change: '글로만 외우던 과학 개념을 그림과 함께 정리하면서 이해가 쉬워졌고, 복잡한 감각 기관의 구조와 기능도 더 정확하게 파악할 수 있게 되었습니다. 복습 횟수를 기록하며 부족한 부분을 다시 보는 습관이 생겼고, 중요한 내용을 빠르게 찾아 복습하는 힘도 길러졌습니다.',
         points: ['핵심 개념을 한 페이지에 체계적으로 정리', '그림과 화살표로 복잡한 개념을 시각화', '형광펜과 색 구분으로 중요 내용을 빠르게 확인', '학습 횟수 기록으로 반복 학습까지 관리'],
         supri: '한 단원을 딱 한 페이지에! 맨 아래에 복습 횟수까지 적어 둔 게 대상 포인트야.' },
-      { id: 'cho', char: './assets/ae8b7398a0684a975af29cb77bec014d.png', level: '초등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/5ebb106b2bc3711804c0f99c37a4f94b.jpg',
+      { id: 'cho', by: '일동도서관 김xx', char: './assets/ae8b7398a0684a975af29cb77bec014d.png', level: '초등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/5ebb106b2bc3711804c0f99c37a4f94b.jpg',
         feature: reviewFeature, how: reviewHow, change: reviewChange,
         points: ['핵심 개념을 요약해 빠르게 복습 가능', '색깔펜으로 중요한 내용 강조', '오답 풀이로 틀린 내용까지 반복 학습', '표로 비교하고 정리해 개념을 한눈에 이해'],
         supri: '초등학생인데 표로 비교까지 했어! 색깔펜으로 핵심을 콕콕 짚은 것도 봐 봐.' },
-      { id: 'jung1', char: './assets/c70a5ed42d8bb8e874e729ef65073f6a.png', level: '중등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/0efc0b61050a8f9eacdfff2514901db1.jpg',
+      { id: 'jung1', by: '양주중학교 최xx', char: './assets/c70a5ed42d8bb8e874e729ef65073f6a.png', level: '중등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/0efc0b61050a8f9eacdfff2514901db1.jpg',
         feature: reviewFeature, how: reviewHow, change: reviewChange,
         points: ['핵심 개념을 요약해 빠르게 복습 가능', '색깔펜과 형광펜으로 중요한 내용 강조', '오답 풀이로 틀린 내용까지 반복 학습', '표로 비교하고 정리해 개념을 한눈에 이해'],
         supri: '형광펜으로 핵심만 강조하고, 오답은 포스트잇으로 붙여서 추가 정리했어.' },
-      { id: 'go1', char: './assets/8629c00f8a626189970c507e8b5d0ae4.png', level: '고등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/d0afab1a610c118bea969df55922784b.jpg',
+      { id: 'go1', by: '성신고등학교 윤xx', char: './assets/8629c00f8a626189970c507e8b5d0ae4.png', level: '고등', award: '최우수', title: '리뷰 노트', tagline: reviewTag, img: './assets/d0afab1a610c118bea969df55922784b.jpg',
         feature: reviewFeature, how: reviewHow, change: reviewChange,
         points: ['핵심 개념을 요약해 빠르게 복습 가능', '색깔펜과 형광펜으로 중요한 내용 강조', '오답 풀이로 틀린 내용까지 반복 학습', '표로 비교하고 정리해 개념을 한눈에 이해'],
         supri: '핵심 개념을 카드로 만들었어! 들고 다니면서 틈틈이 넘겨 보기 딱 좋아.' },
-      { id: 'jung-link', char: './assets/fc776d46fe98507ea577f8d9280c4076.png', level: '중등', award: '우수', title: '한눈에 쏙 들어오는 개념 연결 노트', tagline: '중요한 개념을 연결하고 비교하며 한눈에 복습하는 학습노트', img: './assets/15c50b23c64365e1c5736dc67f841fdf.jpg',
+      { id: 'jung-link', by: '계룡중학교 이xx', char: './assets/fc776d46fe98507ea577f8d9280c4076.png', level: '중등', award: '우수', title: '한눈에 쏙 들어오는 개념 연결 노트', tagline: '중요한 개념을 연결하고 비교하며 한눈에 복습하는 학습노트', img: './assets/15c50b23c64365e1c5736dc67f841fdf.jpg',
         feature: "이 노트는 '한눈에 쏙 들어오는 개념 연결 노트'로, 수업에서 배운 핵심을 자신의 방식으로 정리한 노트입니다. 중요한 단어와 공식은 색깔로 표시하고, 비슷한 개념은 표로 정리했으며, 복잡한 내용은 그림과 화살표로 연결했습니다.",
         how: '수업 후 교과서와 문제집에서 중요한 개념을 추려 노트에 정리했습니다. 공부하면서 새롭게 알게 된 내용이나 헷갈리는 부분도 추가로 보완했습니다. 시험 때는 노트를 보며 핵심 내용만 찾아 여러 번 복습했습니다.',
         change: '처음에는 내용을 단순히 빼곡히 적기만 했지만, 시행착오를 겪으며 중요한 내용을 이해하고 정리하는 습관을 가지게 되었습니다. 그 결과, 개념 이해가 쉬워지고 복습 효율이 좋아졌으며, 스스로 학습하는 자신감도 생겼습니다.',
         points: ['핵심 개념을 스스로 선별해 요약', '표로 비교하고 화살표로 관계 연결', '그림과 색 표시로 복잡한 개념 시각화', '시험 전 빠르게 찾고 반복 복습'],
         supri: '개념끼리 화살표로 이어 놓으니까 흐름이 한눈에 보이지? 비슷한 건 표로 나란히!' },
-      { id: 'jung-dora', char: './assets/b5f24bc8605090e661ea43e3994d0858.png', level: '중등', award: '우수', title: '도라에몽 노트', tagline: '한 권에 과목별로 정리하고 빠르게 찾아보는 학습노트', img: './assets/84415dfc7e95c14ff17b89cb002fdc85.jpg',
+      { id: 'jung-dora', by: '길주중학교 석xx', char: './assets/b5f24bc8605090e661ea43e3994d0858.png', level: '중등', award: '우수', title: '도라에몽 노트', tagline: '한 권에 과목별로 정리하고 빠르게 찾아보는 학습노트', img: './assets/84415dfc7e95c14ff17b89cb002fdc85.jpg',
         feature: "이 노트는 '도라에몽 노트'로, 두꺼운 노트 한 권에 인덱스로 과목별 섹션을 나누어 필기한 노트입니다. 여러 노트를 가지고 다니지 않아도 되고, 인덱스로 표시해 두어 어느 과목인지 헷갈리지 않아 필요한 내용을 빠르게 찾아볼 수 있는 것이 특징입니다.",
         how: '1차로 개념을 필기하고, 문제를 풀면서 틀린 문제의 개념을 다시 찾아볼 때 활용했습니다. 또한 시험 전에 교과서의 중요한 부분만 따로 정리해 두고 직전에 보면서 핵심 개념을 다시 익혔습니다.',
         change: '손으로 직접 쓰면서 개념이 더 오래 기억에 남았고, 새로운 개념을 정리할 때마다 앞의 내용을 다시 보며 자연스럽게 복습할 수 있었습니다. 내가 쓴 노트로 공부하다 보니 더 자주 읽고 반복 학습하게 되었고, 그 과정이 성적 향상에도 도움이 되었습니다.',
         points: ['한 권에 과목별로 정리해 관리가 편리', '인덱스로 필요한 내용 빠르게 확인', '그림과 도식화로 개념을 쉽게 이해', '반복 학습으로 기억에 오래 남음'],
         supri: '노트 한 권에 모든 과목이! 인덱스만 넘기면 필요한 게 바로 나와서 도라에몽 주머니 같아.' },
-      { id: 'go-tamgu', char: './assets/3c94afc1ec1aa632515691718f881023.png', level: '고등', award: '우수', title: '탐구 1등급 노트', tagline: '개념을 쌓고 오답을 표시하며 반복 복습하는 학습노트', img: './assets/45614b7aab8c71b05c353c9eca8da3b3.jpg',
+      { id: 'go-tamgu', by: '강일고등학교 박xx', char: './assets/3c94afc1ec1aa632515691718f881023.png', level: '고등', award: '우수', title: '탐구 1등급 노트', tagline: '개념을 쌓고 오답을 표시하며 반복 복습하는 학습노트', img: './assets/45614b7aab8c71b05c353c9eca8da3b3.jpg',
         feature: "이 노트는 '탐구 1등급 노트'로, 탐구 과목의 개념을 체계적으로 쌓고 반복 복습하기 위해 만든 노트입니다. 처음 개념은 연필로 정리하고, 문제를 풀며 틀린 개념은 빨간 볼펜, 모의고사 오답은 노란 형광펜, 계속 헷갈리는 부분은 색연필로 표시해 한눈에 확인할 수 있도록 정리했습니다. 특히 지리 과목은 직접 지도를 제작해 위치와 개념을 함께 익힐 수 있게 했습니다.",
         how: '인강을 들으며 개념을 노트에 정리한 뒤 관련 문제를 풀고, 모의고사 오답은 챕터별로 다시 정리해 복기했습니다. 유형별 문제집을 풀면서 오개념이나 헷갈리는 내용은 볼펜과 색연필로 계속 체크하며 반복 확인했습니다.',
         change: '학습노트를 꾸준히 쓰면서 개념 실수와 오개념이 눈에 띄게 줄었고, 틀린 내용을 그냥 넘기지 않고 다시 복기하는 습관이 생겼습니다. 노트에 직접 표시하며 공부하니 집중력과 자신감이 높아졌고, 모의고사 성적도 2~3등급 상승하는 변화로 이어졌습니다.',
         points: ['색깔별 표시로 오개념과 오답을 빠르게 확인', '지도를 직접 제작해 지리 개념과 위치를 함께 학습', '인강과 문제풀이, 오답복기를 한 권에 연결', '반복 복습으로 실수 감소와 성적 향상'],
         supri: '빨간 볼펜은 틀린 개념, 노란 형광펜은 모의고사 오답! 색마다 역할이 딱 정해져 있어.' },
-      { id: 'go-rainbow', char: './assets/e53ea777c8748e819cb47b6ba2bf8757.png', level: '고등', award: '우수', title: '무지개노트', tagline: '색깔로 개념을 연결하고 흐름을 만드는 학습노트', img: './assets/1f783261ef483ac46b22d57eab6d124c.jpg',
+      { id: 'go-rainbow', by: '문현고등학교 이xx', char: './assets/e53ea777c8748e819cb47b6ba2bf8757.png', level: '고등', award: '우수', title: '무지개노트', tagline: '색깔로 개념을 연결하고 흐름을 만드는 학습노트', img: './assets/1f783261ef483ac46b22d57eab6d124c.jpg',
         feature: "이 노트는 '무지개노트'로, 색깔을 활용해 개념을 연결하고 흐름을 만드는 학습노트입니다. 중요한 내용의 중요도와 성격을 색으로 구분하고, 별표와 밑줄, 화살표, 표 등을 활용해 개념을 구조화했습니다. 특히 역사에서는 사건의 흐름과 관계를, 국어 문법에서는 개념과 예문을 함께 정리한 것이 특징입니다.",
         how: '수업 중에는 개념을 정리하고, 이후 문제를 풀며 틀린 내용은 노트에 표시해 보완했습니다. 역사 과목은 사건의 배경→전개→결과를 흐름으로 정리하고, 국어 문법은 개념과 예문을 함께 기록하며 이해했습니다. 시험 전에는 색으로 표시한 핵심 개념을 중심으로 빠르게 복습하고, 부족한 부분을 다시 정리했습니다.',
         change: '개념을 단순히 적는 것이 아니라 핵심을 연결해 이해하는 습관이 생겼습니다. 역사에서는 사건을 흐름으로 파악하고, 국어 문법에서는 예문에 적용하며 정확히 이해하게 되었습니다. 복습 시간이 효율적으로 줄었고, 특히 모의고사 등급이 2~3등급 상승하는 등 성적과 자신감이 함께 향상되었습니다.',
@@ -802,7 +807,103 @@ class Component extends DCLogic {
     els.forEach((el) => { el.classList.add('rv'); this.rvObs.observe(el); });
     document.documentElement.classList.add('rv-on');
   }
+  // 수상 노트 필터 전환(바람): 바람이 불어 지금 카드들이 화면 밖까지 날아가고, 새 카드가 반대편에서 바람을 타고 들어와 살랑 흔들리며 내려앉는다.
+  // 바람 방향은 칩 순서(전체 → 초등 → 중등 → 고등)를 따른다. 오른쪽 칩을 누르면 왼쪽으로 분다(책장 넘기듯), 왼쪽 칩이면 반대.
+  // 바람 줄 효과는 WIND_LINES를 false로 바꾸면 빠진다. 움직임 줄이기 설정이면 바로 바꾼다.
+  switchFilter(v) {
+    const WIND_LINES = true;
+    if (v === this.state.filter || this.flBusy) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = Array.prototype.find.call(document.querySelectorAll('#archive .deskOnly > div, #archive .mobOnly > div'), (el) => el.offsetParent !== null);
+    if (reduce || !box || !box.children.length || !Element.prototype.animate) { this.setState({ filter: v }); return; }
+    this.flBusy = true;
+    const order = ['all', '초등', '중등', '고등'];
+    const w = order.indexOf(v) > order.indexOf(this.state.filter) ? -1 : 1; // -1이면 왼쪽으로 분다
+    const de = document.documentElement, VW = window.innerWidth;
+    this.flPrevOX = de.style.overflowX;
+    de.style.overflowX = (window.CSS && CSS.supports && CSS.supports('overflow-x', 'clip')) ? 'clip' : 'hidden'; // 날아가는 동안 가로 스크롤이 생기지 않게
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    // 바람이 먼저 닿는 쪽(불어오는 쪽) 카드부터 차례로
+    const byWind = (els) => els.map((el) => ({ el: el, r: el.getBoundingClientRect() })).sort((a, b) => (w < 0 ? b.r.left - a.r.left : a.r.left - b.r.left));
+    const outs = byWind(Array.prototype.slice.call(box.children)).map((o, i) => {
+      const dx = w < 0 ? -(o.r.right + rnd(40, 120)) : VW - o.r.left + rnd(40, 120);
+      // 부드럽게: 끊기는 중간 단계 없이 천천히 밀리기 시작해 점점 빨라지며 나간다(0.64초).
+      return o.el.animate([
+        { transform: 'none' },
+        { transform: 'translate(' + dx.toFixed(0) + 'px, ' + rnd(-40, -15).toFixed(0) + 'px) rotate(' + (w * rnd(6, 12)).toFixed(1) + 'deg)' }
+      ], { duration: 640, delay: Math.min(i, 7) * 40, easing: 'cubic-bezier(.55,0,.65,.5)', fill: 'forwards' });
+    });
+    if (WIND_LINES) this.windGust(box, w);
+    clearTimeout(this.flT1);
+    this.flT1 = setTimeout(() => {
+      box.classList.add('flWait');
+      this.setState({ filter: v });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        outs.forEach((a) => a.cancel());
+        let last = 0;
+        byWind(Array.prototype.slice.call(box.children)).forEach((o, i) => {
+          const sx = w < 0 ? VW - o.r.left + rnd(40, 140) : -(o.r.right + rnd(40, 140));
+          const d = Math.min(i, 7) * 55;
+          last = Math.max(last, d);
+          // 통통 바운스(1.1초): 바람을 타고 들어와 자리를 살짝 지나쳐 내려앉고(0.5) → 반대로 튕겼다가(0.74) → 한 번 더 작게(0.9) → 멈춘다.
+          // 전체 easing은 linear로 두고 구간마다 easing을 따로 줘서, 방향이 바뀌는 순간 속도가 0이 되게 한다(구간 사이가 꺾여 뚝 끊기지 않게).
+          o.el.animate([
+            { transform: 'translate(' + sx.toFixed(0) + 'px, ' + rnd(-35, -20).toFixed(0) + 'px) rotate(' + (-w * rnd(6, 12)).toFixed(1) + 'deg)', easing: 'cubic-bezier(.22,.7,.35,1)' },
+            { transform: 'translate(' + w * 18 + 'px, 4px) rotate(' + w * 3 + 'deg)', offset: 0.5, easing: 'cubic-bezier(.45,0,.55,1)' },
+            { transform: 'translate(' + -w * 7 + 'px, -3px) rotate(' + -w * 1.2 + 'deg)', offset: 0.74, easing: 'cubic-bezier(.45,0,.55,1)' },
+            { transform: 'translate(' + w * 2.5 + 'px, 1px) rotate(' + w * 0.4 + 'deg)', offset: 0.9, easing: 'cubic-bezier(.45,0,.55,1)' },
+            { transform: 'none' }
+          ], { duration: 1100, delay: d, easing: 'linear', fill: 'backwards' });
+        });
+        box.classList.remove('flWait');
+        clearTimeout(this.flT2);
+        this.flT2 = setTimeout(() => { de.style.overflowX = this.flPrevOX || ''; this.flBusy = false; }, 1140 + last);
+      }));
+    }, 640 + Math.min(box.children.length - 1, 7) * 40);
+  }
+  // 필터 전환 바람 줄: 목록이 보이는 높이에 화면 폭만큼 긴 물결 곡선 3개를 깔고, 그 위를 짧은 선(줄의 약 30%)이 곡선을 따라 휘어지며 흘러간다.
+  // 카드 뒤로 지나가게 #archive 안(카드 목록보다 아래 층)에 깔고, 연하게(최대 불투명도 0.45).
+  // 속도는 천천히 출발해 가운데서 빨라졌다가 다시 느려지는 사인 곡선(1.4초), 줄마다 0.16초 간격. switchFilter의 WIND_LINES로 켜고 끈다.
+  windGust(box, w) {
+    const arch = document.getElementById('archive');
+    if (!arch) return;
+    const r = box.getBoundingClientRect(), ar = arch.getBoundingClientRect(), VW = arch.clientWidth, VH = window.innerHeight;
+    const top = Math.max(64, r.top), bot = Math.min(VH, r.bottom);
+    if (bot - top < 60) return;
+    if (this.windFx) this.windFx.remove();
+    const fx = document.createElement('div');
+    fx.setAttribute('aria-hidden', 'true');
+    fx.style.cssText = 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 0';
+    fx.className = 'windFx';
+    arch.insertBefore(fx, arch.firstChild);
+    const NS = 'http://www.w3.org/2000/svg', H = 80, DUR = 1400, GAP = 160, OP = 0.45;
+    [0.26, 0.5, 0.74].forEach((p, i) => {
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('width', String(VW)); s.setAttribute('height', String(H)); s.setAttribute('viewBox', '0 0 ' + VW + ' ' + H);
+      s.style.cssText = 'position: absolute; left: 0; top: ' + (top - ar.top + (bot - top) * p - H / 2).toFixed(0) + 'px; overflow: visible';
+      // 바람이 불어오는 쪽에서 시작하는 완만한 물결(줄마다 높낮이를 조금씩 다르게)
+      const a = 14 + Math.random() * 14, m = H / 2, x0 = w < 0 ? VW + 40 : -40, x1 = w < 0 ? -40 : VW + 40, X = (t) => (x0 + (x1 - x0) * t).toFixed(0);
+      const d = 'M' + X(0) + ' ' + m + ' C' + X(0.17) + ' ' + (m - a) + ' ' + X(0.33) + ' ' + (m + a) + ' ' + X(0.5) + ' ' + m
+        + ' S' + X(0.83) + ' ' + (m - a * 0.8) + ' ' + X(1) + ' ' + (m + a * 0.3);
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#9CC3E0'); path.setAttribute('stroke-width', '3'); path.setAttribute('stroke-linecap', 'round');
+      s.appendChild(path); fx.appendChild(s);
+      const len = path.getTotalLength(), seg = len * 0.3;
+      path.style.strokeDasharray = seg.toFixed(0) + ' ' + (len + seg).toFixed(0);
+      path.animate([
+        { strokeDashoffset: seg, opacity: 0 },
+        { strokeDashoffset: seg - (len + seg) * 0.2, opacity: OP, offset: 0.2 },
+        { strokeDashoffset: seg - (len + seg) * 0.8, opacity: OP, offset: 0.8 },
+        { strokeDashoffset: -len, opacity: 0 }
+      ], { duration: DUR, delay: i * GAP, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'both' });
+    });
+    this.windFx = fx;
+    clearTimeout(this.windT);
+    this.windT = setTimeout(() => { fx.remove(); if (this.windFx === fx) this.windFx = null; }, DUR + GAP * 2 + 80);
+  }
   componentWillUnmount() {
+    clearTimeout(this.flT1); clearTimeout(this.flT2); clearTimeout(this.windT); if (this.windFx) this.windFx.remove(); if (this.flBusy) document.documentElement.style.overflowX = this.flPrevOX || '';
     clearInterval(this.heroTimer);
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.onResize) window.removeEventListener('resize', this.onResize);
@@ -856,14 +957,14 @@ class Component extends DCLogic {
     const badge = (a) => (a === '최우수' ? '#FFE066' : a === '대상' ? '#FFC83D' : '#BFE6F8');
     const filters = [['all', '전체'], ['초등', '초등'], ['중등', '중등'], ['고등', '고등']].map((f) => {
       const on = s.filter === f[0];
-      return { label: f[1], pressed: on ? 'true' : 'false', pick: () => this.setState({ filter: f[0] }), bg: on ? '#10233F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10233F', bd: on ? '#10233F' : '#9CC3E0' };
+      return { label: f[1], pressed: on ? 'true' : 'false', pick: () => this.switchFilter(f[0]), bg: on ? '#10233F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10233F', bd: on ? '#10233F' : '#9CC3E0' };
     });
-    const list = N.filter((n) => n.id === 'daesang' || s.filter === 'all' || n.level === s.filter).map((n) => Object.assign({}, n, {
+    const list = N.filter((n) => s.filter === 'all' || n.level === s.filter).map((n) => Object.assign({}, n, {
       crown: n.id === 'daesang', charH: n.id === 'daesang' ? '103px' : '86px', charB: n.id === 'daesang' ? '-26px' : '-22px', badgeBg: badge(n.award), ring: s.sel === n.id ? '#0A64C8' : '#CFE3F1', open: () => this.openNote(n.id), zoom: () => this.openZoom(n.img, n.title + ' 사진'),
       lv: n.id === 'daesang' ? '대상작' : n.level, pts: (n.points || []).slice(0, 3), rot: s.flipId === n.id ? 'rotateY(180deg)' : 'none', isOpen: s.flipId === n.id, fRot: s.backId === n.id ? 'rotateY(180deg)' : 'none', fPE: s.backId === n.id ? 'none' : 'auto', bPE: s.backId === n.id ? 'auto' : 'none', showBack: s.backShow === n.id, goBack: () => this.setState({ backId: n.id, backShow: n.id, mtab: 'feature', mtk: (this.state.mtk || 0) + 1 }), goFront: () => { this.setState({ backId: null }); this.later(720, () => { if (!this.state.backId) this.setState({ backShow: null }); }); }, mTabText: n[s.mtab || 'feature'], mTabCls: (s.mtk || 0) % 2 ? 'txtA' : 'txtB', mTabs: [['feature', '노트 특징'], ['how', '이렇게 활용했어요'], ['change', '달라진 점']].map((t) => { const on = (s.mtab || 'feature') === t[0]; return { label: t[1], sel: on ? 'true' : 'false', bg: on ? '#10233F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10233F', pick: () => this.setState({ mtab: t[0], mtk: (this.state.mtk || 0) + 1 }) }; }), exp: s.flipId === n.id ? 'true' : 'false', mRing: s.flipId === n.id ? '#0A64C8' : '#CFE3F1', cta: s.flipId === n.id ? '비결 접기' : '눌러서 비결 확인', ctaRot: s.flipId === n.id ? 'rotate(180deg)' : 'none', flip: () => this.setState({ flipId: this.state.flipId === n.id ? null : n.id, backId: null, backShow: null })
     }));
     const selN = N.find((n) => n.id === s.sel) || null;
-    const sel = selN ? Object.assign({}, selN, { badgeBg: badge(selN.award), level: selN.id === 'daesang' ? '대상작' : selN.level }) : { img: '', char: '', title: '', level: '', award: '', supri: '', points: [], badgeBg: '#FFFFFF' };
+    const sel = selN ? Object.assign({}, selN, { badgeBg: badge(selN.award), level: selN.level }) : { img: '', by: '', char: '', title: '', level: '', award: '', supri: '', points: [], badgeBg: '#FFFFFF' };
     const tabs = [['feature', '노트 특징'], ['how', '이렇게 활용했어요'], ['change', '달라진 점']].map((t) => {
       const on = s.tab === t[0];
       return { label: t[1], pressed: on ? 'true' : 'false', bg: on ? '#10233F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10233F', pick: () => this.setState({ tab: t[0], tabKey: s.tabKey + 1 }) };
