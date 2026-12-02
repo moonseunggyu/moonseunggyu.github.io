@@ -32,3 +32,6 @@
     - GNB는 3개(공모 안내 · 심사 기준 · 수상 노트). '신청하기' 탭 없음, 감지 순서 about → judge → archive, goTo·go 목록에도 apply·join 없음.
   - 모바일: 별도 파일 없이 recruit.dc.html의 반응형(≤720px)으로 보여 준다. RecruitMobile.dc.html은 Recruit와 같은 코드(하단 고정 바 `.mbar`만 삭제)라 반영하지 않는다. 203 Recruit는 `.mbar` CSS만 지워지고 요소가 남아 PC에도 바가 뜨므로 `.mbar` 요소를 지운다.
 - `_runtime/`은 이 폴더 전용 런타임(루트 support.js와 별개). 루트 GNB·Footer를 불러오지 않는다.
+
+## GNB 로고
+- GNB 왼쪽 정사각형 로고는 `assets/ebs-logo.png`(사용자가 준 EBS logo.png, 106×105)를 36×36px, object-fit: contain으로 쓴다. 이전 SVG(ed293959…svg)는 assets에 남아 있지만 쓰지 않는다. 푸터 가로형 로고(2c49ef3a…svg)는 그대로.
