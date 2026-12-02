@@ -404,7 +404,8 @@ html.rv-on .rv.rv-in{opacity:1!important;translate:0 0!important;transition:opac
 <div class="ctaTop" style="max-width: 1200px; margin: 0 auto; padding: 56px 20px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-top: 40px">
 <img class="bob" src="./assets/4ce0b7166319612c5ef2b0fea9bc2156.png" alt="" style="width: 185px; height: 185px">
 <h2 style="margin: 0; font-family: 'NanumSquareRound', sans-serif; font-weight: 700; font-size: clamp(30px, 4.6vw, 48px); line-height: 1.25">다음 공모전, 내 노트로<br>미리 준비해 볼까?</h2>
-<p style="margin: 0; font-size: 17px; color: #2C4563">다음 공모전도 기대해 주세요!</p>
+<p style="margin: 0; font-size: 17px; color: #2C4563">학습노트 말고도 내 공부 경험을 나눌 수 있는<br class="mbr"> 공모전이 있었어요.</p>
+<a href="https://selgong.com/contest/" target="_blank" rel="noopener noreferrer" aria-label="수기 공모전 참여하기 (새 창)" style="margin-top: 8px; text-decoration: none; background: #0A64C8; color: #FFFFFF; font-weight: 700; font-size: 18px; padding: 17px 32px; border-radius: 16px; box-shadow: 0 7px 0 #08498F">수기 공모전 참여하기</a>
 </div>
 </div>
 <div style="background: #E6F4FC; padding-top: 64px">
@@ -685,6 +686,36 @@ class Component extends DCLogic {
     const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
   }
+  // 수상 노트 상세로 이동: 브라우저 기본 smooth는 너무 빨리 휙 가서 뚝 끊겨 보이므로, 거리에 따라 0.45~0.8초 동안
+  // 사인 곡선(천천히 출발 → 가운데서 조금 빠르게 → 천천히 도착)으로 직접 스크롤한다. 사용자가 휠·터치·키를 누르면 바로 멈춘다.
+  glide(to) {
+    const de = document.documentElement;
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!this.glideStopH) this.glideStopH = () => this.stopGlide();
+    this.stopGlide();
+    const from = window.pageYOffset || de.scrollTop, dist = to - from;
+    if (reduce || !window.requestAnimationFrame || Math.abs(dist) < 2) { window.scrollTo(0, to); return; }
+    const dur = Math.min(800, Math.max(450, 300 + Math.abs(dist) * 0.3));
+    const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2; // 사인 곡선: 가운데 최고 속도가 평균의 약 1.6배라 휙 지나가는 느낌이 적다
+    this.glidePrevSB = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto'; // html{scroll-behavior:smooth}가 매 프레임 스크롤에 끼어들지 않게
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, from + dist * ease(t));
+      if (t < 1) this.glideRaf = requestAnimationFrame(step); else this.stopGlide();
+    };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, this.glideStopH, { passive: true }));
+    this.glideOn = true;
+    this.glideRaf = requestAnimationFrame(step);
+  }
+  stopGlide() {
+    if (!this.glideOn) return;
+    this.glideOn = false;
+    cancelAnimationFrame(this.glideRaf);
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.removeEventListener(ev, this.glideStopH, { passive: true }));
+    document.documentElement.style.scrollBehavior = this.glidePrevSB || '';
+  }
   later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
   bumpView() { this.setState({ v: (this.state.v || 0) + 1 }); }
   startReach(forceId) {
@@ -903,6 +934,7 @@ class Component extends DCLogic {
     this.windT = setTimeout(() => { fx.remove(); if (this.windFx === fx) this.windFx = null; }, DUR + GAP * 2 + 80);
   }
   componentWillUnmount() {
+    this.stopGlide();
     clearTimeout(this.flT1); clearTimeout(this.flT2); clearTimeout(this.windT); if (this.windFx) this.windFx.remove(); if (this.flBusy) document.documentElement.style.overflowX = this.flPrevOX || '';
     clearInterval(this.heroTimer);
     if (this.raf) cancelAnimationFrame(this.raf);
@@ -945,8 +977,7 @@ class Component extends DCLogic {
       const r = el.getBoundingClientRect(); const avail = window.innerHeight - gh;
       const gap = r.height < avail ? (avail - r.height) / 2 : 8;
       const y = r.top + (window.pageYOffset || document.documentElement.scrollTop) - gh - gap;
-      const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+      this.glide(Math.max(0, y));
     }, 80);
   }
   renderVals() {
