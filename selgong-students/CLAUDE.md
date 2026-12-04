@@ -13,3 +13,10 @@
   - CSS(`<style>`): flipIn을 -90도 → 10도(70%) → 0도로(앞 카드가 90도까지 돈 걸 이어서 돌고 살짝 지나쳤다 멈춤), 0.5초. `fcSpin` 회전, 앞 카드 hover 시 3px 떠오름, `.fcFront > :not(.fcGlow):not(.fcFlash){position:relative}`(글자가 금빛 층 위에 오게).
   - 스크립트: draw → `drawCard()`. ① 셔플 1초(앞 카드도 같이 섞임: 앞 카드 왼쪽·카드2 오른쪽으로 104px 빠졌다가 가장 멀어진 순간 z-index를 바꿔 앞 카드가 맨 뒤로 → 가운데로 돌아옴 → 앞 카드 오른쪽·카드1 왼쪽으로 빠졌다가 앞 카드가 다시 맨 앞으로 → 제자리. z-index는 0.25·0.75 시점 setTimeout으로 바꿈) ② 기 모으기 0.58초(앞 카드 떠오르며 점점 세게 떨림, 금빛 테두리 켜짐) ③ 0.18초 하얀 빛 + rotateY 90도 ④ drawn → 별 반짝이 14개가 사방으로(`sparkle()`, body에 fixed 층으로 잠깐) + 캐릭터 통 튀어 오름. 구간별 easing(방향 바뀌는 순간 속도 0). 움직임 줄이기 설정이면 바로 결과. 연출 중 다시 눌러도 무시(fcBusy), unmount 때 타이머·반짝이 층 정리.
 - 상단 메뉴 순서: 나의 학습 → 주간학습플래닝 → 학습 리포트(원본은 나의 학습 → 학습 리포트 → 주간학습플래닝). 6개 화면 GNB 모두 report·planning 링크 두 줄 순서를 바꾼다.
+- 상단 메뉴 선택 박스 미끄러짐(원본은 화면이 바뀌며 박스가 새 자리에 바로 찍힘): `tab-slide.js`(이 폴더). 각 화면 `<head>`의 support.js 다음 줄에 `<script src="./tab-slide.js"></script>`만 넣으면 된다(마크업은 원본 그대로). 스크립트가 현재 메뉴(배경 rgba(255,255,255,.16)) 배경을 떼어 같은 색 사각 박스 하나로 바꾼다(SlideTabs 참고, 둥글게 하지 않음). 다른 메뉴를 누르면 박스가 그 메뉴까지 0.3초 동안 미끄러진 뒤 이동(마우스를 올리기만 해서는 움직이지 않음 — 사용자 요청). 같은 메뉴·Ctrl/Cmd/Shift 클릭은 기본 동작, 움직임 줄이기면 바로 이동. (리퀴드 글래스 탭은 해 봤다가 되돌림, 쓰지 않음)
+- 화면 전환 때 '조립되는' 모습 줄이기(원본은 빈 화면 → 한꺼번에 등장 → 글꼴이 맑은 고딕에서 Pretendard로 바뀌며 글자·상자가 밀림):
+  - 각 화면 `<title>` 다음 줄에 `<link rel="preload" href="./assets/b474822a758bab1f6da1882aedc20cff.woff2" as="font" type="font/woff2" crossorigin>`와 `<script src="./page-ready.js"></script>`(support.js보다 먼저).
+  - `@font-face`의 `font-display:swap` → `block`(기본 글꼴로 먼저 그렸다가 바뀌며 밀리지 않게).
+  - `page-ready.js`: 런타임이 그린 화면(#dc-root 안 header)과 Pretendard 준비가 끝날 때까지 body를 투명하게 두었다가 0.15초 페이드 인. 최대 1.5초 뒤엔 무조건 보임, bfcache 복귀는 바로 보임, 움직임 줄이기면 페이드 없음.
+  - 헤더 로고 img(696cdeb4…png, 368×57)에 `aspect-ratio: 368 / 57` 추가(불러오기 전에도 자리 확보). 다른 이미지는 원본에 이미 크기·비율이 있음.
+  - 글꼴 파일이 2MB(Pretendard Variable 전체)라 첫 방문은 느릴 수 있다. 줄이려면 한글 2,350자+영문 서브셋 woff2로 바꾸는 것을 검토(이 PC엔 서브셋 도구 없음).
