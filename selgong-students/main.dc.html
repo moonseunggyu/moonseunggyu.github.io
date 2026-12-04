@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>나의 출결</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Pretendard';src:url(./assets/b474822a758bab1f6da1882aedc20cff.woff2) format('woff2');font-weight:45 920;font-display:swap}
+body{margin:0;background:#f2f5fa}
+a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
+@keyframes flipIn{from{transform:perspective(600px) rotateY(90deg);opacity:.4}to{transform:perspective(600px) rotateY(0);opacity:1}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #f2f5fa; font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #111827; letter-spacing: -0.2px">
+
+<header style="height: 70px; flex: none; display: flex; align-items: stretch; background: #3F58D4; color: #fff; padding: 0 40px 0 32px; position: relative; z-index: 10">
+  <div style="flex: 0 0 280px; display: flex; align-items: center; gap: 10px">
+    <a href="main.dc.html" aria-label="EBS 자기주도학습센터 홈" style="display: flex; align-items: center"><img src="./assets/696cdeb486e9b947f805edc0d0defaba.png" alt="EBS 자기주도학습센터" style="height: 30px; width: auto; display: block"></a>
+  </div>
+  <nav style="display: flex; align-items: stretch" aria-label="주 메뉴">
+    <a href="main.dc.html" style="display: flex; align-items: center; padding: 0 26px; color: #fff; font-size: 17px; font-weight: 700; white-space: nowrap; background: rgba(255,255,255,.16)">나의 학습</a>
+    <a href="report.dc.html" style="display: flex; align-items: center; padding: 0 26px; color: #fff; font-size: 17px; font-weight: 600; white-space: nowrap">학습 리포트</a>
+    <a href="planning.dc.html" style="display: flex; align-items: center; padding: 0 26px; color: #fff; font-size: 17px; font-weight: 600; white-space: nowrap">주간학습플래닝</a>
+  </nav>
+  <div style="margin-left: auto; display: flex; align-items: center; position: relative">
+    <div style="position: relative; margin-right: 12px">
+      <button type="button" onClick="{{ toggleBell }}" aria-label="공지사항 알림, 새 공지 1개" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); cursor: pointer; padding: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v4l1.6 2.6a.6.6 0 0 1-.5.9H4.9a.6.6 0 0 1-.5-.9L6 14z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        <span aria-hidden="true" style="position: absolute; top: 8px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: #E84B33; border: 2px solid #3F58D4"></span>
+      </button>
+      <sc-if value="{{ bellOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; right: 0; top: 60px; width: 340px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 8px; display: flex; flex-direction: column; color: #111827">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px 10px; border-bottom: 1px solid #eef2f7; margin-bottom: 4px">
+            <span style="font-size: 15px; font-weight: 700">공지사항</span>
+            <span style="font-size: 12px; font-weight: 700; color: #E84B33; background: #FDECEA; padding: 2px 8px; border-radius: 99px">새 공지 1</span>
+          </div>
+          <a href="notice.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 8px; color: #111827; font-size: 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E84B33; flex: none"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600">겨울방학 센터 운영 시간 안내</span><span style="font-size: 12px; color: #6b7280">12.03</span></a>
+          <a href="notice.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 8px; color: #111827; font-size: 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: transparent; flex: none"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400">주간학습플래닝 작성 방법 안내</span><span style="font-size: 12px; color: #6b7280">11.28</span></a>
+          <a href="notice.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 8px; color: #111827; font-size: 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: transparent; flex: none"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400">나만의 학습노트 공모전 안내</span><span style="font-size: 12px; color: #6b7280">11.20</span></a>
+          <a href="notice.dc.html" style="display: flex; align-items: center; justify-content: center; height: 40px; margin-top: 4px; border-top: 1px solid #eef2f7; font-size: 13px; font-weight: 600">공지사항 전체 보기 ›</a>
+        </div>
+      </sc-if>
+    </div>
+    <button type="button" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"></circle><circle cx="13" cy="10" r="4" fill="none" stroke="#3F58D4" stroke-width="1.8"></circle><path d="M6 20c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg>
+      <span style="font-weight: 700">감자별 님</span>
+      <span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #FFF3E0; color: #B45309">새싹 학습러</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </button>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; right: 0; top: 60px; width: 200px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 6px; display: flex; flex-direction: column">
+        <a href="#" style="padding: 12px 14px; border-radius: 8px; color: #111827; font-size: 15px">비밀번호 변경</a>
+        <a href="#" style="padding: 12px 14px; border-radius: 8px; color: #111827; font-size: 15px">로그아웃</a>
+      </div>
+    </sc-if>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+  <nav aria-label="나의 학습 메뉴" style="flex: 0 0 260px; background: #fff; border-right: 1px solid #e5e7eb; padding: 18px 0; box-sizing: border-box">
+    <a href="main.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 18px 0 24px; font-size: 16px; font-weight: 600; color: #3F58D4; background: #EEF0FF"><span>나의 출결</span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
+    <a href="badges.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 18px 0 24px; font-size: 16px; font-weight: 500; color: #5f5f5f; border-top: 1px solid rgba(17,24,39,.05)">나의 배지<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
+    <a href="notice.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 18px 0 24px; font-size: 16px; font-weight: 500; color: #5f5f5f; border-top: 1px solid rgba(17,24,39,.05)">공지사항<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 36px 56px 64px; box-sizing: border-box">
+    <div style="width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6b7280; margin-bottom: 8px">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13h-3.5V9.5h-4V13H2.5z" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-linejoin="round"></path></svg>
+        <span style="color: #c3c7d1">›</span><span>나의 학습</span><span style="color: #c3c7d1">›</span><span>나의 출결</span>
+      </div>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.6px">나의 출결</h1>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <section style="position: relative; overflow: hidden; flex: 2 1 520px; min-width: 0; background: #E6F5FC; border: 1px solid #BFE3F4; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 28px 0 8px; display: flex; gap: 8px; align-items: stretch; box-sizing: border-box; min-height: 232px">
+        <span aria-hidden="true" style="position: absolute; left: -40px; bottom: -70px; width: 240px; height: 240px; border-radius: 50%; background: #CDEBF8"></span>
+        <span aria-hidden="true" style="position: absolute; right: -30px; top: -50px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,.4)"></span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 14 14" style="position: absolute; left: 168px; top: 34px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2B33D"></path></svg>
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 14 14" style="position: absolute; left: 30px; top: 52px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#06AE78"></path></svg>
+        <a href="badges.dc.html" aria-label="나의 배지 보기" style="position: absolute; top: 16px; right: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 99px; background: rgba(255,255,255,.85); color: #111827; box-shadow: 0 2px 8px rgba(0,120,170,.1)">
+          <span style="font-size: 12px; font-weight: 700; color: #B45309; background: #FFF3E0; padding: 4px 9px; border-radius: 99px">새싹 학습러</span>
+          <span style="font-size: 14px; font-weight: 800">감자별 님</span>
+          <span title="이번 주 개근" style="display: inline-flex"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="이번 주 개근" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#0BB07B" stroke-linejoin="round"></polygon><clipPath id="bclip-att"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-att)"></path><path d="M10.6 15.5l3.5 3.5 7.3-7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span>
+        </a>
+        <img src="./assets/aea7131d0c466432594fbacb86b244b8.png" alt="수푸리가 반갑게 하이파이브하는 모습" style="position: relative; align-self: flex-end; height: 188px; width: auto; aspect-ratio: 636 / 557; object-fit: contain; display: block; flex: none; margin-bottom: 4px">
+        <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 40px 0 24px">
+          <div style="position: relative; background: #fff; border-radius: 22px; padding: 18px 22px; box-shadow: 0 6px 18px rgba(0,120,170,.12)">
+            <span aria-hidden="true" style="position: absolute; left: -9px; top: 34px; width: 20px; height: 20px; background: #fff; transform: rotate(45deg); border-radius: 3px"></span>
+            <p style="position: relative; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.4px; color: #111827">감자별, 왔구나!</p>
+            <p style="position: relative; margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #374151">이번 주 벌써 세 번째 등원이야. 오늘도 같이 해보자.</p>
+          </div>
+        </div>
+      </section>
+
+      <section style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 700">오늘의 공부 운세</h2>
+          <span style="margin-left: auto; font-size: 13px; color: #6b7280">12월 4일 (금)</span>
+        </div>
+        <button type="button" onClick="{{ draw }}" aria-label="오늘의 공부 운세 카드 뽑기" style="flex: 1; min-height: 168px; position: relative; border: 0; padding: 0; background: transparent; font: inherit; cursor: pointer; text-align: left">
+          <sc-if value="{{ notDrawn }}" hint-placeholder-val="{{ true }}">
+            <span aria-hidden="true" style="position: absolute; top: 10px; right: 26px; bottom: 2px; left: 26px; border-radius: 14px; background: #D6DCF7; transform: rotate(-5deg)"></span>
+            <span aria-hidden="true" style="position: absolute; top: 6px; right: 18px; bottom: 4px; left: 18px; border-radius: 14px; background: #9AA8EC; transform: rotate(3deg)"></span>
+            <span style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 168px; height: 100%; box-sizing: border-box; padding: 18px; border-radius: 14px; background: #3F58D4; color: #fff; box-shadow: 0 8px 18px rgba(63,88,212,.28)">
+              <span aria-hidden="true" style="position: absolute; top: 8px; right: 8px; bottom: 8px; left: 8px; border: 1.5px solid rgba(255,255,255,.4); border-radius: 10px"></span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="position: absolute; top: 18px; left: 20px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#FFC857"></path></svg>
+              <svg aria-hidden="true" width="10" height="10" viewBox="0 0 14 14" style="position: absolute; bottom: 20px; right: 24px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#fff"></path></svg>
+              <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.14)"></circle><circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-dasharray="3 5"></circle><path d="M30 17a15 15 0 1 0 14 22a12 12 0 1 1 -14 -22z" fill="#fff"></path><path d="M44 14l1.8 4.2L50 20l-4.2 1.8L44 26l-1.8-4.2L38 20l4.2-1.8z" fill="#E84B33"></path><circle cx="47" cy="33" r="2" fill="#FFC857"></circle></svg>
+              <span style="font-size: 17px; font-weight: 800; letter-spacing: -0.3px">카드를 눌러 뽑아보세요</span>
+              <span style="font-size: 12px; opacity: .8">하루 한 번 보는 오늘의 운세</span>
+            </span>
+          </sc-if>
+          <sc-if value="{{ drawn }}" hint-placeholder-val="{{ false }}">
+            <span style="position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 168px; height: 100%; box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: #fff; border: 2px solid #3F58D4; overflow: hidden; animation: flipIn .45s ease-out">
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #3F58D4"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#E84B33"></path></svg>오늘의 운세</span>
+              <span style="font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.4px; padding-right: 70px">집중력이 반짝이는 날</span>
+              <span style="font-size: 14px; color: #4b5563; padding-right: 70px">어려운 문제도 오늘은 술술 풀려요</span>
+              <span style="margin-top: auto; display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px dashed #D6DCF7">
+                <span style="font-size: 13px; color: #6b7280">행운의 과목</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #3F58D4; background: #EEF0FF; padding: 5px 12px; border-radius: 99px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M2 3.5C4 2.5 6 2.5 8 3.8 10 2.5 12 2.5 14 3.5V13c-2-1-4-1-6 .3C6 12 4 12 2 13z" fill="none" stroke="#3F58D4" stroke-width="1.4" stroke-linejoin="round"></path><path d="M8 3.8v9.5" stroke="#3F58D4" stroke-width="1.4"></path></svg>수학</span>
+              </span>
+              <img src="./assets/7124869eb87ff44ef77fbeb22b529e82.png" alt="" aria-hidden="true" style="position: absolute; right: -6px; top: 4px; width: 92px; height: 92px; object-fit: contain">
+            </span>
+          </sc-if>
+        </button>
+      </section>
+    </div><section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">출결 내역</h2>
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+          <label style="font-size: 14px; color: #6b7280; display: flex; align-items: center; gap: 8px">시작일<input type="date" value="2026-11-30" style="height: 40px; padding: 0 10px; border: 1px solid #e5e7eb; border-radius: 8px; font: inherit; font-size: 14px"></label>
+          <label style="font-size: 14px; color: #6b7280; display: flex; align-items: center; gap: 8px">종료일<input type="date" value="2026-12-06" style="height: 40px; padding: 0 10px; border: 1px solid #e5e7eb; border-radius: 8px; font: inherit; font-size: 14px"></label>
+          <button type="button" style="height: 40px; padding: 0 18px; border-radius: 8px; border: 0; background: #3F58D4; color: #fff; font: inherit; font-size: 14px; font-weight: 600">검색</button>
+        </div>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; background: #f8fafc; border: 1px solid #eef2f7; border-radius: 8px; padding: 10px 14px; color: #4b5563">
+        <span>전체 <b>4건</b></span><span style="color: #15803d">출석 <b>3</b></span><span style="color: #b91c1c">결석 <b>1</b></span><span>공결 <b>0</b></span><span style="color: #1d4ed8">외출 <b>1</b></span><span style="color: #b91c1c">미복귀 <b>1</b></span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px">
+          <thead>
+            <tr style="background: #f8fafc">
+              <th style="padding: 14px 12px; font-weight: 600; border-top: 2px solid #e5e7eb; border-bottom: 1px solid #e5e7eb">날짜</th>
+              <th style="padding: 14px 12px; font-weight: 600; border-top: 2px solid #e5e7eb; border-bottom: 1px solid #e5e7eb">센터</th>
+              <th style="padding: 14px 12px; font-weight: 600; border-top: 2px solid #e5e7eb; border-bottom: 1px solid #e5e7eb">상태</th>
+              <th style="padding: 14px 12px; font-weight: 600; border-top: 2px solid #e5e7eb; border-bottom: 1px solid #e5e7eb">등원</th>
+              <th style="padding: 14px 12px; font-weight: 600; border-top: 2px solid #e5e7eb; border-bottom: 1px solid #e5e7eb">하원</th>
+              <th style="padding: 14px 12px; font-weight: 600; border-top: 2px solid #e5e7eb; border-bottom: 1px solid #e5e7eb">외출</th>
+              <th style="padding: 14px 12px; font-weight: 600; border-top: 2px solid #e5e7eb; border-bottom: 1px solid #e5e7eb">복귀</th>
+              <th style="padding: 14px 12px; font-weight: 600; border-top: 2px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; color: #3F58D4">학습 시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+              <tr style="background: {{ r.bg }}; text-align: center; height: 53px; border-bottom: 1px solid #eef2f7">
+                <td style="padding: 0 12px; white-space: nowrap">{{ r.date }}</td>
+                <td style="padding: 0 12px; color: #4b5563">강일고</td>
+                <td style="padding: 0 12px; font-weight: 700; color: {{ r.stColor }}; white-space: nowrap">{{ r.st }}<sc-if value="{{ r.miss }}" hint-placeholder-val="{{ false }}"><span style="margin-left: 6px; font-size: 11px; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 2px 6px; border-radius: 4px">미복귀</span></sc-if></td>
+                <td style="padding: 0 12px">{{ r.in }}</td>
+                <td style="padding: 0 12px">{{ r.out }}</td>
+                <td style="padding: 0 12px">{{ r.go }}</td>
+                <td style="padding: 0 12px">{{ r.back }}</td>
+                <td style="padding: 0 12px; font-weight: 700; white-space: nowrap">{{ r.time }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    </div>
+  </main>
+</div>
+
+<footer style="flex: none; background: #fff; border-top: 1px solid #e5e7eb; padding: 18px 40px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; font-size: 12px; color: #6b7280">
+  <a href="#" style="color: #111827; font-weight: 700">이용약관</a><a href="#" style="color: #111827; font-weight: 700">개인정보처리방침</a>
+  <span>(주)오름에듀테크 | TEL 02-595-4747 | FAX 02-6949-2205 | E-mail orm@ormedu.co.kr | Copyright OREUM EDUTECH. All Rights Reserved</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { drawn: false, menu: false }; }
+  renderVals() {
+    const d = this.state.drawn;
+    return {
+      drawn: d, notDrawn: !d,
+      draw: () => this.setState({ drawn: true }),
+      menuOpen: this.state.menu,
+      bellOpen: !!this.state.bell,
+      toggleBell: () => this.setState({ bell: !this.state.bell, menu: false }),
+      toggleMenu: () => this.setState({ menu: !this.state.menu, bell: false }),
+      rows: [
+        { date: '12.04 (금)', st: '출석', stColor: '#15803d', miss: false, in: '16:05', out: '-', go: '-', back: '-', time: '진행 중', bg: '#ffffff' },
+        { date: '12.03 (목)', st: '출석', stColor: '#15803d', miss: false, in: '16:10', out: '19:40', go: '-', back: '-', time: '3시간 30분', bg: '#f6f7fd' },
+        { date: '12.02 (수)', st: '결석', stColor: '#b91c1c', miss: false, in: '-', out: '-', go: '-', back: '-', time: '-', bg: '#ffffff' },
+        { date: '12.01 (화)', st: '외출', stColor: '#1d4ed8', miss: true, in: '17:01', out: '-', go: '18:40', back: '-', time: '1시간 39분', bg: '#f6f7fd' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

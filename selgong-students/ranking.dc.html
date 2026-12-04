@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>학습 랭킹</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Pretendard';src:url(./assets/b474822a758bab1f6da1882aedc20cff.woff2) format('woff2');font-weight:45 920;font-display:swap}
+body{margin:0;background:#f2f5fa}
+a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #f2f5fa; font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #111827; letter-spacing: -0.2px">
+
+<header style="height: 70px; flex: none; display: flex; align-items: stretch; background: #3F58D4; color: #fff; padding: 0 40px 0 32px; position: relative; z-index: 10">
+  <div style="flex: 0 0 280px; display: flex; align-items: center; gap: 10px">
+    <a href="main.dc.html" aria-label="EBS 자기주도학습센터 홈" style="display: flex; align-items: center"><img src="./assets/696cdeb486e9b947f805edc0d0defaba.png" alt="EBS 자기주도학습센터" style="height: 30px; width: auto; display: block"></a>
+  </div>
+  <nav style="display: flex; align-items: stretch" aria-label="주 메뉴">
+    <a href="main.dc.html" style="display: flex; align-items: center; padding: 0 26px; color: #fff; font-size: 17px; font-weight: 600; white-space: nowrap">나의 학습</a>
+    <a href="report.dc.html" style="display: flex; align-items: center; padding: 0 26px; color: #fff; font-size: 17px; font-weight: 700; white-space: nowrap; background: rgba(255,255,255,.16)">학습 리포트</a>
+    <a href="planning.dc.html" style="display: flex; align-items: center; padding: 0 26px; color: #fff; font-size: 17px; font-weight: 600; white-space: nowrap">주간학습플래닝</a>
+  </nav>
+  <div style="margin-left: auto; display: flex; align-items: center; position: relative">
+    <div style="position: relative; margin-right: 12px">
+      <button type="button" onClick="{{ toggleBell }}" aria-label="공지사항 알림, 새 공지 1개" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); cursor: pointer; padding: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v4l1.6 2.6a.6.6 0 0 1-.5.9H4.9a.6.6 0 0 1-.5-.9L6 14z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        <span aria-hidden="true" style="position: absolute; top: 8px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: #E84B33; border: 2px solid #3F58D4"></span>
+      </button>
+      <sc-if value="{{ bellOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; right: 0; top: 60px; width: 340px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 8px; display: flex; flex-direction: column; color: #111827">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px 10px; border-bottom: 1px solid #eef2f7; margin-bottom: 4px">
+            <span style="font-size: 15px; font-weight: 700">공지사항</span>
+            <span style="font-size: 12px; font-weight: 700; color: #E84B33; background: #FDECEA; padding: 2px 8px; border-radius: 99px">새 공지 1</span>
+          </div>
+          <a href="notice.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 8px; color: #111827; font-size: 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E84B33; flex: none"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600">겨울방학 센터 운영 시간 안내</span><span style="font-size: 12px; color: #6b7280">12.03</span></a>
+          <a href="notice.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 8px; color: #111827; font-size: 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: transparent; flex: none"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400">주간학습플래닝 작성 방법 안내</span><span style="font-size: 12px; color: #6b7280">11.28</span></a>
+          <a href="notice.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 8px; color: #111827; font-size: 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: transparent; flex: none"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400">나만의 학습노트 공모전 안내</span><span style="font-size: 12px; color: #6b7280">11.20</span></a>
+          <a href="notice.dc.html" style="display: flex; align-items: center; justify-content: center; height: 40px; margin-top: 4px; border-top: 1px solid #eef2f7; font-size: 13px; font-weight: 600">공지사항 전체 보기 ›</a>
+        </div>
+      </sc-if>
+    </div>
+    <button type="button" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"></circle><circle cx="13" cy="10" r="4" fill="none" stroke="#3F58D4" stroke-width="1.8"></circle><path d="M6 20c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg>
+      <span style="font-weight: 700">감자별 님</span>
+      <span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #FFF3E0; color: #B45309">새싹 학습러</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </button>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; right: 0; top: 60px; width: 200px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 6px; display: flex; flex-direction: column">
+        <a href="#" style="padding: 12px 14px; border-radius: 8px; color: #111827; font-size: 15px">비밀번호 변경</a>
+        <a href="#" style="padding: 12px 14px; border-radius: 8px; color: #111827; font-size: 15px">로그아웃</a>
+      </div>
+    </sc-if>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+  <nav aria-label="학습 리포트 메뉴" style="flex: 0 0 260px; background: #fff; border-right: 1px solid #e5e7eb; padding: 18px 0; box-sizing: border-box">
+    <a href="report.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 18px 0 24px; font-size: 16px; font-weight: 500; color: #5f5f5f">학습 기록<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
+    <a href="ranking.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 18px 0 24px; font-size: 16px; font-weight: 600; color: #3F58D4; background: #EEF0FF; border-top: 1px solid rgba(17,24,39,.05)">학습 랭킹<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 36px 56px 64px; box-sizing: border-box">
+    <div style="width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+      <div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6b7280; margin-bottom: 8px">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13h-3.5V9.5h-4V13H2.5z" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-linejoin="round"></path></svg>
+          <span style="color: #c3c7d1">›</span><span>학습 리포트</span><span style="color: #c3c7d1">›</span><span>학습 랭킹</span>
+        </div>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.6px">학습 랭킹</h1>
+      </div>
+      <div role="tablist" aria-label="기간" style="margin-left: auto; display: inline-flex; padding: 4px; border-radius: 10px; background: #e5e7eb">
+        <button type="button" role="tab" onClick="{{ showWeek }}" style="height: 40px; min-width: 88px; padding: 0 18px; border-radius: 8px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: {{ weekBg }}; color: {{ weekInk }}">주간</button>
+        <button type="button" role="tab" onClick="{{ showMonth }}" style="height: 40px; min-width: 88px; padding: 0 18px; border-radius: 8px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: {{ monthBg }}; color: {{ monthInk }}">월간</button>
+      </div>
+    </div>
+    <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 22px 24px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+        <span style="position: relative; width: 52px; height: 52px; flex: none; border-radius: 16px; background: #3F58D4; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 16px rgba(63,88,212,.25)"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="#fff" stroke-width="2.2"></circle><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5M12 2.8v3.2M18.2 6.4l1.4-1.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg aria-hidden="true" width="16" height="16" viewBox="0 0 14 14" style="position: absolute; right: -5px; top: -5px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2B33D"></path></svg></span>
+        <div style="margin-left: 6px"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2px; color: #3F58D4">센터 학습 시간 랭킹</span><h2 style="margin: 2px 0 0; font-size: 24px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.3">누가 <span style="color: #3F58D4">가장 오래</span> 공부했을까?</h2><span style="display: block; margin-top: 2px; font-size: 13px; color: #9ca3af">{{ sub }}</span></div>
+        <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7280"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 6.2A5.4 5.4 0 1 0 13.4 9.6" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"></path><path d="M13.6 2.8v3.6H10" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ basis }}</span>
+      </div>
+      <div style="display: flex; justify-content: center; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+        <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
+          <div style="flex: 0 1 220px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+            <span style="position: relative; display: block; margin-bottom: -2px"><svg width="{{ p.mW }}" height="{{ p.mH }}" viewBox="0 0 48 60" role="img" aria-label="{{ p.rank }}위" style="display: block; overflow: visible"><polygon points="11,0 21,0 27,25 17,27" fill="{{ p.rib1 }}"></polygon><polygon points="37,0 27,0 21,25 31,27" fill="{{ p.rib2 }}"></polygon><circle cx="24" cy="40" r="16" fill="{{ p.mFill }}" stroke="{{ p.mRim }}" stroke-width="2.5"></circle><circle cx="24" cy="40" r="11.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"></circle><text x="24" y="45.5" text-anchor="middle" font-size="16" font-weight="800" fill="{{ p.mRim }}" font-family="Pretendard, sans-serif">{{ p.rank }}</text></svg><sc-if value="{{ p.isFirst }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="position: absolute; right: -8px; top: 22px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2B33D"></path></svg></sc-if></span>
+            <span style="font-size: 17px; font-weight: 800">{{ p.name }}</span>
+            <span style="font-size: 12px; font-weight: 700; color: #B45309; background: #FFF3E0; padding: 3px 9px; border-radius: 99px">{{ p.title }}</span>
+            <span style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center">
+              <sc-for list="{{ p.badges }}" as="b" hint-placeholder-count="2">
+                <span title="{{ b.name }}" style="display: inline-flex"><sc-if value="{{ b.k_att }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="이번 주 개근" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#0BB07B" stroke-linejoin="round"></polygon><clipPath id="bclip-att"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-att)"></path><path d="M10.6 15.5l3.5 3.5 7.3-7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ b.k_t5 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="주 5시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><circle cx="16" cy="15.2" r="13.2" fill="#5BB8E6"></circle><clipPath id="bclip-t5"><circle cx="16" cy="15.2" r="13.2" fill="#000"></circle></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-t5)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ b.k_t10 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="주 10시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.90 28.38,8.05 28.38,22.35 16.00,29.50 3.62,22.35 3.62,8.05" fill="#4660DA" stroke-linejoin="round"></polygon><clipPath id="bclip-t10"><polygon points="16.00,0.90 28.38,8.05 28.38,22.35 16.00,29.50 3.62,22.35 3.62,8.05" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".1" clip-path="url(#bclip-t10)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ b.k_t15 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="주 15시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="#6E44D6" stroke-linejoin="round" stroke="#F2B33D" stroke-width="1.5"></polygon><clipPath id="bclip-t15"><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".1" clip-path="url(#bclip-t15)"></path><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="none" stroke-linejoin="round" stroke="#F2B33D" stroke-width="1.5"></polygon><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ b.k_r30 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="센터 상위 30%" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#8C9DB3" stroke-linejoin="round"></path><clipPath id="bclip-r30"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-r30)"></path><path transform="translate(16 14.4) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg></sc-if><sc-if value="{{ b.k_r10 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="센터 상위 10%" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="#F4B740" stroke-linejoin="round" stroke="#C98510" stroke-width="1.5"></path><clipPath id="bclip-r10"><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-r10)"></path><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="none" stroke-linejoin="round" stroke="#C98510" stroke-width="1.5"></path><path transform="translate(16 15.2) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg></sc-if></span>
+              </sc-for>
+            </span>
+            <span style="width: 100%; height: {{ p.h }}; margin-top: 4px; background: {{ p.block }}; border-radius: 12px 12px 0 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 14px; box-sizing: border-box; font-size: 18px; font-weight: 800; color: #3F58D4">{{ p.time }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border-top: 1px solid #eef2f7">
+        <sc-for list="{{ ranks }}" as="r" hint-placeholder-count="7">
+          <div style="display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 8px 12px; border-bottom: 1px solid #eef2f7; background: {{ r.bg }}">
+            <span style="flex: 0 0 32px; text-align: center; font-size: 16px; font-weight: 800; color: #6b7280">{{ r.rank }}</span>
+            <span style="flex: 1 1 360px; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+              <span style="font-size: 15px; font-weight: 700">{{ r.name }}</span>
+              <span style="font-size: 12px; font-weight: 700; color: #B45309; background: #FFF3E0; padding: 3px 9px; border-radius: 99px">{{ r.title }}</span>
+              <span style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-start">
+              <sc-for list="{{ r.badges }}" as="b" hint-placeholder-count="2">
+                <span title="{{ b.name }}" style="display: inline-flex"><sc-if value="{{ b.k_att }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="이번 주 개근" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#0BB07B" stroke-linejoin="round"></polygon><clipPath id="bclip-att"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-att)"></path><path d="M10.6 15.5l3.5 3.5 7.3-7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ b.k_t5 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="주 5시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><circle cx="16" cy="15.2" r="13.2" fill="#5BB8E6"></circle><clipPath id="bclip-t5"><circle cx="16" cy="15.2" r="13.2" fill="#000"></circle></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-t5)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ b.k_t10 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="주 10시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.90 28.38,8.05 28.38,22.35 16.00,29.50 3.62,22.35 3.62,8.05" fill="#4660DA" stroke-linejoin="round"></polygon><clipPath id="bclip-t10"><polygon points="16.00,0.90 28.38,8.05 28.38,22.35 16.00,29.50 3.62,22.35 3.62,8.05" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".1" clip-path="url(#bclip-t10)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ b.k_t15 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="주 15시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="#6E44D6" stroke-linejoin="round" stroke="#F2B33D" stroke-width="1.5"></polygon><clipPath id="bclip-t15"><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".1" clip-path="url(#bclip-t15)"></path><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="none" stroke-linejoin="round" stroke="#F2B33D" stroke-width="1.5"></polygon><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ b.k_r30 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="센터 상위 30%" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#8C9DB3" stroke-linejoin="round"></path><clipPath id="bclip-r30"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-r30)"></path><path transform="translate(16 14.4) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg></sc-if><sc-if value="{{ b.k_r10 }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="센터 상위 10%" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="#F4B740" stroke-linejoin="round" stroke="#C98510" stroke-width="1.5"></path><clipPath id="bclip-r10"><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-r10)"></path><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="none" stroke-linejoin="round" stroke="#C98510" stroke-width="1.5"></path><path transform="translate(16 15.2) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg></sc-if></span>
+              </sc-for>
+            </span>
+            </span>
+            <span style="flex: 0 1 220px; min-width: 80px; height: 8px; border-radius: 99px; background: #EEF0FF; overflow: hidden"><span style="display: block; width: {{ r.w }}; height: 100%; background: #9AA8EC; border-radius: 99px"></span></span>
+            <span style="flex: 0 0 96px; text-align: right; font-size: 15px; font-weight: 700; white-space: nowrap">{{ r.time }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 20px; border-radius: 12px; border: 2px solid #3F58D4; background: #EEF0FF">
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+          <span style="font-size: 26px; font-weight: 800; min-width: 56px">{{ me.rank }}</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="font-size: 16px; font-weight: 800">감*별</span><span style="font-size: 11px; font-weight: 800; color: #fff; background: #3F58D4; padding: 2px 7px; border-radius: 99px">나</span></span>
+          <span style="font-size: 12px; font-weight: 700; color: #B45309; background: #FFF3E0; padding: 3px 9px; border-radius: 99px">새싹 학습러</span>
+          <span style="display: flex; gap: 4px"><span title="이번 주 개근" style="display: inline-flex"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="이번 주 개근" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#0BB07B" stroke-linejoin="round"></polygon><clipPath id="bclip-att"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-att)"></path><path d="M10.6 15.5l3.5 3.5 7.3-7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span></span>
+          <span style="margin-left: auto; text-align: right"><span style="display: block; font-size: 20px; font-weight: 800">{{ me.time }}</span><span style="display: block; font-size: 12px; color: #6b7280">{{ me.gap }}</span></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid rgba(63,88,212,.15)">
+          <span style="font-size: 13px; color: #4b5563">42명 중</span>
+          <span style="font-size: 12px; font-weight: 700; color: #3F58D4; background: #fff; padding: 3px 9px; border-radius: 99px">{{ me.pct }}</span>
+          
+          
+        </div>
+      </div>
+      
+    </section>
+    </div>
+  </main>
+</div>
+
+<footer style="flex: none; background: #fff; border-top: 1px solid #e5e7eb; padding: 18px 40px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; font-size: 12px; color: #6b7280">
+  <a href="#" style="color: #111827; font-weight: 700">이용약관</a><a href="#" style="color: #111827; font-weight: 700">개인정보처리방침</a>
+  <span>(주)오름에듀테크 | TEL 02-595-4747 | FAX 02-6949-2205 | E-mail orm@ormedu.co.kr | Copyright OREUM EDUTECH. All Rights Reserved</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { menu: false, period: 'week' }; }
+  renderVals() {
+    return Object.assign({
+      menuOpen: this.state.menu,
+      bellOpen: !!this.state.bell,
+      toggleBell: () => this.setState({ bell: !this.state.bell, menu: false }),
+      toggleMenu: () => this.setState({ menu: !this.state.menu, bell: false })
+    }, this.vals());
+  }
+  vals() {
+    const thisPart = (() => {
+const fmt = (m) => m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '') : m + '분';
+    return {
+      podium: [
+        { rank: 2, name: '박*준', title: '꾸준한 학습러', time: '12시간 5분', h: '96px', medal: '#9CA3AF', block: '#EEF0FF', badges: [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 10%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: true }] },
+        { rank: 1, name: '김*희', title: '몰입러', time: '14시간 20분', h: '128px', medal: '#E8A317', block: '#E3E8FC', badges: [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 15시간', k_att: false, k_t5: false, k_t10: false, k_t15: true, k_r30: false, k_r10: false }, { name: '센터 상위 10%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: true }] },
+        { rank: 3, name: '이*아', title: '개근왕', time: '11시간 40분', h: '76px', medal: '#C08457', block: '#F3F5FE', badges: [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 10%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: true }] }
+      ],
+      ranks: [
+        ['4', '정*우', '꾸준한 학습러', 655, [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 10%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: true }]],
+        ['5', '최*린', '계획왕', 620, [{ name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['6', '한*서', '새싹 학습러', 588, [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 5시간', k_att: false, k_t5: true, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['7', '윤*호', '몰입러', 552, [{ name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['8', '강*은', '개근왕', 520, [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 5시간', k_att: false, k_t5: true, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['9', '오*진', '센터 에이스', 485, [{ name: '주 5시간', k_att: false, k_t5: true, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['10', '서*민', '새싹 학습러', 450, [{ name: '주 5시간', k_att: false, k_t5: true, k_t10: false, k_t15: false, k_r30: false, k_r10: false }]]
+      ].map(([rank, name, title, m, badges], i) => ({ rank, name, title, badges, time: fmt(m), w: Math.round(m / 860 * 100) + '%', bg: i % 2 ? '#f6f7fd' : '#ffffff' }))
+    };
+    })();
+    const fmtM = (m) => m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '') : m + '분';
+    const monthPart = {
+      podium: [
+        { rank: 2, name: '김*희', title: '몰입러', time: '58시간 40분', h: '96px', medal: '#9CA3AF', block: '#EEF0FF', badges: [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 15시간', k_att: false, k_t5: false, k_t10: false, k_t15: true, k_r30: false, k_r10: false }, { name: '센터 상위 10%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: true }] },
+        { rank: 1, name: '박*준', title: '꾸준한 학습러', time: '62시간 10분', h: '128px', medal: '#E8A317', block: '#E3E8FC', badges: [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 10%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: true }] },
+        { rank: 3, name: '정*우', title: '꾸준한 학습러', time: '51시간 5분', h: '76px', medal: '#C08457', block: '#F3F5FE', badges: [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 10%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: true }] }
+      ],
+      ranks: [
+        ['4', '이*아', '개근왕', 2980, [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 10%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: true }]],
+        ['5', '최*린', '계획왕', 2870, [{ name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['6', '윤*호', '몰입러', 2790, [{ name: '주 10시간', k_att: false, k_t5: false, k_t10: true, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['7', '한*서', '새싹 학습러', 2715, [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 5시간', k_att: false, k_t5: true, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['8', '강*은', '개근왕', 2690, [{ name: '이번 주 개근', k_att: true, k_t5: false, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '주 5시간', k_att: false, k_t5: true, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]],
+        ['9', '서*민', '새싹 학습러', 2640, [{ name: '주 5시간', k_att: false, k_t5: true, k_t10: false, k_t15: false, k_r30: false, k_r10: false }]],
+        ['10', '오*진', '센터 에이스', 2600, [{ name: '주 5시간', k_att: false, k_t5: true, k_t10: false, k_t15: false, k_r30: false, k_r10: false }, { name: '센터 상위 30%', k_att: false, k_t5: false, k_t10: false, k_t15: false, k_r30: true, k_r10: false }]]
+      ].map(([rank, name, title, m, badges], i) => ({ rank, name, title, badges, time: fmtM(m), w: Math.round(m / 3730 * 100) + '%', bg: i % 2 ? '#f6f7fd' : '#ffffff' }))
+    };
+    const wk = this.state.period === 'week';
+    const P = wk ? thisPart : monthPart;
+    const MED = {
+      1: { mFill: '#F6C453', mRim: '#C98510', rib1: '#3F58D4', rib2: '#2F45AC', mW: '58', mH: '72', isFirst: true },
+      2: { mFill: '#D3DAE3', mRim: '#7F8FA4', rib1: '#7D8FE3', rib2: '#5C70CF', mW: '48', mH: '60', isFirst: false },
+      3: { mFill: '#E6B08A', mRim: '#A8643A', rib1: '#7D8FE3', rib2: '#5C70CF', mW: '48', mH: '60', isFirst: false }
+    };
+    return Object.assign({}, P, {
+      podium: P.podium.map((p) => Object.assign({}, p, MED[p.rank])),
+      sub: wk ? '강일고 센터, 11.30 ~ 12.6' : '강일고 센터, 11월',
+      basis: wk ? '12.4 04:00 갱신' : '12.1 확정',
+      me: wk ? { rank: '14위', pct: '센터 상위 33%', prev: '지난주 최종 17위', time: '5시간 9분', gap: '13위와 25분 차이' }
+             : { rank: '15위', pct: '센터 상위 36%', prev: '10월 최종 19위', time: '41시간 20분', gap: '14위와 50분 차이' },
+      showWeek: () => this.setState({ period: 'week' }), showMonth: () => this.setState({ period: 'month' }),
+      weekBg: wk ? '#fff' : 'transparent', weekInk: wk ? '#3F58D4' : '#4b5563',
+      monthBg: wk ? 'transparent' : '#fff', monthInk: wk ? '#4b5563' : '#3F58D4'
+    });
+  }
+}
+</script>
+</body>
+</html>

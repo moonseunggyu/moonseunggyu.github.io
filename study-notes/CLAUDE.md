@@ -1,5 +1,5 @@
 # study-notes — 나만의 학습노트 우수학생 포스터 & QR 웹
-- 루트 CLAUDE.md(상상이상 LMS 규칙: Pretendard 전용, 마감 표시 금지, 1300px 컨테이너 등)는 이 폴더에 적용하지 않는다. 이 폴더는 디자인 툴 원본(폰트·색·레이아웃)을 그대로 따른다.
+- lms/CLAUDE.md(상상이상 LMS 규칙: Pretendard 전용, 마감 표시 금지, 1300px 컨테이너 등)는 이 폴더에 적용하지 않는다. 이 폴더는 디자인 툴 원본(폰트·색·레이아웃)을 그대로 따른다.
 - 주소: https://moonseunggyu.github.io/study-notes/ → index.html이 recruit.dc.html로 이동(QR이 가리키는 주소).
 - 디자인 툴 zip(201.zip 등)은 `zip file/`에 두고 커밋하지 않는다. 반영할 때:
   - 파일명은 영어 소문자로(Recruit.dc.html → recruit.dc.html).

@@ -3,9 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>상상이상 LMS</title>
-<meta http-equiv="refresh" content="0; url=main.dc.html">
-<script>location.replace('main.dc.html' + location.hash);</script>
+<title>웹 페이지 모음</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F5F7FA;color:#1B2430;font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+main{max-width:880px;margin:0 auto;padding:64px 20px 80px}
+h1{margin:0 0 8px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+p.lead{margin:0 0 32px;color:#5B6675;font-size:16px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+a{display:flex;flex-direction:column;gap:8px;height:100%;padding:22px 22px 20px;background:#FFF;border:1px solid #E3E8EF;border-radius:16px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a:hover{border-color:#9DB8D9;box-shadow:0 8px 24px -12px rgba(16,35,63,.25);transform:translateY(-2px)}
+a:focus-visible{outline:3px solid #0A64C8;outline-offset:2px}
+.t{font-size:18px;font-weight:700}
+.d{font-size:14px;line-height:1.55;color:#5B6675}
+.u{margin-top:auto;padding-top:6px;font-size:13px;color:#0A64C8;font-weight:600}
+</style>
 </head>
-<body><a href="main.dc.html">메인으로 이동</a></body>
+<body>
+<main>
+<h1>웹 페이지 모음</h1>
+<p class="lead">진행 중인 화면들을 한곳에 모았어요.</p>
+<ul>
+<li><a href="lms/"><span class="t">상상이상 LMS</span><span class="d">미코스쿨 LMS 1단계 화면 프로토타입</span><span class="u">/lms/</span></a></li>
+<li><a href="selgong-students/"><span class="t">자기주도학습센터 학생 화면</span><span class="d">나의 출결 · 배지 · 공지사항 · 학습 리포트 · 주간학습플래닝 (PC)</span><span class="u">/selgong-students/</span></a></li>
+<li><a href="study-notes/"><span class="t">나만의 학습노트 공모전 결과</span><span class="d">지난 공모전 회고와 수상 노트 (QR 웹)</span><span class="u">/study-notes/</span></a></li>
+<li><a href="ebs-essay/"><span class="t">EBS 자기주도학습센터 우수 수기 공모전</span><span class="d">수기 공모전 안내 랜딩 페이지</span><span class="u">/ebs-essay/</span></a></li>
+</ul>
+</main>
+</body>
 </html>
