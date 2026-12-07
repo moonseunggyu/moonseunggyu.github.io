@@ -1,0 +1,54 @@
+/* 모바일·태블릿 반응형 공통 규칙(원본에 없음). 헤더·메뉴·하단 탭바·여백·푸터. 화면별 규칙은 각 화면 <helmet>에. */
+/* 767px 이하 = 폰: 상단 3개 메뉴는 하단 탭바로, 왼쪽 메뉴는 가로 탭으로 */
+.mTab{display:none}
+@media (max-width:767px){
+  html,body{overflow-x:hidden}
+  .mHdr{height:56px!important;padding:0 12px!important;position:sticky!important;top:0}
+  .mLogo{flex:none!important}
+  .mLogoImg{height:24px!important}
+  .mTopNav{display:none!important}
+  .mBellBtn{width:40px!important;height:40px!important}
+  .mProf{height:40px!important;padding:0 10px!important;gap:8px!important}
+.mProf [data-mytitle]{display:none!important}
+  .mBell{position:fixed!important;left:12px!important;right:12px!important;top:62px!important;width:auto!important}
+  .mMenu{top:48px!important;width:190px!important}
+  .mSub{flex:0 0 100%!important;display:flex!important;overflow-x:auto;padding:8px 10px!important;border-right:0!important;border-bottom:1px solid #e5e7eb;gap:6px}
+  .mSub a{flex:none!important;height:40px!important;padding:0 16px!important;font-size:15px!important;border-top:0!important;border-radius:99px;gap:0}
+  .mSub a svg{display:none}
+  .mMain{flex:1 1 100%!important;padding:20px 16px 96px!important}
+  .mH1{font-size:24px!important}
+  .mCol{gap:14px!important}
+  .mCrumb{display:none!important}
+  .mFoot{padding:16px 16px 84px!important;font-size:12px!important}
+  .mTab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;height:60px;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box;background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 14px rgba(17,24,39,.06)}
+  .mTab a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:#6b7280}
+  .mTab a.on{color:#3F58D4;font-weight:800}
+}
+/* 태블릿(768~1160px): 웹 화면 그대로, 헤더·왼쪽 메뉴·여백만 줄여서 넘치지 않게 */
+@media (min-width:768px) and (max-width:1160px){
+  .mHdr{padding:0 24px!important}
+  .mLogo{flex:0 0 190px!important}
+  .mLogoImg{height:28px!important}
+  .mTopNav a{padding:0 16px!important;font-size:17px!important}
+  .mName{display:none}
+  .mSub{flex:0 0 220px!important}
+  .mSub a{padding:0 16px 0 20px!important;font-size:16px!important}
+  .mMain{flex:1 1 0!important;padding:32px 32px 56px!important}
+}
+@media (min-width:768px) and (max-width:960px){
+  .mLogo{flex:0 0 160px!important}
+  .mLogoImg{height:24px!important}
+  .mTopNav a{padding:0 11px!important;font-size:15px!important}
+  .mProf{padding:0 10px!important;gap:8px!important}
+  .mSub{flex:0 0 190px!important}
+}
+@media (max-width:420px){
+  .mName,.mProf > svg:last-child{display:none}
+}
+/* 옆으로 넘기는 칸 아래 점 표시(pager-dots.js가 현재 칸을 켠다). 폰에서만 보임 */
+.mDots{display:none}
+@media (max-width:767px){
+  .mDots{display:flex;justify-content:center;gap:7px;margin-top:-6px}
+  .mDots span{width:7px;height:7px;border-radius:50%;background:#cbd2e1}
+  .mDots span.on{width:20px;border-radius:4px;background:#3F58D4;transition:width .2s}
+}

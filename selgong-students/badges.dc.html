@@ -2,9 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나의 배지</title>
 <link rel="preload" href="./assets/b474822a758bab1f6da1882aedc20cff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./mobile.css">
 <script src="./page-ready.js"></script>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -20,27 +21,54 @@
 body{margin:0;background:#f2f5fa}
 a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 @keyframes popIn{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+/* 1160px 이하: 주간 배지 카드 3장이 한 줄에 안 들어가 한 열로 쌓이므로 세로 구분선 대신 가로 구분선 */
+@media (max-width:1160px){
+  .mWGrid{grid-template-columns:1fr!important}
+  .mW{border-left:0!important;border-top:1px solid #eef2f7}
+  .mW:first-child{border-top:0}
+}
+/* 나의 배지 전용 모바일 규칙(공통은 mobile.css) */
+@media (max-width:767px){
+  .mWDesc{display:none}
+  .mWSec{padding:4px 0 0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  /* 주간 배지: 한 줄로 길게 늘이지 않고 옆으로 넘겨 보는 카드(다음 카드가 살짝 보임) */
+  .mWGrid{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:6px 16px 18px;scroll-padding:0 16px}
+  .mWGrid::-webkit-scrollbar{display:none}
+  .mW{flex:0 0 82%!important;scroll-snap-align:start;box-sizing:border-box;background:#fff;border:1px solid #e5e7eb!important;border-radius:14px;padding:16px 14px 14px!important;box-shadow:0 2px 10px rgba(17,24,39,.05)}
+  .mWRow{gap:14px!important}
+  .mWRow > span:first-child{width:100px!important;height:100px!important}
+  .mWRow > span:first-child > svg:first-of-type{width:100px!important;height:100px!important}
+  .mWRow > span:first-child > svg + svg{width:50px!important;height:50px!important}
+  .mWRow > div span:nth-child(3){font-size:26px!important;margin-top:10px!important}
+  .mWRow > div span:nth-child(1){font-size:17px!important}
+  .mTSec{padding:18px 14px!important}
+  .mTGrid{grid-template-columns:1fr!important;gap:10px!important}
+  .mOv{padding:12px!important}
+  .mDlg{padding:20px 16px 16px!important;max-height:calc(100vh - 24px);overflow-y:auto}
+  .mDRow{flex-wrap:wrap;gap:10px!important;padding:14px 0!important}
+  .mDRow > div:last-child{flex:1 1 100%!important;justify-content:flex-start}
+}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #f2f5fa; font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #111827; letter-spacing: -0.2px">
 
-<header style="height: 76px; flex: none; display: flex; align-items: stretch; background: #3F58D4; color: #fff; padding: 0 44px 0 36px; position: relative; z-index: 10">
-  <div style="flex: 0 0 308px; display: flex; align-items: center; gap: 12px">
-    <a href="main.dc.html" aria-label="EBS 자기주도학습센터 홈" style="display: flex; align-items: center"><img src="./assets/696cdeb486e9b947f805edc0d0defaba.png" alt="EBS 자기주도학습센터" style="height: 32px; width: auto; aspect-ratio: 368 / 57; display: block"></a>
+<header class="mHdr" style="height: 76px; flex: none; display: flex; align-items: stretch; background: #3F58D4; color: #fff; padding: 0 44px 0 36px; position: relative; z-index: 10">
+  <div class="mLogo" style="flex: 0 0 308px; display: flex; align-items: center; gap: 12px">
+    <a href="main.dc.html" aria-label="EBS 자기주도학습센터 홈" style="display: flex; align-items: center"><img class="mLogoImg" src="./assets/696cdeb486e9b947f805edc0d0defaba.png" alt="EBS 자기주도학습센터" style="height: 32px; width: auto; aspect-ratio: 368 / 57; display: block"></a>
   </div>
-  <nav style="display: flex; align-items: stretch" aria-label="주 메뉴">
+  <nav class="mTopNav" style="display: flex; align-items: stretch" aria-label="주 메뉴">
     <a href="main.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 700; white-space: nowrap; background: rgba(255,255,255,.16)">나의 학습</a>
     <a href="planning.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 600; white-space: nowrap">주간학습플래닝</a>
     <a href="report.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 600; white-space: nowrap">학습 리포트</a>
   </nav>
   <div style="margin-left: auto; display: flex; align-items: center; position: relative">
     <div style="position: relative; margin-right: 14px">
-      <button type="button" onClick="{{ toggleBell }}" aria-label="공지사항 알림, 새 공지 1개" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); cursor: pointer; padding: 0">
+      <button type="button" class="mBellBtn" onClick="{{ toggleBell }}" aria-label="공지사항 알림, 새 공지 1개" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); cursor: pointer; padding: 0">
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v4l1.6 2.6a.6.6 0 0 1-.5.9H4.9a.6.6 0 0 1-.5-.9L6 14z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg>
         <span aria-hidden="true" style="position: absolute; top: 8px; right: 10px; width: 10px; height: 10px; border-radius: 50%; background: #E84B33; border: 2px solid #3F58D4"></span>
       </button>
       <sc-if value="{{ bellOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position: absolute; right: 0; top: 66px; width: 374px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 8px; display: flex; flex-direction: column; color: #111827">
+        <div class="mBell" style="position: absolute; right: 0; top: 66px; width: 374px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 8px; display: flex; flex-direction: column; color: #111827">
           <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px 12px; border-bottom: 1px solid #eef2f7; margin-bottom: 4px">
             <span style="font-size: 16px; font-weight: 700">공지사항</span>
             <span style="display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: #E84B33; background: #FDECEA; padding: 0 8px; border-radius: 99px; height: 20px; line-height: 1; box-sizing: border-box">새 공지 1</span>
@@ -52,14 +80,14 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
         </div>
       </sc-if>
     </div>
-    <button type="button" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap">
+    <button type="button" class="mProf" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap">
       <svg width="29" height="29" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"></circle><circle cx="13" cy="10" r="4" fill="none" stroke="#3F58D4" stroke-width="1.8"></circle><path d="M6 20c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg>
-      <span style="font-weight: 700">감자별 님</span>
+      <span class="mName" style="font-weight: 700">감자별 님</span>
       <span style="display: inline-flex; flex: none; height: 22px; padding: 1.5px; box-sizing: border-box; border-radius: 99px; background: #B4BAC4" data-mytitle="1"><span style="display: inline-flex; align-items: center; gap: 3px; height: 100%; padding: 0 9px; box-sizing: border-box; border-radius: 99px; background: #F3F4F6; box-shadow: inset 0 1px 0 rgba(255,255,255,.9); font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; color: #4B5563">새싹 학습러</span></span>
       <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>
     </button>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position: absolute; right: 0; top: 66px; width: 220px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 7px; display: flex; flex-direction: column">
+      <div class="mMenu" style="position: absolute; right: 0; top: 66px; width: 220px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 7px; display: flex; flex-direction: column">
         <a href="#" style="padding: 14px 16px; border-radius: 8px; color: #111827; font-size: 16px">프로필</a>
         <a href="#" style="padding: 14px 16px; border-radius: 8px; color: #111827; font-size: 16px">로그아웃</a>
       </div>
@@ -68,35 +96,35 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 </header>
 
 <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
-  <nav aria-label="나의 학습 메뉴" style="flex: 0 0 286px; background: #fff; border-right: 1px solid #e5e7eb; padding: 20px 0; box-sizing: border-box">
+  <nav class="mSub" aria-label="나의 학습 메뉴" style="flex: 0 0 286px; background: #fff; border-right: 1px solid #e5e7eb; padding: 20px 0; box-sizing: border-box">
     <a href="main.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 20px 0 26px; font-size: 18px; font-weight: 500; color: #5f5f5f">나의 출결<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
     <a href="badges.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 20px 0 26px; font-size: 18px; font-weight: 600; color: #3F58D4; background: #EEF0FF; border-top: 1px solid rgba(17,24,39,.05)">나의 배지<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
     <a href="notice.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 20px 0 26px; font-size: 18px; font-weight: 500; color: #5f5f5f; border-top: 1px solid rgba(17,24,39,.05)">공지사항<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
   </nav>
 
-  <main style="flex: 999 1 616px; min-width: 0; padding: 40px 62px 70px; box-sizing: border-box">
-    <div style="width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+  <main class="mMain" style="flex: 999 1 616px; min-width: 0; padding: 40px 62px 70px; box-sizing: border-box">
+    <div class="mCol" style="width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
     <div style="display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap">
       <div>
-        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; margin-bottom: 8px">
+        <div class="mCrumb" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; margin-bottom: 8px">
           <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13h-3.5V9.5h-4V13H2.5z" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-linejoin="round"></path></svg>
           <span style="color: #c3c7d1">›</span><span>나의 학습</span><span style="color: #c3c7d1">›</span><span>나의 배지</span>
         </div>
-        <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.6px">나의 배지</h1>
+        <h1 class="mH1" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.6px">나의 배지</h1>
       </div>
       
     </div>
 
-    <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 26px 26px 8px">
+    <section class="mWSec" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 26px 26px 8px">
       <div style="display: flex; align-items: baseline; gap: 8px 14px; flex-wrap: wrap; padding-bottom: 8px">
         <h2 style="margin: 0; font-size: 19px; font-weight: 700">주간 배지</h2>
-        <span style="font-size: 14px; color: #6b7280">월요일에 지난주 성과로 받고, 일요일까지 이름 옆에 달려요</span>
+        <span class="mWDesc" style="font-size: 14px; color: #6b7280">월요일에 지난주 성과로 받고, 일요일까지 이름 옆에 달려요</span>
         <button type="button" onClick="{{ openDetail }}" style="margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; box-sizing: border-box; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; color: #374151; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display: block; flex: none"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#6b7280" stroke-width="1.4"></circle><path d="M8 7.2v3.6" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"></path><circle cx="8" cy="5" r=".9" fill="#6b7280"></circle></svg><span>조건 보기</span></button>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr))">
+      <div class="mWGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr))">
         <sc-for list="{{ weekly }}" as="w" hint-placeholder-count="3">
-          <div style="display: flex; flex-direction: column; padding: 22px 22px 20px; border-left: {{ w.divider }}">
-            <div style="display: flex; align-items: center; gap: 32px; flex-direction: row">
+          <div class="mW" style="display: flex; flex-direction: column; padding: 22px 22px 20px; border-left: {{ w.divider }}">
+            <div class="mWRow" style="display: flex; align-items: center; gap: 32px; flex-direction: row">
 <span style="position: relative; width: 124px; height: 124px; flex: none; display: flex; align-items: center; justify-content: center">
                 <svg width="124" height="124" viewBox="0 0 112 112" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible"><defs><filter id="ringInset" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha"><feFuncA type="table" tableValues="1 0"></feFuncA></feComponentTransfer><feGaussianBlur stdDeviation="1.3"></feGaussianBlur><feOffset dx="0" dy="1.3" result="sh"></feOffset><feFlood flood-color="#1F2A5A" flood-opacity=".16"></feFlood><feComposite in2="sh" operator="in"></feComposite><feComposite in2="SourceAlpha" operator="in" result="inner"></feComposite><feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="inner"></feMergeNode></feMerge></filter></defs><circle cx="56" cy="56" r="51" fill="none" stroke="#ECEFF4" stroke-width="8" filter="url(#ringInset)"></circle><circle cx="56" cy="56" r="51" fill="none" stroke="{{ w.ringColor }}" stroke-width="8" stroke-linecap="round" stroke-dasharray="{{ w.ring }}" transform="rotate(-90 56 56)" style="filter: drop-shadow(0 1.5px 2.5px {{ w.ringGlow }})"></circle></svg>
                 <sc-if value="{{ w.show_att }}" hint-placeholder-val="{{ true }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="이번 주 개근" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#0BB07B" stroke-linejoin="round"></polygon><clipPath id="bclip-att"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-att)"></path><path d="M10.6 15.5l3.5 3.5 7.3-7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ w.show_t5 }}" hint-placeholder-val="{{ false }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="주 5시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><circle cx="16" cy="15.2" r="13.2" fill="#5BB8E6"></circle><clipPath id="bclip-t5"><circle cx="16" cy="15.2" r="13.2" fill="#000"></circle></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-t5)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ w.show_t10 }}" hint-placeholder-val="{{ false }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="주 10시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.90 28.38,8.05 28.38,22.35 16.00,29.50 3.62,22.35 3.62,8.05" fill="#4660DA" stroke-linejoin="round"></polygon><clipPath id="bclip-t10"><polygon points="16.00,0.90 28.38,8.05 28.38,22.35 16.00,29.50 3.62,22.35 3.62,8.05" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".1" clip-path="url(#bclip-t10)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ w.show_t15 }}" hint-placeholder-val="{{ false }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="주 15시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="#6E44D6" stroke-linejoin="round" stroke="#F2B33D" stroke-width="1.5"></polygon><clipPath id="bclip-t15"><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".1" clip-path="url(#bclip-t15)"></path><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="none" stroke-linejoin="round" stroke="#F2B33D" stroke-width="1.5"></polygon><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ w.show_r30 }}" hint-placeholder-val="{{ false }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="센터 상위 30%" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#8C9DB3" stroke-linejoin="round"></path><clipPath id="bclip-r30"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-r30)"></path><path transform="translate(16 14.4) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg></sc-if><sc-if value="{{ w.show_r10 }}" hint-placeholder-val="{{ false }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="센터 상위 10%" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="#F4B740" stroke-linejoin="round" stroke="#C98510" stroke-width="1.5"></path><clipPath id="bclip-r10"><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-r10)"></path><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="none" stroke-linejoin="round" stroke="#C98510" stroke-width="1.5"></path><path transform="translate(16 15.2) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg></sc-if><sc-if value="{{ w.show_gatt }}" hint-placeholder-val="{{ false }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="아직 없음" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#E5E7EB" stroke-linejoin="round"></polygon><clipPath id="bclipg-att"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".03" clip-path="url(#bclipg-att)"></path><path d="M10.6 15.5l3.5 3.5 7.3-7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ w.show_gtime }}" hint-placeholder-val="{{ false }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="아직 없음" style="display: block; flex: none"><g transform="translate(0 0.8)"><circle cx="16" cy="15.2" r="13.2" fill="#E5E7EB"></circle><clipPath id="bclipg-t5"><circle cx="16" cy="15.2" r="13.2" fill="#000"></circle></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".03" clip-path="url(#bclipg-t5)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ w.show_grank }}" hint-placeholder-val="{{ false }}"><svg width="62" height="62" viewBox="0 0 32 32" role="img" aria-label="아직 없음" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#E5E7EB" stroke-linejoin="round"></path><clipPath id="bclipg-r30"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".03" clip-path="url(#bclipg-r30)"></path><path transform="translate(16 14.4) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg></sc-if>
@@ -119,7 +147,7 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
       </div>
     </section>
 
-    <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 26px; display: flex; flex-direction: column; gap: 18px">
+    <section class="mTSec" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 26px; display: flex; flex-direction: column; gap: 18px">
       <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
         <h2 style="margin: 0; font-size: 19px; font-weight: 700">내 칭호</h2>
         <span style="font-size: 14px; color: #6b7280">조건을 채우면 바로 얻어요. 고른 칭호는 이름 옆과 순위표에 보여요</span>
@@ -128,7 +156,7 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
           <button type="button" onClick="{{ saveTitle }}" disabled="{{ notDirty }}" style="height: 44px; padding: 0 22px; border-radius: 8px; border: 0; background: {{ saveBg }}; color: {{ saveInk }}; font: inherit; font-size: 15px; font-weight: 700; cursor: {{ saveCursor }}">{{ saveLabel }}</button>
         </span>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
+      <div class="mTGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
         <sc-for list="{{ titles }}" as="t" hint-placeholder-count="7">
           <button type="button" onClick="{{ t.pick }}" disabled="{{ t.locked }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 18px; border-radius: 12px; border: {{ t.border }}; background: {{ t.bg }}; font: inherit; text-align: left; cursor: {{ t.cursor }}; min-height: 102px; box-sizing: border-box">
             <span style="display: flex; align-items: center; gap: 8px; width: 100%">
@@ -146,36 +174,41 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
     </div>
   </main>
   <sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeDetail }}" style="position: fixed; inset: 0; z-index: 50; background: rgba(17,24,39,.4); display: flex; align-items: center; justify-content: center; padding: 24px">
-      <div role="dialog" aria-label="주간 배지 획득 조건" onClick="{{ stop }}" style="width: 620px; max-width: 100%; background: #fff; border-radius: 16px; box-shadow: 0 20px 48px rgba(17,24,39,.2); padding: 26px 30px 22px; box-sizing: border-box; animation: popIn .18s ease-out">
+    <div class="mOv" onClick="{{ closeDetail }}" style="position: fixed; inset: 0; z-index: 50; background: rgba(17,24,39,.4); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <div class="mDlg" role="dialog" aria-label="주간 배지 획득 조건" onClick="{{ stop }}" style="width: 620px; max-width: 100%; background: #fff; border-radius: 16px; box-shadow: 0 20px 48px rgba(17,24,39,.2); padding: 26px 30px 22px; box-sizing: border-box; animation: popIn .18s ease-out">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px">
           <h3 style="margin: 0; font-size: 20px; font-weight: 800">주간 배지 획득 조건</h3>
           <button type="button" onClick="{{ closeDetail }}" aria-label="닫기" style="margin-left: auto; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
         </div>
         <div style="display: grid; gap: 8px; padding-top: 16px">
-          <div style="display: flex; align-items: center; gap: 20px; padding: 18px 0">
+          <div class="mDRow" style="display: flex; align-items: center; gap: 20px; padding: 18px 0">
             <div style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; font-weight: 800">이번 주 개근</span><span style="display: block; font-size: 15px; color: #4b5563; margin-top: 4px">등원 예정일을 모두 출석하면 받아요</span></div>
             <div style="display: flex; gap: 4px; flex: none"><span style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><svg width="40" height="40" viewBox="0 0 32 32" role="img" aria-label="이번 주 개근" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#0BB07B" stroke-linejoin="round"></polygon><clipPath id="bclip-att"><polygon points="16.00,0.80 19.29,2.93 23.20,2.73 24.98,6.22 28.47,8.00 28.27,11.91 30.40,15.20 28.27,18.49 28.47,22.40 24.98,24.18 23.20,27.67 19.29,27.47 16.00,29.60 12.71,27.47 8.80,27.67 7.02,24.18 3.53,22.40 3.73,18.49 1.60,15.20 3.73,11.91 3.53,8.00 7.02,6.22 8.80,2.73 12.71,2.93" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-att)"></path><path d="M10.6 15.5l3.5 3.5 7.3-7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span style="font-size: 13px; font-weight: 700; color: #374151">개근</span></span></div>
           </div>
-          <div style="display: flex; align-items: center; gap: 20px; padding: 18px 0">
+          <div class="mDRow" style="display: flex; align-items: center; gap: 20px; padding: 18px 0">
             <div style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; font-weight: 800">주간 학습 시간</span><span style="display: block; font-size: 15px; color: #4b5563; margin-top: 4px">한 주 동안 5시간, 10시간, 15시간을 넘으면 받아요</span></div>
             <div style="display: flex; gap: 4px; flex: none"><span style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><svg width="40" height="40" viewBox="0 0 32 32" role="img" aria-label="주 5시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><circle cx="16" cy="15.2" r="13.2" fill="#5BB8E6"></circle><clipPath id="bclip-t5"><circle cx="16" cy="15.2" r="13.2" fill="#000"></circle></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-t5)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span style="font-size: 13px; font-weight: 700; color: #374151">5시간</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><svg width="40" height="40" viewBox="0 0 32 32" role="img" aria-label="주 10시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.90 28.38,8.05 28.38,22.35 16.00,29.50 3.62,22.35 3.62,8.05" fill="#4660DA" stroke-linejoin="round"></polygon><clipPath id="bclip-t10"><polygon points="16.00,0.90 28.38,8.05 28.38,22.35 16.00,29.50 3.62,22.35 3.62,8.05" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".1" clip-path="url(#bclip-t10)"></path><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span style="font-size: 13px; font-weight: 700; color: #374151">10시간</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><svg width="40" height="40" viewBox="0 0 32 32" role="img" aria-label="주 15시간" style="display: block; flex: none"><g transform="translate(0 0.8)"><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="#6E44D6" stroke-linejoin="round" stroke="#F2B33D" stroke-width="1.5"></polygon><clipPath id="bclip-t15"><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="#000" stroke-linejoin="round"></polygon></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".1" clip-path="url(#bclip-t15)"></path><polygon points="16.00,0.60 20.71,3.84 26.32,4.88 27.36,10.49 30.60,15.20 27.36,19.91 26.32,25.52 20.71,26.56 16.00,29.80 11.29,26.56 5.68,25.52 4.64,19.91 1.40,15.20 4.64,10.49 5.68,4.88 11.29,3.84" fill="none" stroke-linejoin="round" stroke="#F2B33D" stroke-width="1.5"></polygon><circle cx="16" cy="15.2" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"></circle><path d="M16 12.2v3.1l2.1 1.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span style="font-size: 13px; font-weight: 700; color: #374151">15시간</span></span></div>
           </div>
-          <div style="display: flex; align-items: center; gap: 20px; padding: 18px 0">
+          <div class="mDRow" style="display: flex; align-items: center; gap: 20px; padding: 18px 0">
             <div style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; font-weight: 800">센터 순위</span><span style="display: block; font-size: 15px; color: #4b5563; margin-top: 4px">센터 상위 30%, 10% 안에 들면 받아요</span></div>
             <div style="display: flex; gap: 4px; flex: none"><span style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><svg width="40" height="40" viewBox="0 0 32 32" role="img" aria-label="센터 상위 30%" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#8C9DB3" stroke-linejoin="round"></path><clipPath id="bclip-r30"><path d="M16 2.4L27 6.2V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2V6.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-r30)"></path><path transform="translate(16 14.4) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg><span style="font-size: 13px; font-weight: 700; color: #374151">상위 30%</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><svg width="40" height="40" viewBox="0 0 32 32" role="img" aria-label="센터 상위 10%" style="display: block; flex: none"><g transform="translate(0 0.8)"><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="#F4B740" stroke-linejoin="round" stroke="#C98510" stroke-width="1.5"></path><clipPath id="bclip-r10"><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="#000" stroke-linejoin="round"></path></clipPath><path d="M16 -2L34 -2L34 34L16 34Z" fill="#000" fill-opacity=".045" clip-path="url(#bclip-r10)"></path><path d="M5 8.6V3.4L9.6 6.1L16 1.4L22.4 6.1L27 3.4V8.6V14.2C27 21 22.2 25.6 16 28.2C9.8 25.6 5 21 5 14.2Z" fill="none" stroke-linejoin="round" stroke="#C98510" stroke-width="1.5"></path><path transform="translate(16 15.2) scale(1)" d="M0 -5.6l1.65 3.35 3.7.54-2.68 2.6.63 3.68L0 2.83l-3.3 1.74.63-3.68-2.68-2.6 3.7-.54z" fill="#fff"></path></g></svg><span style="font-size: 13px; font-weight: 700; color: #374151">상위 10%</span></span></div>
           </div>
         </div>
-        <p style="margin: 6px 0 0; padding: 14px 16px; border-radius: 10px; background: #F6F7FB; font-size: 14px; line-height: 1.55; color: #4b5563">카드 가운데 배지는 이번 주에 이미 넘긴 등급이에요. 아직 넘긴 등급이 없으면 회색으로 보여요. 순위는 주중에 계속 바뀌어서, 실제 배지는 월요일 새벽 지난주 최종 순위로 정해져요.</p>
+        <p style="margin: 6px 0 0; padding: 14px 16px; border-radius: 10px; background: #F6F7FB; font-size: 14px; line-height: 1.55; color: #4b5563">아직 넘긴 등급이 없으면 회색으로 보여요. 배지는 일요일 자정을 기준으로 최종 순위로 정해져요.</p>
       </div>
     </div>
   </sc-if>
 </div>
 
-<footer style="flex: none; background: #fff; border-top: 1px solid #e5e7eb; padding: 20px 44px; display: flex; flex-wrap: wrap; gap: 7px 22px; align-items: center; font-size: 13px; color: #6b7280">
+<footer class="mFoot" style="flex: none; background: #fff; border-top: 1px solid #e5e7eb; padding: 20px 44px; display: flex; flex-wrap: wrap; gap: 7px 22px; align-items: center; font-size: 13px; color: #6b7280">
   <a href="#" style="color: #111827; font-weight: 700">이용약관</a><a href="#" style="color: #111827; font-weight: 700">개인정보처리방침</a>
   <span>(주)오름에듀테크 | TEL 02-595-4747 | FAX 02-6949-2205 | E-mail orm@ormedu.co.kr | Copyright OREUM EDUTECH. All Rights Reserved</span>
 </footer>
+<nav class="mTab" aria-label="주 메뉴(모바일)">
+  <a href="main.dc.html" class="on" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>나의 학습</a>
+  <a href="planning.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M9 4V3h6v1M8.5 11.5l1.7 1.7 3.3-3.4M8.5 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>주간학습플래닝</a>
+  <a href="report.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>학습 리포트</a>
+</nav>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1700}}'>
