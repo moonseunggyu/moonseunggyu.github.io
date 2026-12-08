@@ -45,6 +45,7 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 @media (max-width:767px){
   .mRC1{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:12px;align-items:center;padding:18px 16px!important}
   .mRT,.mRTB{display:contents!important}
+  .mRC2H h2{flex-basis:100%}
   .mRTH{grid-column:1 / -1;grid-row:1;justify-content:space-between;align-items:center!important;flex-wrap:nowrap!important}
   .mRTH h2{font-size:17px!important;white-space:nowrap}
   .mRTH span{font-size:13px!important;white-space:nowrap}
@@ -142,19 +143,19 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
       </section>
 
       <section class="mRC2" style="flex: 1 1 418px; min-width: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 16px 24px 10px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
-        <details class="mRSrc" style="position: absolute; top: 14px; right: 18px; z-index: 5"><summary aria-label="출처 보기" style="list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb; color: #6b7280; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></summary><p style="position: absolute; right: 0; top: 38px; width: 280px; box-sizing: border-box; word-break: keep-all; z-index: 5; margin: 0; padding: 12px 14px; border-radius: 10px; background: #111827; color: #fff; font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px rgba(17,24,39,.25)">출처: 전국 자기주도학습센터 고1 523명 기준, 2026년 11월 출결 기록. 하루 최대 8시간까지 인정해요.</p></details>
+        <details class="mRSrc" style="position: absolute; top: 14px; right: 18px; z-index: 5"><summary aria-label="데이터 기준 보기" style="list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb; color: #6b7280; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></summary><p style="position: absolute; right: 0; top: 38px; width: 280px; box-sizing: border-box; word-break: keep-all; z-index: 5; margin: 0; padding: 12px 14px; border-radius: 10px; background: #111827; color: #fff; font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px rgba(17,24,39,.25)">전국 자기주도학습센터 고1 {{ lm.count }}명 기준, {{ lm.year }}년 {{ lm.month }}월 출결 기록이에요. 하루 최대 8시간까지 인정하고, 매월 1일에 지난달 기준으로 바뀌어요.</p></details>
         <div class="mRC2H" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-          <h2 style="margin: 0; font-size: 19px; font-weight: 700">11월 학습 시간</h2>
-          <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: #B45309; background: #FFF3E0; padding: 0 14px; border-radius: 99px; height: 28px; line-height: 1; box-sizing: border-box"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M4 2h8v3a4 4 0 0 1-8 0zM4 3H2v1.5A2.5 2.5 0 0 0 4.5 7M12 3h2v1.5A2.5 2.5 0 0 1 11.5 7M8 9v3M5 14h6" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>같은 학년 상위 30%</span>
+          <h2 style="margin: 0; font-size: 19px; font-weight: 700">{{ lm.month }}월 학습 시간</h2>
+          <sc-if value="{{ lm.hasTop }}" hint-placeholder-val="{{ true }}"><span style="margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: #B45309; background: #FFF3E0; padding: 0 14px; border-radius: 99px; height: 28px; line-height: 1; box-sizing: border-box"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M4 2h8v3a4 4 0 0 1-8 0zM4 3H2v1.5A2.5 2.5 0 0 0 4.5 7M12 3h2v1.5A2.5 2.5 0 0 1 11.5 7M8 9v3M5 14h6" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ lm.topText }}</span></sc-if>
         </div>
         <div>
-          <p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.7px; color: #111827; white-space: nowrap">41시간 20분</p>
-          <p style="margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: #4b5563; word-break: keep-all">같은 학년 평균보다 <b style="color: #3F58D4">4시간 56분 더</b> 했어요</p>
+          <p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.7px; color: #111827; white-space: nowrap">{{ lm.meText }}</p>
+          <p style="margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: #4b5563; word-break: keep-all">{{ lm.lead }} <b style="color: #3F58D4">{{ lm.strong }}</b> {{ lm.tail }}</p>
         </div>
-        <div role="img" aria-label="같은 학년 평균 36시간 24분을 가운데 둔 비교 막대. 나는 41시간 20분으로 평균보다 4시간 56분 많음">
-          <div style="position: relative; height: 28px"><span style="position: absolute; left: 74.7%; bottom: 4px; transform: translateX(-50%); display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; background: #3F58D4; color: #fff; font-size: 13px; font-weight: 800; white-space: nowrap">나<span style="position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: #3F58D4; transform: translateX(-50%) rotate(45deg)"></span></span></div>
-          <div style="position: relative; height: 14px"><span style="position: absolute; inset: 0; border-radius: 99px; background: #EEF0FF"></span><span style="position: absolute; left: 50%; width: 24.7%; top: 0; bottom: 0; background: #3F58D4; border-radius: 0 99px 99px 0"></span><span style="position: absolute; left: 50%; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #6b7280"></span></div>
-          <div style="position: relative; height: 32px; margin-top: 7px; font-size: 13px; line-height: 1.1; color: #9ca3af"><span style="position: absolute; left: 0">−10시간</span><span style="position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; color: #4b5563"><b>같은 학년 523명</b><span>36시간 24분</span></span><span style="position: absolute; right: 0">+10시간</span></div>
+        <div role="img" aria-label="{{ lm.aria }}">
+          <div style="position: relative; height: 30px"><span style="position: absolute; left: {{ lm.pos }}; bottom: 8px; transform: translateX(-50%); display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 99px; background: #3F58D4; color: #fff; font-size: 13px; font-weight: 800; white-space: nowrap; z-index: 1">나<span style="position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: #3F58D4; transform: translateX(-50%) rotate(45deg)"></span></span></div>
+          <div style="position: relative; height: 14px"><span style="position: absolute; inset: 0; border-radius: 99px; background: #EEF0FF"></span><span style="position: absolute; left: {{ lm.fillLeft }}; width: {{ lm.fillWidth }}; top: 0; bottom: 0; background: #3F58D4; border-radius: {{ lm.fillRad }}"></span><span style="position: absolute; left: 50%; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #6b7280"></span></div>
+          <div style="position: relative; height: 32px; margin-top: 7px; font-size: 12px; line-height: 1.1; color: #6b7280"><span style="position: absolute; left: 0">0시간</span><span style="position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap"><b style="color: #4b5563">같은 학년 {{ lm.count }}명</b><span>{{ lm.avgText }}</span></span><span style="position: absolute; right: 0">{{ lm.maxLabel }}</span></div>
         </div>
       </section>
     </div>
@@ -220,6 +221,20 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1400}}'>
+// 지난달 학습 시간 카드: 서버에서 받을 값(분 단위). 지난달 1일~말일, 하루 최대 8시간 인정, 매월 1일 갱신. top = 상위 구간 10·30·50, 해당 없으면 null.
+const LAST_MONTH = { year: 2026, month: 11, me: 41 * 60 + 20, avg: 36 * 60 + 24, count: 523, top: 30 };
+// 눈금 0 ~ 평균의 2배(가운데가 평균). 평균 이상이면 가운데에서 오른쪽, 미만이면 왼쪽으로 채운다.
+function lastMonth(d) {
+  const hm = (m) => m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '') : m + '분';
+  const max = d.avg * 2, pos = max ? Math.min(100, d.me / max * 100) : 50;
+  const up = d.me >= d.avg, diff = hm(Math.abs(d.me - d.avg));
+  const lead = up ? '같은 학년 평균보다' : '같은 학년 평균까지', strong = up ? diff + ' 더' : diff, tail = up ? '했어요' : '남았어요';
+  return { year: d.year, month: d.month, count: d.count, hasTop: d.top != null, topText: '같은 학년 상위 ' + d.top + '%',
+    meText: hm(d.me), avgText: hm(d.avg), maxLabel: Math.round(max / 60) + '시간',
+    lead, strong, tail,
+    pos: pos.toFixed(1) + '%', fillLeft: (up ? 50 : pos).toFixed(1) + '%', fillWidth: Math.abs(pos - 50).toFixed(1) + '%', fillRad: up ? '0 99px 99px 0' : '99px 0 0 99px', // 가운데 선에 닿는 쪽은 평평하게
+    aria: '비교 막대. 나는 ' + hm(d.me) + ', 같은 학년 ' + d.count + '명 평균은 ' + hm(d.avg) + '. ' + lead + ' ' + strong + ' ' + tail };
+}
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { menu: false, month: '2026-12', sel: '2026-12-03' }; }
   renderVals() {
@@ -228,6 +243,7 @@ class Component extends DCLogic {
       bellOpen: !!this.state.bell,
       toggleBell: () => this.setState({ bell: !this.state.bell, menu: false }),
       toggleMenu: () => this.setState({ menu: !this.state.menu, bell: false }),
+      lm: lastMonth(LAST_MONTH),
       sufSrc: this.state.asleep ? './assets/suf-sleep.png' : './assets/99ef4d8a52a37b42007dec8a10dc0aa2.png',
       sufAlt: this.state.asleep ? '잠든 수푸리' : '책을 읽는 수푸리',
       tilt: (e) => {
