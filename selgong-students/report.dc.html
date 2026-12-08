@@ -143,7 +143,7 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
       </section>
 
       <section class="mRC2" style="flex: 1 1 418px; min-width: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 16px 24px 10px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
-        <details class="mRSrc" style="position: absolute; top: 14px; right: 18px; z-index: 5"><summary aria-label="데이터 기준 보기" style="list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb; color: #6b7280; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></summary><p style="position: absolute; right: 0; top: 38px; width: 280px; box-sizing: border-box; word-break: keep-all; z-index: 5; margin: 0; padding: 12px 14px; border-radius: 10px; background: #111827; color: #fff; font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px rgba(17,24,39,.25)">전국 자기주도학습센터 고1 {{ lm.count }}명 기준, {{ lm.year }}년 {{ lm.month }}월 출결 기록이에요. 하루 최대 8시간까지 인정하고, 매월 1일에 지난달 기준으로 바뀌어요.</p></details>
+        <details class="mRSrc" style="position: absolute; top: 14px; right: 18px; z-index: 5"><summary aria-label="데이터 기준 보기" style="list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb; color: #6b7280; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></summary><div style="position: absolute; right: 0; top: 38px; width: 280px; box-sizing: border-box; word-break: keep-all; z-index: 5; padding: 12px 14px; border-radius: 10px; background: #111827; color: #fff; font-size: 13px; line-height: 1.55; box-shadow: 0 8px 24px rgba(17,24,39,.25)"><div style="font-weight: 700; margin-bottom: 6px">데이터 기준</div><dl style="display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 8px; row-gap: 3px; margin: 0"><dt style="color: #9ca3af">비교 대상</dt><dd style="margin: 0">전국 자기주도학습센터 {{ lm.grade }} {{ lm.count }}명</dd><dt style="color: #9ca3af">기간</dt><dd style="margin: 0">{{ lm.period }}</dd><dt style="color: #9ca3af">학습 시간</dt><dd style="margin: 0">하루 최대 8시간까지 인정</dd><dt style="color: #9ca3af">갱신</dt><dd style="margin: 0">매월 1일, 지난달 기준으로 바뀜</dd></dl></div></details>
         <div class="mRC2H" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
           <h2 style="margin: 0; font-size: 19px; font-weight: 700">{{ lm.month }}월 학습 시간</h2>
           <sc-if value="{{ lm.hasTop }}" hint-placeholder-val="{{ true }}"><span style="margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: #B45309; background: #FFF3E0; padding: 0 14px; border-radius: 99px; height: 28px; line-height: 1; box-sizing: border-box"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M4 2h8v3a4 4 0 0 1-8 0zM4 3H2v1.5A2.5 2.5 0 0 0 4.5 7M12 3h2v1.5A2.5 2.5 0 0 1 11.5 7M8 9v3M5 14h6" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ lm.topText }}</span></sc-if>
@@ -222,14 +222,15 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1400}}'>
 // 지난달 학습 시간 카드: 서버에서 받을 값(분 단위). 지난달 1일~말일, 하루 최대 8시간 인정, 매월 1일 갱신. top = 상위 구간 10·30·50, 해당 없으면 null.
-const LAST_MONTH = { year: 2026, month: 11, me: 41 * 60 + 20, avg: 36 * 60 + 24, count: 523, top: 30 };
+const LAST_MONTH = { year: 2026, month: 11, me: 41 * 60 + 20, avg: 36 * 60 + 24, grade: '고1', count: 523, top: 30 };
 // 눈금 0 ~ 평균의 2배(가운데가 평균). 평균 이상이면 가운데에서 오른쪽, 미만이면 왼쪽으로 채운다.
 function lastMonth(d) {
   const hm = (m) => m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '') : m + '분';
   const max = d.avg * 2, pos = max ? Math.min(100, d.me / max * 100) : 50;
   const up = d.me >= d.avg, diff = hm(Math.abs(d.me - d.avg));
   const lead = up ? '같은 학년 평균보다' : '같은 학년 평균까지', strong = up ? diff + ' 더' : diff, tail = up ? '했어요' : '남았어요';
-  return { year: d.year, month: d.month, count: d.count, hasTop: d.top != null, topText: '같은 학년 상위 ' + d.top + '%',
+  const period = d.year + '년 ' + d.month + '월 1일 ~ ' + new Date(d.year, d.month, 0).getDate() + '일 출결 기록';
+  return { month: d.month, grade: d.grade, period, count: d.count, hasTop: d.top != null, topText: '같은 학년 상위 ' + d.top + '%',
     meText: hm(d.me), avgText: hm(d.avg), maxLabel: Math.round(max / 60) + '시간',
     lead, strong, tail,
     pos: pos.toFixed(1) + '%', fillLeft: (up ? 50 : pos).toFixed(1) + '%', fillWidth: Math.abs(pos - 50).toFixed(1) + '%', fillRad: up ? '0 99px 99px 0' : '99px 0 0 99px', // 가운데 선에 닿는 쪽은 평평하게
