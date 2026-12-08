@@ -2,9 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>학습 랭킹</title>
 <link rel="preload" href="./assets/b474822a758bab1f6da1882aedc20cff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./mobile.css">
 <script src="./page-ready.js"></script>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -19,27 +20,63 @@
 @font-face{font-family:'Pretendard';src:url(./assets/b474822a758bab1f6da1882aedc20cff.woff2) format('woff2');font-weight:45 920;font-display:block}
 body{margin:0;background:#f2f5fa}
 a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
+/* 학습 랭킹 전용 모바일 규칙(공통은 mobile.css) */
+@media (max-width:960px){
+  .mKPod{flex-wrap:nowrap!important;gap:8px!important;overflow:hidden}
+  .mKPc{flex:1 1 0!important;min-width:0}
+}
+@media (max-width:767px){
+  .mKTog{margin-left:0!important;width:100%}
+  .mKTog button{flex:1;min-width:0!important}
+  .mKSec{padding:20px 16px!important;gap:24px!important}
+  .mKPc > span:nth-child(2){font-size:15px!important}
+  .mKRow{flex-wrap:nowrap!important;gap:12px!important;padding:16px 4px!important;min-height:0!important}
+  .mKNm{flex:1 1 0!important}
+  .mKBar{display:none!important}
+  .mKTm{flex:0 0 auto!important}
+  .mKMe{padding:18px 16px!important;gap:14px!important}
+  .mKMt{display:grid!important;grid-template-columns:auto auto auto minmax(0,1fr);align-items:center;gap:12px 8px!important}
+  .mKMt > :nth-child(1){grid-column:1;grid-row:1}
+  .mKMt > :nth-child(5){grid-column:2 / -1;grid-row:1;justify-self:end;margin-left:0!important}
+  .mKMt > :nth-child(2){grid-column:1;grid-row:2}
+  .mKMt > :nth-child(3){grid-column:2;grid-row:2}
+  .mKMt > :nth-child(4){grid-column:3;grid-row:2}
+  .mKNm{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 8px!important}
+  .mKNm > span:nth-child(1){grid-column:1;grid-row:1}
+  .mKNm > span:nth-child(3){grid-column:2;grid-row:1}
+  .mKNm > span:nth-child(2){grid-column:1 / -1;grid-row:2;justify-self:start}
+  .mKNm > span:nth-child(3){flex-wrap:nowrap!important;min-width:0;gap:5px!important}
+  .mKNm > span:nth-child(2){zoom:.82}
+  .mKNm svg{width:18px!important;height:18px!important}
+  .mKPc{gap:10px!important}
+  .mKPc > span:last-child{font-size:16px!important;white-space:nowrap;padding-left:0!important;padding-right:0!important}
+  .mKPc > span:nth-child(4){zoom:.82}
+  .mKPc > span:nth-child(5){gap:5px!important}
+  .mKPc > span:nth-child(5) svg{width:18px!important;height:18px!important}
+  .mKMe [data-mytitle]{zoom:.82}
+  .mKMe svg[aria-label="이번 주 개근"],.mKMe svg[role="img"]{width:18px!important;height:18px!important}
+}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #f2f5fa; font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #111827; letter-spacing: -0.2px">
 
-<header style="height: 76px; flex: none; display: flex; align-items: stretch; background: #3F58D4; color: #fff; padding: 0 44px 0 36px; position: relative; z-index: 10">
-  <div style="flex: 0 0 308px; display: flex; align-items: center; gap: 12px">
-    <a href="main.dc.html" aria-label="EBS 자기주도학습센터 홈" style="display: flex; align-items: center"><img src="./assets/696cdeb486e9b947f805edc0d0defaba.png" alt="EBS 자기주도학습센터" style="height: 32px; width: auto; aspect-ratio: 368 / 57; display: block"></a>
+<header class="mHdr" style="height: 76px; flex: none; display: flex; align-items: stretch; background: #3F58D4; color: #fff; padding: 0 44px 0 36px; position: relative; z-index: 10">
+  <div class="mLogo" style="flex: 0 0 308px; display: flex; align-items: center; gap: 12px">
+    <a href="main.dc.html" aria-label="EBS 자기주도학습센터 홈" style="display: flex; align-items: center"><img class="mLogoImg" src="./assets/696cdeb486e9b947f805edc0d0defaba.png" alt="EBS 자기주도학습센터" style="height: 32px; width: auto; aspect-ratio: 368 / 57; display: block"></a>
   </div>
-  <nav style="display: flex; align-items: stretch" aria-label="주 메뉴">
+  <nav class="mTopNav" style="display: flex; align-items: stretch" aria-label="주 메뉴">
     <a href="main.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 600; white-space: nowrap">나의 학습</a>
     <a href="planning.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 600; white-space: nowrap">주간학습플래닝</a>
     <a href="report.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 700; white-space: nowrap; background: rgba(255,255,255,.16)">학습 리포트</a>
   </nav>
   <div style="margin-left: auto; display: flex; align-items: center; position: relative">
     <div style="position: relative; margin-right: 14px">
-      <button type="button" onClick="{{ toggleBell }}" aria-label="공지사항 알림, 새 공지 1개" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); cursor: pointer; padding: 0">
+      <button type="button" class="mBellBtn" onClick="{{ toggleBell }}" aria-label="공지사항 알림, 새 공지 1개" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); cursor: pointer; padding: 0">
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v4l1.6 2.6a.6.6 0 0 1-.5.9H4.9a.6.6 0 0 1-.5-.9L6 14z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg>
         <span aria-hidden="true" style="position: absolute; top: 8px; right: 10px; width: 10px; height: 10px; border-radius: 50%; background: #E84B33; border: 2px solid #3F58D4"></span>
       </button>
       <sc-if value="{{ bellOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position: absolute; right: 0; top: 66px; width: 374px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 8px; display: flex; flex-direction: column; color: #111827">
+        <div class="mBell" style="position: absolute; right: 0; top: 66px; width: 374px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 8px; display: flex; flex-direction: column; color: #111827">
           <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px 12px; border-bottom: 1px solid #eef2f7; margin-bottom: 4px">
             <span style="font-size: 16px; font-weight: 700">공지사항</span>
             <span style="display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: #E84B33; background: #FDECEA; padding: 0 8px; border-radius: 99px; height: 20px; line-height: 1; box-sizing: border-box">새 공지 1</span>
@@ -51,14 +88,14 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
         </div>
       </sc-if>
     </div>
-    <button type="button" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap">
+    <button type="button" class="mProf" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap">
       <svg width="29" height="29" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"></circle><circle cx="13" cy="10" r="4" fill="none" stroke="#3F58D4" stroke-width="1.8"></circle><path d="M6 20c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg>
-      <span style="font-weight: 700">감자별 님</span>
+      <span class="mName" style="font-weight: 700">감자별 님</span>
       <span style="display: inline-flex; flex: none; height: 22px; padding: 1.5px; box-sizing: border-box; border-radius: 99px; background: #B4BAC4" data-mytitle="1"><span style="display: inline-flex; align-items: center; gap: 3px; height: 100%; padding: 0 9px; box-sizing: border-box; border-radius: 99px; background: #F3F4F6; box-shadow: inset 0 1px 0 rgba(255,255,255,.9); font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; color: #4B5563">새싹 학습러</span></span>
       <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>
     </button>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position: absolute; right: 0; top: 66px; width: 220px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 7px; display: flex; flex-direction: column">
+      <div class="mMenu" style="position: absolute; right: 0; top: 66px; width: 220px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 7px; display: flex; flex-direction: column">
         <a href="#" style="padding: 14px 16px; border-radius: 8px; color: #111827; font-size: 16px">프로필</a>
         <a href="#" style="padding: 14px 16px; border-radius: 8px; color: #111827; font-size: 16px">로그아웃</a>
       </div>
@@ -67,36 +104,36 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 </header>
 
 <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
-  <nav aria-label="학습 리포트 메뉴" style="flex: 0 0 286px; background: #fff; border-right: 1px solid #e5e7eb; padding: 20px 0; box-sizing: border-box">
+  <nav class="mSub" aria-label="학습 리포트 메뉴" style="flex: 0 0 286px; background: #fff; border-right: 1px solid #e5e7eb; padding: 20px 0; box-sizing: border-box">
     <a href="report.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 20px 0 26px; font-size: 18px; font-weight: 500; color: #5f5f5f">학습 기록<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
     <a href="ranking.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 20px 0 26px; font-size: 18px; font-weight: 600; color: #3F58D4; background: #EEF0FF; border-top: 1px solid rgba(17,24,39,.05)">학습 랭킹<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
   </nav>
 
-  <main style="flex: 999 1 616px; min-width: 0; padding: 40px 62px 70px; box-sizing: border-box">
-    <div style="width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+  <main class="mMain" style="flex: 999 1 616px; min-width: 0; padding: 40px 62px 70px; box-sizing: border-box">
+    <div class="mCol" style="width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
     <div style="display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap">
       <div>
-        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; margin-bottom: 8px">
+        <div class="mCrumb" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; margin-bottom: 8px">
           <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13h-3.5V9.5h-4V13H2.5z" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-linejoin="round"></path></svg>
           <span style="color: #c3c7d1">›</span><span>학습 리포트</span><span style="color: #c3c7d1">›</span><span>학습 랭킹</span>
         </div>
-        <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.6px">학습 랭킹</h1>
+        <h1 class="mH1" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.6px">학습 랭킹</h1>
       </div>
-      <div role="tablist" aria-label="기간" style="margin-left: auto; display: inline-flex; padding: 4px; border-radius: 10px; background: #e5e7eb">
+      <div class="mKTog" role="tablist" aria-label="기간" style="margin-left: auto; display: inline-flex; padding: 4px; border-radius: 10px; background: #e5e7eb">
         <button type="button" role="tab" onClick="{{ showWeek }}" style="height: 44px; min-width: 96px; padding: 0 20px; border-radius: 8px; border: 0; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: {{ weekBg }}; color: {{ weekInk }}">주간</button>
         <button type="button" role="tab" onClick="{{ showMonth }}" style="height: 44px; min-width: 96px; padding: 0 20px; border-radius: 8px; border: 0; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: {{ monthBg }}; color: {{ monthInk }}">월간</button>
       </div>
     </div>
-    <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 22px">
+    <section class="mKSec" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 22px">
       <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
         <span style="position: relative; width: 58px; height: 58px; flex: none; border-radius: 16px; background: #3F58D4; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="#fff" stroke-width="2.2"></circle><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5M12 2.8v3.2M18.2 6.4l1.4-1.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 14 14" style="position: absolute; right: -6px; top: -6px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2B33D"></path></svg></span>
         <div style="margin-left: 7px"><span style="display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.2px; color: #3F58D4">센터 학습 시간 랭킹</span><h2 style="margin: 2px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.3">누가 <span style="color: #3F58D4">가장 오래</span> 공부했을까?</h2><span style="display: block; margin-top: 2px; font-size: 14px; color: #9ca3af">{{ sub }}</span></div>
         <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: #6b7280"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 6.2A5.4 5.4 0 1 0 13.4 9.6" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"></path><path d="M13.6 2.8v3.6H10" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ basis }}</span>
       </div>
-      <div style="position: relative; isolation: isolate; display: flex; justify-content: center; align-items: flex-end; gap: 18px; flex-wrap: wrap">
+      <div class="mKPod" style="position: relative; isolation: isolate; display: flex; justify-content: center; align-items: flex-end; gap: 18px; flex-wrap: wrap">
         <svg aria-hidden="true" width="860" height="100%" viewBox="0 0 860 300" preserveAspectRatio="xMidYMin slice" style="position: absolute; left: 50%; top: 0; margin-left: -430px; z-index: -1; pointer-events: none"><ellipse cx="430" cy="92" rx="330" ry="48" transform="rotate(-8 430 92)" fill="none" stroke="#3F58D4" stroke-width="1" opacity=".22"></ellipse><ellipse cx="444" cy="110" rx="338" ry="50" transform="rotate(-8 444 110)" fill="none" stroke="#3F58D4" stroke-width="1" opacity=".14"></ellipse><path d="M640 30Q640.98 43.02 648.68 44Q640.98 44.98 640 58Q639.02 44.98 631.32 44Q639.02 43.02 640 30Z" fill="#E2A93B" opacity="0.9"></path><g stroke="#3F58D4" stroke-width="1.2" stroke-linecap="round" opacity="0.3"><line x1="187" y1="36" x2="193" y2="36"></line><line x1="190" y1="33" x2="190" y2="39"></line></g><g stroke="#3F58D4" stroke-width="1.2" stroke-linecap="round" opacity="0.28"><line x1="717.5" y1="128" x2="722.5" y2="128"></line><line x1="720" y1="125.5" x2="720" y2="130.5"></line></g></svg>
         <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
-          <div style="flex: 0 1 242px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div class="mKPc" style="flex: 0 1 242px; display: flex; flex-direction: column; align-items: center; gap: 8px">
             <span style="position: relative; display: block; margin-bottom: -2px"><svg width="{{ p.mW }}" height="{{ p.mH }}" viewBox="0 0 48 60" role="img" aria-label="{{ p.rank }}위" style="display: block; overflow: visible"><polygon points="11,0 21,0 27,25 17,27" fill="{{ p.rib1 }}"></polygon><polygon points="37,0 27,0 21,25 31,27" fill="{{ p.rib2 }}"></polygon><circle cx="24" cy="40" r="16" fill="{{ p.mFill }}" stroke="{{ p.mRim }}" stroke-width="2.5"></circle><circle cx="24" cy="40" r="11.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"></circle><text x="24" y="45.5" text-anchor="middle" font-size="16" font-weight="800" fill="{{ p.mRim }}" font-family="Pretendard, sans-serif">{{ p.rank }}</text></svg><sc-if value="{{ p.isFirst }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 14 14" style="position: absolute; right: -8px; top: 24px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2B33D"></path></svg></sc-if></span>
             <span style="font-size: 19px; font-weight: 800">{{ p.name }}</span>
             <span style="position: relative; display: inline-flex; flex: none; height: 22px; padding: {{ p.tc_pad }}; box-sizing: border-box; background: {{ p.tc_outer }}; border-radius: {{ p.tc_rad }}; clip-path: {{ p.tc_clip }}"><span style="display: inline-flex; align-items: center; gap: 3px; height: 100%; padding: 0 {{ p.tc_padr }} 0 {{ p.tc_padl }}; box-sizing: border-box; border-radius: {{ p.tc_rad }}; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; color: {{ p.tc_ink }}; background: {{ p.tc_fill }}; box-shadow: {{ p.tc_shadow }}; clip-path: {{ p.tc_clipIn }}"><sc-if value="{{ p.tc_rare }}" hint-placeholder-val="{{ false }}"><svg width="9" height="14" viewBox="2.7 0 8.7 14.0" aria-hidden="true" style="display: block; flex: none"><path d="M7.0 0.0Q7.5600000000000005 6.4399999999999995 11.34 7.0Q7.5600000000000005 7.5600000000000005 7.0 14.0Q6.4399999999999995 7.5600000000000005 2.66 7.0Q6.4399999999999995 6.4399999999999995 7.0 0.0Z" fill="{{ p.tc_ink }}"></path></svg></sc-if>{{ p.title }}</span><sc-if value="{{ p.tc_hasRing }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: {{ p.tc_ringCol }}; clip-path: {{ p.tc_ring }}"></span></sc-if></span>
@@ -111,9 +148,9 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
       </div>
       <div style="border-top: 1px solid #eef2f7">
         <sc-for list="{{ ranks }}" as="r" hint-placeholder-count="7">
-          <div style="display: flex; align-items: center; gap: 18px; min-height: 62px; padding: 8px 14px; border-bottom: 1px solid #eef2f7; background: {{ r.bg }}">
+          <div class="mKRow" style="display: flex; align-items: center; gap: 18px; min-height: 62px; padding: 8px 14px; border-bottom: 1px solid #eef2f7; background: {{ r.bg }}">
             <span style="flex: 0 0 36px; text-align: center; font-size: 18px; font-weight: 800; color: #6b7280">{{ r.rank }}</span>
-            <span style="flex: 1 1 396px; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+            <span class="mKNm" style="flex: 1 1 396px; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
               <span style="font-size: 16px; font-weight: 700">{{ r.name }}</span>
               <span style="position: relative; display: inline-flex; flex: none; height: 22px; padding: {{ r.tc_pad }}; box-sizing: border-box; background: {{ r.tc_outer }}; border-radius: {{ r.tc_rad }}; clip-path: {{ r.tc_clip }}"><span style="display: inline-flex; align-items: center; gap: 3px; height: 100%; padding: 0 {{ r.tc_padr }} 0 {{ r.tc_padl }}; box-sizing: border-box; border-radius: {{ r.tc_rad }}; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; color: {{ r.tc_ink }}; background: {{ r.tc_fill }}; box-shadow: {{ r.tc_shadow }}; clip-path: {{ r.tc_clipIn }}"><sc-if value="{{ r.tc_rare }}" hint-placeholder-val="{{ false }}"><svg width="9" height="14" viewBox="2.7 0 8.7 14.0" aria-hidden="true" style="display: block; flex: none"><path d="M7.0 0.0Q7.5600000000000005 6.4399999999999995 11.34 7.0Q7.5600000000000005 7.5600000000000005 7.0 14.0Q6.4399999999999995 7.5600000000000005 2.66 7.0Q6.4399999999999995 6.4399999999999995 7.0 0.0Z" fill="{{ r.tc_ink }}"></path></svg></sc-if>{{ r.title }}</span><sc-if value="{{ r.tc_hasRing }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: {{ r.tc_ringCol }}; clip-path: {{ r.tc_ring }}"></span></sc-if></span>
               <span style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-start">
@@ -122,13 +159,13 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
               </sc-for>
             </span>
             </span>
-            <span style="flex: 0 1 242px; min-width: 88px; height: 8px; border-radius: 99px; background: #EEF0FF; overflow: hidden"><span style="display: block; width: {{ r.w }}; height: 100%; background: #9AA8EC; border-radius: 99px"></span></span>
-            <span style="flex: 0 0 106px; text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap">{{ r.time }}</span>
+            <span class="mKBar" style="flex: 0 1 242px; min-width: 88px; height: 8px; border-radius: 99px; background: #EEF0FF; overflow: hidden"><span style="display: block; width: {{ r.w }}; height: 100%; background: #9AA8EC; border-radius: 99px"></span></span>
+            <span class="mKTm" style="flex: 0 0 106px; text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap">{{ r.time }}</span>
           </div>
         </sc-for>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 12px; padding: 18px 22px; border-radius: 12px; border: 2px solid #3F58D4; background: #EEF0FF">
-        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+      <div class="mKMe" style="display: flex; flex-direction: column; gap: 12px; padding: 18px 22px; border-radius: 12px; border: 2px solid #3F58D4; background: #EEF0FF">
+        <div class="mKMt" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
           <span style="font-size: 28px; font-weight: 800; min-width: 62px">{{ me.rank }}</span>
           <span style="display: inline-flex; align-items: center; gap: 7px"><span style="font-size: 18px; font-weight: 800">감*별</span><span style="display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; color: #fff; background: #3F58D4; padding: 0 8px; border-radius: 99px; height: 18px; line-height: 1; box-sizing: border-box">나</span></span>
           <span style="display: inline-flex; flex: none; height: 22px; padding: 1.5px; box-sizing: border-box; border-radius: 99px; background: #B4BAC4" data-mytitle="1"><span style="display: inline-flex; align-items: center; gap: 3px; height: 100%; padding: 0 9px; box-sizing: border-box; border-radius: 99px; background: #F3F4F6; box-shadow: inset 0 1px 0 rgba(255,255,255,.9); font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; color: #4B5563">새싹 학습러</span></span>
@@ -148,10 +185,15 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
   </main>
 </div>
 
-<footer style="flex: none; background: #fff; border-top: 1px solid #e5e7eb; padding: 20px 44px; display: flex; flex-wrap: wrap; gap: 7px 22px; align-items: center; font-size: 13px; color: #6b7280">
+<footer class="mFoot" style="flex: none; background: #fff; border-top: 1px solid #e5e7eb; padding: 20px 44px; display: flex; flex-wrap: wrap; gap: 7px 22px; align-items: center; font-size: 13px; color: #6b7280">
   <a href="#" style="color: #111827; font-weight: 700">이용약관</a><a href="#" style="color: #111827; font-weight: 700">개인정보처리방침</a>
   <span>(주)오름에듀테크 | TEL 02-595-4747 | FAX 02-6949-2205 | E-mail orm@ormedu.co.kr | Copyright OREUM EDUTECH. All Rights Reserved</span>
 </footer>
+<nav class="mTab" aria-label="주 메뉴(모바일)">
+  <a href="main.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>나의 학습</a>
+  <a href="planning.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M9 4V3h6v1M8.5 11.5l1.7 1.7 3.3-3.4M8.5 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>주간학습플래닝</a>
+  <a href="report.dc.html" class="on" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>학습 리포트</a>
+</nav>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1300}}'>
