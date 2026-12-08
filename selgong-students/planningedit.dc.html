@@ -2,9 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>플래닝 수정</title>
 <link rel="preload" href="./assets/b474822a758bab1f6da1882aedc20cff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./mobile.css">
 <script src="./page-ready.js"></script>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -21,27 +22,59 @@ body{margin:0;background:#f2f5fa}
 a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 @keyframes hop{0%{transform:translateY(14px);opacity:0}60%{transform:translateY(-6px);opacity:1}100%{transform:translateY(0)}}
 @keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+/* 플래닝 작성·수정 전용 모바일 규칙(공통은 mobile.css) */
+@media (max-width:767px){
+  .mNH{flex-direction:column!important;gap:2px!important;align-items:flex-start!important;flex-wrap:nowrap!important}
+  .mNT{flex-wrap:wrap;gap:4px 10px!important;min-width:0}
+  .mNT h1{font-size:22px!important}
+  .mNT span{font-size:13px!important}
+  .mNH > div:first-child{min-width:0;width:100%}
+  .mNBack{order:-1;margin-left:0!important;height:40px!important;width:40px;padding:0!important;justify-content:center;font-size:0!important;gap:0!important;flex:none;border:0!important;background:transparent!important;margin:-8px 0 0 -10px!important}
+  .mNBack > svg:not(.mNBk),.mNBack > span{display:none!important}
+  .mNBack .mNBk{display:block!important}
+  .mNS{padding:18px 16px!important;gap:12px!important}
+  .mNS h2,.mNS > label{font-size:17px!important}
+  .mNS textarea,.mNS input[type=text]{font-size:16px!important}
+  .mNW{grid-template-columns:1fr!important;gap:10px!important}
+  .mNA{flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:12px 0!important}
+  .mNAL{flex:none!important;flex-direction:row!important;align-items:baseline;gap:8px!important}
+  .mNAG{flex:none!important;gap:5px!important}
+  .mNAD{height:36px!important;font-size:14px!important;border-radius:8px!important}
+  .mNI{display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px;column-gap:10px!important;row-gap:10px;padding:12px!important;align-items:center}
+  .mNI > button:first-child{width:34px!important;height:34px!important}
+  .mNI > input{height:44px!important;font-size:16px!important;flex:none!important}
+  .mNI > div{grid-column:2 / 4;grid-row:2;flex:none!important}
+  .mNI > div span{font-size:16px!important;flex-basis:44px!important}
+  .mNI > button:last-child{width:34px!important;height:34px!important;grid-column:3;grid-row:1}
+  .mNS > div:first-child > span:last-child{margin-left:0!important;flex-basis:100%}
+  .mNC{flex-direction:column!important;gap:20px!important}
+  .mNC > div:last-child > div:last-child{padding-top:0!important}
+  .mNC button{font-size:15px!important;height:38px!important;padding:0 14px!important}
+  .mNB{position:sticky;bottom:68px;z-index:5;flex-wrap:wrap;justify-content:stretch!important;gap:8px!important;padding:10px 0;background:linear-gradient(to bottom,rgba(242,245,250,0),#f2f5fa 28%)}
+  .mNB > span{flex:1 1 100%;justify-content:center}
+  .mNB > a,.mNB > button{flex:1;justify-content:center;height:48px!important;padding:0 12px!important;font-size:16px!important}
+}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #f2f5fa; font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #111827; letter-spacing: -0.2px">
 
-<header style="height: 76px; flex: none; display: flex; align-items: stretch; background: #3F58D4; color: #fff; padding: 0 44px 0 36px; position: relative; z-index: 10">
-  <div style="flex: 0 0 308px; display: flex; align-items: center; gap: 12px">
-    <a href="main.dc.html" aria-label="EBS 자기주도학습센터 홈" style="display: flex; align-items: center"><img src="./assets/696cdeb486e9b947f805edc0d0defaba.png" alt="EBS 자기주도학습센터" style="height: 32px; width: auto; aspect-ratio: 368 / 57; display: block"></a>
+<header class="mHdr" style="height: 76px; flex: none; display: flex; align-items: stretch; background: #3F58D4; color: #fff; padding: 0 44px 0 36px; position: relative; z-index: 10">
+  <div class="mLogo" style="flex: 0 0 308px; display: flex; align-items: center; gap: 12px">
+    <a href="main.dc.html" aria-label="EBS 자기주도학습센터 홈" style="display: flex; align-items: center"><img class="mLogoImg" src="./assets/696cdeb486e9b947f805edc0d0defaba.png" alt="EBS 자기주도학습센터" style="height: 32px; width: auto; aspect-ratio: 368 / 57; display: block"></a>
   </div>
-  <nav style="display: flex; align-items: stretch" aria-label="주 메뉴">
+  <nav class="mTopNav" style="display: flex; align-items: stretch" aria-label="주 메뉴">
     <a href="main.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 600; white-space: nowrap">나의 학습</a>
     <a href="planning.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 700; white-space: nowrap; background: rgba(255,255,255,.16)">주간학습플래닝</a>
     <a href="report.dc.html" style="display: flex; align-items: center; padding: 0 28px; color: #fff; font-size: 19px; font-weight: 600; white-space: nowrap">학습 리포트</a>
   </nav>
   <div style="margin-left: auto; display: flex; align-items: center; position: relative">
     <div style="position: relative; margin-right: 14px">
-      <button type="button" onClick="{{ toggleBell }}" aria-label="공지사항 알림, 새 공지 1개" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); cursor: pointer; padding: 0">
+      <button type="button" class="mBellBtn" onClick="{{ toggleBell }}" aria-label="공지사항 알림, 새 공지 1개" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); cursor: pointer; padding: 0">
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v4l1.6 2.6a.6.6 0 0 1-.5.9H4.9a.6.6 0 0 1-.5-.9L6 14z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg>
         <span aria-hidden="true" style="position: absolute; top: 8px; right: 10px; width: 10px; height: 10px; border-radius: 50%; background: #E84B33; border: 2px solid #3F58D4"></span>
       </button>
       <sc-if value="{{ bellOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position: absolute; right: 0; top: 66px; width: 374px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 8px; display: flex; flex-direction: column; color: #111827">
+        <div class="mBell" style="position: absolute; right: 0; top: 66px; width: 374px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 8px; display: flex; flex-direction: column; color: #111827">
           <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px 12px; border-bottom: 1px solid #eef2f7; margin-bottom: 4px">
             <span style="font-size: 16px; font-weight: 700">공지사항</span>
             <span style="display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: #E84B33; background: #FDECEA; padding: 0 8px; border-radius: 99px; height: 20px; line-height: 1; box-sizing: border-box">새 공지 1</span>
@@ -53,14 +86,14 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
         </div>
       </sc-if>
     </div>
-    <button type="button" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap">
+    <button type="button" class="mProf" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap">
       <svg width="29" height="29" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"></circle><circle cx="13" cy="10" r="4" fill="none" stroke="#3F58D4" stroke-width="1.8"></circle><path d="M6 20c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg>
-      <span style="font-weight: 700">감자별 님</span>
+      <span class="mName" style="font-weight: 700">감자별 님</span>
       <span style="display: inline-flex; flex: none; height: 22px; padding: 1.5px; box-sizing: border-box; border-radius: 99px; background: #B4BAC4" data-mytitle="1"><span style="display: inline-flex; align-items: center; gap: 3px; height: 100%; padding: 0 9px; box-sizing: border-box; border-radius: 99px; background: #F3F4F6; box-shadow: inset 0 1px 0 rgba(255,255,255,.9); font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; color: #4B5563">새싹 학습러</span></span>
       <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>
     </button>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position: absolute; right: 0; top: 66px; width: 220px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 7px; display: flex; flex-direction: column">
+      <div class="mMenu" style="position: absolute; right: 0; top: 66px; width: 220px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,24,39,.12); padding: 7px; display: flex; flex-direction: column">
         <a href="#" style="padding: 14px 16px; border-radius: 8px; color: #111827; font-size: 16px">프로필</a>
         <a href="#" style="padding: 14px 16px; border-radius: 8px; color: #111827; font-size: 16px">로그아웃</a>
       </div>
@@ -69,43 +102,43 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 </header>
 
 <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
-  <nav aria-label="주간학습플래닝 메뉴" style="flex: 0 0 286px; background: #fff; border-right: 1px solid #e5e7eb; padding: 20px 0; box-sizing: border-box">
+  <nav class="mSub" aria-label="주간학습플래닝 메뉴" style="flex: 0 0 286px; background: #fff; border-right: 1px solid #e5e7eb; padding: 20px 0; box-sizing: border-box">
     <a href="planning.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 20px 0 26px; font-size: 18px; font-weight: 600; color: #3F58D4; background: #EEF0FF">주간학습플래닝<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5" fill="none" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg></a>
   </nav>
 
-  <main style="flex: 999 1 616px; min-width: 0; padding: 40px 62px 70px; box-sizing: border-box">
-    <div style="width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
-    <div style="display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap">
+  <main class="mMain" style="flex: 999 1 616px; min-width: 0; padding: 40px 62px 70px; box-sizing: border-box">
+    <div class="mCol" style="width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+    <div class="mNH" style="display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap">
       <div>
-        <div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #6b7280; margin-bottom: 8px">
+        <div class="mCrumb" style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #6b7280; margin-bottom: 8px">
           <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13h-3.5V9.5h-4V13H2.5z" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-linejoin="round"></path></svg>
           <span style="color: #c3c7d1">›</span><span>주간학습플래닝</span><span style="color: #c3c7d1">›</span><span>12월 1주차</span>
         </div>
-        <div style="display: flex; align-items: center; gap: 12px"><h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.6px">12월 1주차 플래닝</h1><span style="font-size: 15px; color: #6b7280">강일고 센터</span><span style="display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; color: #3F58D4; background: #EEF0FF; padding: 0 12px; border-radius: 99px; height: 26px; line-height: 1; box-sizing: border-box">진행 중</span></div>
+        <div class="mNT" style="display: flex; align-items: center; gap: 12px"><h1 class="mH1" style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.6px">12월 1주차 플래닝</h1><span style="font-size: 15px; color: #6b7280">강일고 센터</span><span style="display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; color: #3F58D4; background: #EEF0FF; padding: 0 12px; border-radius: 99px; height: 26px; line-height: 1; box-sizing: border-box">진행 중</span></div>
       </div>
-      <a href="planning.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 48px; padding: 0 18px; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; color: #374151; font-size: 16px; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="#374151" stroke-width="1.6" stroke-linecap="round"></path></svg><span>목록으로</span></a>
+      <a class="mNBack" href="planning.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 48px; padding: 0 18px; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; color: #374151; font-size: 16px; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="#374151" stroke-width="1.6" stroke-linecap="round"></path></svg><span>목록으로</span><svg class="mNBk" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="display: none"><path d="M15 5l-7 7 7 7" fill="none" stroke="#374151" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     </div>
 
     
 
-    <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px">
+    <section class="mNS" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px">
       <label for="goal" style="font-size: 20px; font-weight: 700">이번 주 목표</label>
       <textarea id="goal" value="{{ goal }}" onChange="{{ onGoal }}" placeholder="이번주 목표를 작성하세요" style="width: 100%; box-sizing: border-box; min-height: 96px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 10px; font: inherit; font-size: 18px; line-height: 1.6; color: #111827; resize: vertical; background: #fff; min-height: 80px"></textarea>
     </section>
-    <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px">
+    <section class="mNS" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px">
       <h2 style="margin: 0 0 7px; font-size: 20px; font-weight: 700">등원 기록</h2>
       <sc-for list="{{ attRows }}" as="r" hint-placeholder-count="3">
-        <div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: {{ r.line }}">
-          <span style="flex: 0 0 154px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700; color: #111827">{{ r.label }}</span><span style="font-size: 14px; color: #9ca3af">{{ r.range }}</span></span>
-          <span style="flex: 0 1 572px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+        <div class="mNA" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: {{ r.line }}">
+          <span class="mNAL" style="flex: 0 0 154px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700; color: #111827">{{ r.label }}</span><span style="font-size: 14px; color: #9ca3af">{{ r.range }}</span></span>
+          <span class="mNAG" style="flex: 0 1 572px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
             <sc-for list="{{ r.days }}" as="d" hint-placeholder-count="7">
-              <span title="{{ d.tip }}" style="height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; background: {{ d.bg }}; color: {{ d.ink }}; border: {{ d.border }}; box-sizing: border-box">{{ d.txt }}<sc-if value="{{ d.x }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round"></path></svg></sc-if></span>
+              <span class="mNAD" title="{{ d.tip }}" style="height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; background: {{ d.bg }}; color: {{ d.ink }}; border: {{ d.border }}; box-sizing: border-box">{{ d.txt }}<sc-if value="{{ d.x }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round"></path></svg></sc-if></span>
             </sc-for>
           </span>
         </div>
       </sc-for>
     </section>
-      <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 16px">
+      <section class="mNS" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 16px">
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
         <h2 style="margin: 0; font-size: 20px; font-weight: 700">체크항목</h2>
         <span style="font-size: 15px; color: #6b7280">완료하면 체크하고, 얼마나 했는지 진도율을 맞춰 주세요</span>
@@ -113,7 +146,7 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px">
         <sc-for list="{{ items }}" as="it" hint-placeholder-count="4">
-          <div style="display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px; border: {{ it.border }}; background: {{ it.bg }}">
+          <div class="mNI" style="display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px; border: {{ it.border }}; background: {{ it.bg }}">
             <button type="button" onClick="{{ it.toggle }}" aria-label="{{ it.checkLabel }}" style="width: 36px; height: 36px; flex: none; border-radius: 9px; border: {{ it.boxBorder }}; background: {{ it.boxBg }}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 5.6" fill="none" stroke="{{ it.tick }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             <input type="text" value="{{ it.name }}" onChange="{{ it.onName }}" aria-label="학습내용" placeholder="학습내용 입력" style="flex: 1 1 264px; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid #e5e7eb; border-radius: 8px; font: inherit; font-size: 18px; color: {{ it.nameInk }}; text-decoration: {{ it.strike }}; background: #fff">
             <div style="flex: 0 1 264px; display: flex; align-items: center; gap: 12px; opacity: {{ it.rateOpacity }}">
@@ -126,9 +159,9 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
       </div>
       <button type="button" onClick="{{ addItem }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px dashed #9AA8EC; background: #F5F7FF; color: #3F58D4; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; opacity: {{ addOpacity }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="#3F58D4" stroke-width="1.8" stroke-linecap="round"></path></svg>항목 추가 <span style="font-weight: 500; color: #6b7280">({{ itemCount }} / 10)</span></button>
     </section>
-      <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 20px">
+      <section class="mNS" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 20px">
       <h2 style="margin: 0; font-size: 20px; font-weight: 700">고민과 다짐</h2>
-      <div style="display: flex; gap: 26px; align-items: stretch">
+      <div class="mNC" style="display: flex; gap: 26px; align-items: stretch">
         <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px">
           <span style="font-size: 18px; font-weight: 700; color: #111827">학업 고민</span>
           <div style="display: flex; gap: 8px; flex-wrap: wrap">
@@ -151,11 +184,11 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
         </div>
       </div>
     </section>
-    <section style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px">
+    <section class="mNS" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px">
       <h2 style="margin: 0; font-size: 20px; font-weight: 700">코디선생님 코멘트</h2>
       <div style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 10px; background: #f8fafc; border: 1px dashed #e5e7eb; color: #9ca3af; font-size: 16px">아직 코멘트가 없어요.&nbsp;</div>
     </section>
-    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 12px">
+    <div class="mNB" style="display: flex; align-items: center; justify-content: flex-end; gap: 12px">
       <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 600; color: #15803d"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3.5 8.4l2.8 2.8 6.2-6.4" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>저장했어요</span></sc-if>
       <a href="planning.dc.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; color: #374151; font-size: 18px; font-weight: 600">뒤로</a>
       <button type="button" onClick="{{ save }}" style="height: 52px; padding: 0 30px; border-radius: 8px; border: 0; background: #3F58D4; color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">{{ saveLabel }}</button>
@@ -164,10 +197,15 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
   </main>
 </div>
 
-<footer style="flex: none; background: #fff; border-top: 1px solid #e5e7eb; padding: 20px 44px; display: flex; flex-wrap: wrap; gap: 7px 22px; align-items: center; font-size: 13px; color: #6b7280">
+<footer class="mFoot" style="flex: none; background: #fff; border-top: 1px solid #e5e7eb; padding: 20px 44px; display: flex; flex-wrap: wrap; gap: 7px 22px; align-items: center; font-size: 13px; color: #6b7280">
   <a href="#" style="color: #111827; font-weight: 700">이용약관</a><a href="#" style="color: #111827; font-weight: 700">개인정보처리방침</a>
   <span>(주)오름에듀테크 | TEL 02-595-4747 | FAX 02-6949-2205 | E-mail orm@ormedu.co.kr | Copyright OREUM EDUTECH. All Rights Reserved</span>
 </footer>
+<nav class="mTab" aria-label="주 메뉴(모바일)">
+  <a href="main.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>나의 학습</a>
+  <a href="planning.dc.html" class="on" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M9 4V3h6v1M8.5 11.5l1.7 1.7 3.3-3.4M8.5 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>주간학습플래닝</a>
+  <a href="report.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>학습 리포트</a>
+</nav>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1850}}'>

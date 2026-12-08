@@ -21,6 +21,10 @@
 body{margin:0;background:#f2f5fa}
 a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 /* 학습 리포트(학습 기록) 전용 모바일 규칙(공통은 mobile.css) */
+.mRImg{user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.mRC2{position:relative}
+.mRC2H{padding-right:40px}
+.mRSrc summary::-webkit-details-marker{display:none}
 .mRD{align-items:center!important;text-align:center}
 .mRD > span{align-self:center!important}
 .mRV{padding-bottom:4px}
@@ -40,17 +44,14 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
 }
 @media (max-width:767px){
   .mRC1{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:12px;align-items:center;padding:18px 16px!important}
-  .mRT{display:contents!important}
+  .mRT,.mRTB{display:contents!important}
   .mRTH{grid-column:1 / -1;grid-row:1;justify-content:space-between;align-items:center!important;flex-wrap:nowrap!important}
   .mRTH h2{font-size:17px!important;white-space:nowrap}
   .mRTH span{font-size:13px!important;white-space:nowrap}
   .mRBig{grid-column:1;grid-row:2;margin:0!important;font-size:36px!important;white-space:nowrap}
-  .mRImg{grid-column:2;grid-row:2;height:84px!important}
+  .mRImgW{grid-column:2;grid-row:2}
+  .mRImg{height:84px!important}
   .mRTC{word-break:keep-all;grid-column:1 / -1;grid-row:3;margin:0!important;font-size:14px!important;line-height:1.5}
-  .mRC2{position:relative}
-  .mRSrc{display:inline-block!important}
-  .mRSrc summary::-webkit-details-marker{display:none}
-  .mRSrcP{display:none!important}
   .mRL{width:96px!important;font-size:13px!important;white-space:nowrap}
   .mRCal{padding:18px 14px!important}
   .mRLg{margin-left:0!important;gap:10px!important;flex-wrap:wrap}
@@ -61,6 +62,7 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
   .mRSel a{margin-left:0!important;flex:1 1 100%}
 }
 </style>
+<link rel="preload" href="./assets/suf-sleep.png" as="image">
 </helmet>
 <div style="width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #f2f5fa; font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #111827; letter-spacing: -0.2px">
 
@@ -127,26 +129,33 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
     <div style="display: flex; flex-direction: column; gap: 22px">
 
     <div style="display: flex; flex-wrap: wrap; gap: 22px">
-      <section class="mRC1" style="flex: 1 1 418px; min-width: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 26px; display: flex; gap: 18px; align-items: center; box-sizing: border-box">
-        <div class="mRT" style="flex: 1; min-width: 0">
-          <div class="mRTH" style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 19px; font-weight: 700">이번 주 학습 시간</h2><span style="font-size: 14px; color: #6b7280">11월 30일 ~ 12월 6일</span></div>
-          <p class="mRBig" style="margin: 12px 0 0; font-size: 44px; font-weight: 800; letter-spacing: -1px">5시간 9분</p>
-          <p class="mRTC" style="margin: 7px 0 0; font-size: 15px; color: #15803d; font-weight: 600; margin-top: 12px">지난주 같은 기간(월~목) 3시간 20분보다 1시간 49분 많아요</p>
+      <section class="mRC1" style="flex: 1 1 418px; min-width: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 16px 24px 12px; display: flex; gap: 14px; align-items: center; box-sizing: border-box">
+        <div class="mRT" style="flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column">
+          <div class="mRTH" style="display: flex; align-items: baseline; align-content: center; gap: 8px; flex-wrap: wrap; min-height: 28px"><h2 style="margin: 0; font-size: 19px; font-weight: 700">이번 주 학습 시간</h2><span style="font-size: 14px; color: #6b7280">11월 30일 ~ 12월 6일</span></div>
+          <div class="mRTB" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 6px">
+          <p class="mRBig" style="margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -1px">5시간 9분</p>
+          <p class="mRTC" style="margin: 7px 0 0; font-size: 15px; color: #15803d; font-weight: 600; margin-top: 8px; line-height: 1.5; word-break: keep-all">지난주 같은 기간(월~목) 3시간 20분보다 <span style="white-space: nowrap">1시간 49분 많아요</span></p>
+          </div>
           
         </div>
-        <img class="mRImg" src="./assets/99ef4d8a52a37b42007dec8a10dc0aa2.png" alt="책을 읽는 수푸리" style="height: 128px; width: auto; aspect-ratio: 500 / 535; object-fit: contain; flex: none; display: block">
+        <span class="mRImgW" style="position: relative; display: block; flex: none; margin-right: 10px"><img class="mRImg" src="{{ sufSrc }}" alt="{{ sufAlt }}" role="button" tabindex="0" onClick="{{ tilt }}" onKeyDown="{{ tilt }}" style="cursor: pointer; transform-origin: 50% 92%; -webkit-tap-highlight-color: transparent; height: 146px; width: auto; aspect-ratio: 500 / 535; object-fit: contain; object-position: center bottom; flex: none; display: block"></span>
       </section>
 
-      <section class="mRC2" style="flex: 1 1 418px; min-width: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 26px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
-        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-          <h2 style="margin: 0; font-size: 19px; font-weight: 700">11월 학습 시간</h2><details class="mRSrc" style="display: none"><summary aria-label="출처 보기" style="list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb; color: #6b7280; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></summary><p style="position: absolute; left: 14px; right: 14px; top: 62px; z-index: 5; margin: 0; padding: 12px 14px; border-radius: 10px; background: #111827; color: #fff; font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px rgba(17,24,39,.25)">출처: 전국 자기주도학습센터 고1 523명 기준, 2026년 11월 출결 기록. 하루 최대 8시간까지 인정해요.</p></details>
+      <section class="mRC2" style="flex: 1 1 418px; min-width: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.04); padding: 16px 24px 10px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+        <details class="mRSrc" style="position: absolute; top: 14px; right: 18px; z-index: 5"><summary aria-label="출처 보기" style="list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb; color: #6b7280; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></summary><p style="position: absolute; right: 0; top: 38px; width: 280px; box-sizing: border-box; word-break: keep-all; z-index: 5; margin: 0; padding: 12px 14px; border-radius: 10px; background: #111827; color: #fff; font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px rgba(17,24,39,.25)">출처: 전국 자기주도학습센터 고1 523명 기준, 2026년 11월 출결 기록. 하루 최대 8시간까지 인정해요.</p></details>
+        <div class="mRC2H" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 19px; font-weight: 700">11월 학습 시간</h2>
           <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: #B45309; background: #FFF3E0; padding: 0 14px; border-radius: 99px; height: 28px; line-height: 1; box-sizing: border-box"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M4 2h8v3a4 4 0 0 1-8 0zM4 3H2v1.5A2.5 2.5 0 0 0 4.5 7M12 3h2v1.5A2.5 2.5 0 0 1 11.5 7M8 9v3M5 14h6" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>같은 학년 상위 30%</span>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex; align-items: center; gap: 14px"><span class="mRL" style="width: 102px; font-size: 15px; font-weight: 700">나</span><span style="flex: 1; height: 16px; background: #EEF0FF; border-radius: 99px; overflow: hidden"><span style="display: block; width: 92%; height: 100%; background: #3F58D4; border-radius: 99px"></span></span><span style="width: 102px; text-align: right; font-size: 15px; font-weight: 800">41시간 20분</span></div>
-          <div style="display: flex; align-items: center; gap: 14px"><span class="mRL" style="width: 102px; font-size: 15px; color: #6b7280">같은 학년 평균</span><span style="flex: 1; height: 16px; background: #f3f4f6; border-radius: 99px; overflow: hidden"><span style="display: block; width: 81%; height: 100%; background: #c3c7d1; border-radius: 99px"></span></span><span style="width: 102px; text-align: right; font-size: 15px; color: #6b7280">36시간 24분</span></div>
+        <div>
+          <p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.7px; color: #111827; white-space: nowrap">41시간 20분</p>
+          <p style="margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: #4b5563; word-break: keep-all">같은 학년 평균보다 <b style="color: #3F58D4">4시간 56분 더</b> 했어요</p>
         </div>
-        <p class="mRSrcP" style="margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5; padding-top: 12px">출처: 전국 자기주도학습센터 고1 523명 기준, 2026년 11월 출결 기록. 하루 최대 8시간까지 인정해요.</p>
+        <div role="img" aria-label="같은 학년 평균 36시간 24분을 가운데 둔 비교 막대. 나는 41시간 20분으로 평균보다 4시간 56분 많음">
+          <div style="position: relative; height: 28px"><span style="position: absolute; left: 74.7%; bottom: 4px; transform: translateX(-50%); display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; background: #3F58D4; color: #fff; font-size: 13px; font-weight: 800; white-space: nowrap">나<span style="position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: #3F58D4; transform: translateX(-50%) rotate(45deg)"></span></span></div>
+          <div style="position: relative; height: 14px"><span style="position: absolute; inset: 0; border-radius: 99px; background: #EEF0FF"></span><span style="position: absolute; left: 50%; width: 24.7%; top: 0; bottom: 0; background: #3F58D4; border-radius: 0 99px 99px 0"></span><span style="position: absolute; left: 50%; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #6b7280"></span></div>
+          <div style="position: relative; height: 32px; margin-top: 7px; font-size: 13px; line-height: 1.1; color: #9ca3af"><span style="position: absolute; left: 0">−10시간</span><span style="position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; color: #4b5563"><b>같은 학년 523명</b><span>36시간 24분</span></span><span style="position: absolute; right: 0">+10시간</span></div>
+        </div>
       </section>
     </div>
 
@@ -218,7 +227,40 @@ class Component extends DCLogic {
       menuOpen: this.state.menu,
       bellOpen: !!this.state.bell,
       toggleBell: () => this.setState({ bell: !this.state.bell, menu: false }),
-      toggleMenu: () => this.setState({ menu: !this.state.menu, bell: false })
+      toggleMenu: () => this.setState({ menu: !this.state.menu, bell: false }),
+      sufSrc: this.state.asleep ? './assets/suf-sleep.png' : './assets/99ef4d8a52a37b42007dec8a10dc0aa2.png',
+      sufAlt: this.state.asleep ? '잠든 수푸리' : '책을 읽는 수푸리',
+      tilt: (e) => {
+        // 수푸리 갸웃: 발을 축으로 좌우 두 번, 연타하면 매번 처음부터. 움직임 줄이기 설정이면 흔들지 않는다.
+        // 이스터에그: 1.2초 안에 이어서 7번 누르면 잠들고, 자는 동안 같은 방식으로 7번 누르면 깬다(안 누르면 8초 뒤 저절로 깸).
+        if (e.type === 'keydown') { if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat) return; e.preventDefault(); }
+        const el = e.currentTarget, now = Date.now();
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const wiggle = (frames, ms) => {
+          if (!el.animate || still) return;
+          el.getAnimations().forEach((a) => a.cancel());
+          el.animate(frames.map((d) => ({ transform: 'rotate(' + d + 'deg)' })), { duration: ms, easing: 'ease-in-out' });
+        };
+        const wake = () => { clearTimeout(this.sufTimer); this.sufTaps = 0; this.setState({ asleep: false }); };
+        this.sufTaps = now - (this.sufLast || 0) < 1200 ? (this.sufTaps || 0) + 1 : 1;
+        this.sufLast = now;
+        if (this.state.asleep) {
+          // 자는 중: 누를 때마다 살짝 뒤척이고, 저절로 깨는 시간은 마지막으로 누른 때부터 다시 잰다.
+          if (this.sufTaps >= 7) { wake(); wiggle([0, -9, 7, -5, 3, 0], 700); return; }
+          clearTimeout(this.sufTimer);
+          this.sufTimer = setTimeout(wake, 8000);
+          wiggle([0, -3, 2, 0], 300);
+          return;
+        }
+        if (this.sufTaps >= 7) {
+          this.sufTaps = 0;
+          this.setState({ asleep: true });
+          this.sufTimer = setTimeout(wake, 8000);
+          wiggle([0, 4, -2, 2, 0], 900);
+          return;
+        }
+        wiggle([0, -9, 7, -5, 3, 0], 700);
+      }
     }, this.vals());
   }
   vals() {
