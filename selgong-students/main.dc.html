@@ -191,11 +191,12 @@ a{color:#3F58D4;text-decoration:none}a:hover{color:#3246AA}
             </span>
           </sc-if>
           <sc-if value="{{ drawn }}" hint-placeholder-val="{{ false }}">
-            <span style="position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 184px; height: 100%; box-sizing: border-box; padding: 18px 20px; border-radius: 14px; background: #fff; border: 2px solid #3F58D4; overflow: hidden; animation: flipIn .5s ease-out">
-              <span style="display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: #3F58D4"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#E84B33"></path></svg>오늘의 운세<sc-if value="{{ fortune.big }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 14 14" style="margin-left: 2px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#FFC857" stroke="#E8A100" stroke-width=".6"></path></svg></sc-if></span>
+            <span style="position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 184px; height: 100%; box-sizing: border-box; padding: 18px 20px; border-radius: 14px; background: {{ fortune.bg }}; border: 2px solid {{ fortune.border }}; box-shadow: {{ fortune.shadow }}; overflow: hidden; animation: flipIn .5s ease-out">
+              <span style="display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: {{ fortune.ink }}"><sc-if value="{{ fortune.normal }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#E84B33"></path></svg></sc-if><sc-if value="{{ fortune.big }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2A62A"></path></svg><svg aria-hidden="true" style="margin-left: -4px; margin-top: -8px" width="10" height="10" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2A62A"></path></svg></sc-if>오늘의 운세<sc-if value="{{ fortune.big }}" hint-placeholder-val="{{ false }}"><span style="margin-left: 4px; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 99px; background: #F2A62A; color: #fff; font-size: 12px; font-weight: 800">대길</span></sc-if></span>
               <span class="mFT" style="font-size: 24px; font-weight: 800; color: #111827; letter-spacing: -0.4px; padding-right: 100px">{{ fortune.title }}</span>
               <span class="mFM" style="font-size: 16px; color: #4b5563; padding-right: 100px; word-break: keep-all">{{ fortune.msg }}</span>
-              <img class="fcChar" src="{{ fortune.img }}" alt="" aria-hidden="true" style="position: absolute; right: 10px; top: 0; bottom: 0; margin: auto 0; width: 100px; height: 100px; object-fit: contain">
+              <sc-if value="{{ fortune.big }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 14 14" style="position: absolute; right: 150px; top: 18px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2A62A" opacity=".85"></path></svg><svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14" style="position: absolute; right: 20px; bottom: 18px"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#F2A62A" opacity=".7"></path></svg></sc-if>
+              <img class="fcChar" src="{{ fortune.img }}" alt="" aria-hidden="true" style="position: absolute; right: 10px; top: 0; bottom: 0; margin: auto 0; width: {{ fortune.imgW }}; height: {{ fortune.imgH }}; object-fit: contain; object-position: right center">
             </span>
           </sc-if>
         </button>
@@ -315,8 +316,9 @@ const FORTUNES = [
 const IMG = {
   cheer: ['./assets/aea7131d0c466432594fbacb86b244b8.png', '수푸리가 하이파이브하는 모습'],
   read: ['./assets/99ef4d8a52a37b42007dec8a10dc0aa2.png', '책을 읽는 수푸리'],
-  base: ['./assets/802e606a2d8986f1d1d74d3ac712d134.png', '연필과 책을 든 수푸리'],
-  pencil: ['./assets/7124869eb87ff44ef77fbeb22b529e82.png', '']
+  base: ['./assets/suf-pencil-book.png', '연필과 책을 든 수푸리'],
+  pencil: ['./assets/suf-pencil.png', ''],
+  wide: ['./assets/suf-cheer-wide.png', '수푸리가 하이파이브하는 모습']
 };
 const GREET = {
   badge: { img: 'cheer', v: [['{n}, 축하해!', '새 배지 받았어! 나의 배지에서 확인해 봐'], ['{n}, 대단해!', '새 칭호를 얻었어! 나의 배지에서 달아 볼까?'], ['{n}, 해냈다!', '새로운 배지가 생겼어. 나의 배지에서 확인해 봐']] },
@@ -346,7 +348,10 @@ function fortuneInfo() {
     already = localStorage.getItem(KEY) === today;
   } catch (e) {}
   const f = FORTUNES[idx], big = f[0] === '대길';
-  return { title: f[1], msg: f[2], big, img: (big ? IMG.cheer : IMG.pencil)[0], already, today };
+  return { title: f[1], msg: f[2], big, normal: !big, img: (big ? IMG.wide : IMG.pencil)[0],
+    bg: big ? 'linear-gradient(155deg, #FFF4D6 0%, #FFFBEF 45%, #FFFFFF 75%)' : '#fff', border: big ? '#E9A72C' : '#3F58D4',
+    shadow: big ? '0 8px 22px rgba(233,167,44,.25)' : 'none', ink: big ? '#B7791F' : '#3F58D4',
+    imgW: big ? '150px' : '100px', imgH: big ? '106px' : '100px', already, today };
 }
 function greetInfo(name) {
   const now = new Date();

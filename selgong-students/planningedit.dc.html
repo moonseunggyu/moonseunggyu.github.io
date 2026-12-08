@@ -208,9 +208,9 @@ class Component extends DCLogic {
     const C = 2 * Math.PI * 48;
     const S = pct === 100 ? ['./assets/aea7131d0c466432594fbacb86b244b8.png', '전부 완료! 이번 주 최고야'] :
       pct >= 80 ? ['./assets/aea7131d0c466432594fbacb86b244b8.png', '80% 넘었다! 거의 다 왔어'] :
-      pct >= 50 ? ['./assets/9c6e4fe8da85b531915bfb4f6e1f88c6.png', '절반 넘었어! 조금만 더 가 보자'] :
+      pct >= 50 ? ['./assets/suf-laptop.png', '절반 넘었어! 조금만 더 가 보자'] :
       pct > 0 ? ['./assets/99ef4d8a52a37b42007dec8a10dc0aa2.png', '좋아, 시작이 반이야'] :
-      ['./assets/802e606a2d8986f1d1d74d3ac712d134.png', '하나씩 체크해 볼까?'];
+      ['./assets/suf-pencil-book.png', '하나씩 체크해 볼까?'];
     const DL = ['월', '화', '수', '목', '금', '토', '일'];
     const row = (label, on) => ({ label, days: DL.map((l, i) => ({ l, bg: on.indexOf(i) >= 0 ? '#3F58D4' : '#f3f4f6', ink: on.indexOf(i) >= 0 ? '#fff' : '#9ca3af' })) });
     const DOW = ['월', '화', '수', '목', '금', '토', '일'];
