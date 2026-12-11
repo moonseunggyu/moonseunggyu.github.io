@@ -96,8 +96,8 @@ a:hover { color: #1438A6; }
       <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
         <div data-screen-label="결과 없음" style="margin:0 16px;padding:32px 16px;background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
           <div style="width:100%"><x-import component-from-global-scope="Sangsang.GridHub" icon="search" tone="neutral" width="{{ 311 }}" height="{{ 112 }}" size="{{ 44 }}" lit="{{ 3 }}" seed="{{ 9 }}" hint-size="100%,112px"></x-import></div>
-          <h3 style="margin:8px 0 0;font-size:17px;line-height:26px;font-weight:600">찾는 과정이 없어요</h3>
-          <p style="margin:0;font-size:14px;color:#4A5260">다른 검색어를 넣거나 분야를 바꿔 보세요.</p>
+          <h3 style="margin:8px 0 0;font-size:17px;line-height:26px;font-weight:600">검색 결과가 없습니다</h3>
+          <p style="margin:0;font-size:14px;color:#4A5260">다른 검색어를 입력하거나 분야를 변경해 주세요.</p>
           <div style="margin-top:10px"><x-import component-from-global-scope="Sangsang.Button" variant="outline" onClick="{{ reset }}" hint-size="112px,44px">조건 초기화</x-import></div>
         </div>
       </sc-if>
@@ -166,7 +166,7 @@ a:hover { color: #1438A6; }
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const U = (id) => `../assets/course/${id}.jpg`;
 const COURSES = [
   { type: 'required', cat: '공통 역량', title: '2026 하반기 정보보안 교육', period: '2026.11.01 – 11.30', hours: '1시간 30분', img: '1518770660439-4636190af475', alt: '회로 기판 확대 사진' },
   { type: 'required', cat: '법정 · 안전', title: '직장 내 괴롭힘 예방교육', period: '2026.11.01 – 12.15', hours: '1시간', img: '1512758017271-d7b84c2113f1', alt: '포스트잇 메모가 붙은 기획 보드' },

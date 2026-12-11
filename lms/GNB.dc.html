@@ -150,10 +150,10 @@ html.gnb-menu-open .fam-fab-wrap { display: none !important; }
     <div onClick="{{ cancelLogout }}" style="position:fixed;inset:0;background:rgba(13,20,33,0.48);display:flex;align-items:center;justify-content:center;padding:16px;z-index:200">
       <div role="dialog" aria-modal="true" aria-labelledby="gnb-logout-title" onClick="{{ stop }}" style="width:100%;max-width:400px;background:#FFFFFF;border-radius:16px;box-shadow:0 16px 40px rgba(16,24,40,0.18);display:flex;flex-direction:column">
         <div style="padding:20px 24px 0;display:flex;align-items:center;justify-content:space-between;gap:12px">
-          <h2 id="gnb-logout-title" style="margin:0;font-size:18px;line-height:27px;font-weight:700">로그아웃할까요?</h2>
+          <h2 id="gnb-logout-title" style="margin:0;font-size:18px;line-height:27px;font-weight:700">로그아웃하시겠습니까?</h2>
           <x-import component-from-global-scope="Sangsang.IconButton" icon="x" label="닫기" onClick="{{ cancelLogout }}" hint-size="40px,40px"></x-import>
         </div>
-        <p style="margin:0;padding:12px 24px 24px;font-size:14px;line-height:22px;color:#4A5260">보던 강의는 지금 위치까지 저장돼요. 다시 들어오면 이어서 볼 수 있어요.</p>
+        <p style="margin:0;padding:12px 24px 24px;font-size:14px;line-height:22px;color:#4A5260">수강 중인 강의는 현재 위치까지 저장되며, 다시 접속하면 이어서 수강할 수 있습니다.</p>
         <div style="display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid #E3E7ED">
           <x-import component-from-global-scope="Sangsang.Button" variant="outline" onClick="{{ cancelLogout }}" hint-size="64px,40px">취소</x-import>
           <x-import component-from-global-scope="Sangsang.Button" variant="primary" onClick="{{ doLogout }}" hint-size="88px,40px">로그아웃</x-import>
@@ -173,7 +173,7 @@ html.gnb-menu-open .fam-fab-wrap { display: none !important; }
 class Component extends DCLogic {
   state = { hover: null, mega: false, confirm: false, loggedOut: false, toast: false, atTop: true };
   get menus() { const v2 = (this.props.aboutVersion ?? 'new') !== 'old'; return [
-    v2 ? { label: '연수원 안내', href: 'about.dc.html', subs: ['미코 Way', '연수원 소개', '시설 안내', '이용 안내', '오시는 길'], hrefs: ['about.dc.html#way', 'about.dc.html#greeting', 'about.dc.html#facility', 'about.dc.html#guide', 'about.dc.html#map'] }
+    v2 ? { label: '연수원 안내', href: 'about.dc.html', subs: ['미코 Way', '연수원 소개', '교육 프로그램', '시설 안내', '이용 안내', '오시는 길'], hrefs: ['about.dc.html#way', 'about.dc.html#greeting', 'about.dc.html#program', 'about.dc.html#facility', 'about.dc.html#guide', 'about.dc.html#map'] }
        : { label: '연수원 소개', href: 'about.dc.html', subs: ['미코 WAY · 인재상', '인사말 · 연수원 소개'], hrefs: ['about.dc.html#way', 'about.dc.html#greeting'] },
     { label: '교육 과정', href: 'courses.dc.html', subs: ['전체 과정', '필수 교육', '선택 교육'] },
     { label: '공동학습', href: '#', subs: ['Open Lab', '학습 동아리', '멘토링', '커뮤니티', '성과 공유'], soon: true, soonSubs: [0, 1, 2, 3, 4] },
@@ -267,7 +267,7 @@ class Component extends DCLogic {
       cancelLogout: () => this.setState({ confirm: false }),
       doLogout: () => {
         this.setState({ confirm: false, loggedOut: true });
-        this.showToast('로그아웃했어요');
+        this.showToast('로그아웃되었습니다');
       },
       login: () => this.setState({ loggedOut: false }),
       confirmOpen: this.state.confirm,

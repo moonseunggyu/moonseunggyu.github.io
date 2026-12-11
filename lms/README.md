@@ -27,7 +27,10 @@ lms/
 ├─ assets/                  이미지 · 영상 · 로고
 │   ├─ hero/                메인 히어로 영상 · 사진
 │   ├─ family/              계열사 로고
-│   ├─ facility/            연수원 시설 사진
+│   ├─ course/ class/       과정 썸네일 · 메인 강의 배경 (Unsplash 사진 저장본)
+│   ├─ program/             연수원 안내 교육 프로그램 사진
+│   ├─ way/                 미코 Way 아이콘
+│   ├─ facility2/           연수원 시설 사진
 │   ├─ space/ talent/       연수원 안내 이미지
 │   └─ fonts/               Pretendard
 │

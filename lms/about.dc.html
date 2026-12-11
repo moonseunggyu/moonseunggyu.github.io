@@ -20,6 +20,18 @@ html, body { margin: 0; background: #F4F6F9; }
 body { font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #2A2A2A; font-size: 14px; line-height: 22px; -webkit-font-smoothing: antialiased; word-break: keep-all; }
 a { color: #1A47D1; }
 a:hover { color: #1438A6; }
+@media (prefers-reduced-motion: reduce) { .fd-card { transition: none !important; } }
+/* 인재상 카드 · 인사방향 사진: 마우스를 올리면 앞으로 떠오름 */
+.tl-card { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease; }
+.tl-card:hover { transform: translateY(-8px); border-color: #C9D6F5 !important; box-shadow: 0 16px 32px rgba(16,24,40,0.12); }
+.hr-dir { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+.hr-dir > img { transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.hr-dir:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(16,24,40,0.22); }
+.hr-dir:hover > img { transform: scale(1.1) translate(-2.5%, -1.5%); }
+.hr-dir + .hr-dir:hover > img { transform: scale(1.1) translate(2.5%, -1.5%); }
+@media (hover: none) { .tl-card:hover, .hr-dir:hover { transform: none; box-shadow: none; } .hr-dir:hover > img, .hr-dir + .hr-dir:hover > img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tl-card, .hr-dir, .hr-dir > img { transition: none !important; } }
+[aria-label="시설 구분"] .ss-tag, [aria-label="과정 선택"] .ss-tag { height: 40px; padding: 0 16px; font-size: 15px; }
 </style>
 </helmet>
 <dc-import name="GNB" active="연수원 소개" about-version="{{ gnbVer }}" hint-size="100%,72px" style="position:relative;z-index:50"></dc-import>
@@ -89,6 +101,42 @@ a:hover { color: #1438A6; }
               <p style="margin:0;max-width:760px;font-size:40px;line-height:54px;font-weight:700;letter-spacing:-0.01em;color:#FFFFFF;text-wrap:balance">첨단&nbsp; 소재 부품 산업의 <br>새로운 미래, ㈜ 미코</p>
               <p style="margin:0;max-width:760px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.2);font-size:16px;line-height:28px;color:#DCE6FF;text-wrap:pretty">㈜미코는 창립 이래 지속적인 연구개발과 고객 가치 창조 경영으로 첨단 세라믹 소재 원천 기술을 확보하고, 반도체 · 디스플레이 제조 장비용 핵심 부품의 국산화와 세계 시장 진출을 이끌어 왔습니다.</p>
             </div>
+            <sc-if value="{{ wayNew }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:40px">
+                <ol style="list-style:none;margin:0;padding:0;border-bottom:1px solid #D5DAE1">
+                  <sc-for list="{{ wayRows }}" as="w" hint-placeholder-count="3">
+                    <li style="display:grid;grid-template-columns:112px minmax(0,1fr);gap:32px;padding:36px 0;border-top:1px solid #D5DAE1;align-items:start">
+                      <span aria-hidden="true" style="font-size:64px;line-height:56px;font-weight:800;letter-spacing:-0.04em;color:transparent;-webkit-text-stroke:1.2px #1C59FE;font-variant-numeric:tabular-nums">{{ w.no }}</span>
+                      <div style="display:flex;flex-direction:column;gap:10px">
+                        <div style="display:flex;align-items:center;gap:10px">
+                          <span aria-hidden="true" style="width:28px;height:2px;background:#1C59FE"></span>
+                          <span style="font-size:14px;line-height:20px;font-weight:700;letter-spacing:0.12em;color:#1C59FE">{{ w.enUp }}</span>
+                          <h4 style="margin:0;font-size:15px;line-height:20px;font-weight:600;color:#5B6472">{{ w.ko }}</h4>
+                        </div>
+                        <p style="margin:0;font-size:26px;line-height:38px;font-weight:700;letter-spacing:-0.02em;color:#14181F;text-wrap:balance">{{ w.pre }}<span style="color:#1C59FE">{{ w.hl }}</span>{{ w.post }}</p>
+                      </div>
+                    </li>
+                  </sc-for>
+                </ol>
+                <div style="position:relative;overflow:hidden;padding:40px 44px 44px;border-radius:12px;background-color:#001646;background-image:linear-gradient(125deg,#002A7A 0%,#001646 55%,#000E30 100%);display:flex;flex-direction:column;gap:28px">
+                  <span aria-hidden="true" style="position:absolute;right:-16px;bottom:-36px;font-size:150px;line-height:150px;font-weight:800;letter-spacing:-0.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.12);white-space:nowrap;pointer-events:none">SPIRIT</span>
+                  <div style="position:relative;display:flex;align-items:center;gap:12px">
+                    <span aria-hidden="true" style="width:28px;height:2px;background:#5C8BFF"></span>
+                    <span style="font-size:14px;line-height:20px;font-weight:700;letter-spacing:0.12em;color:#8FA9FF">MICO SPIRIT</span>
+                    <h4 style="margin:0;font-size:15px;line-height:20px;font-weight:600;color:#DCE6FF">미코정신</h4>
+                  </div>
+                  <ul style="position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:20px 24px">
+                    <sc-for list="{{ spiritCells }}" as="k" hint-placeholder-count="4">
+                      <li style="display:flex;flex-direction:column;gap:6px">
+                        <span style="font-size:14px;line-height:20px;font-weight:700;color:#8FA9FF;font-variant-numeric:tabular-nums">{{ k.no }}</span>
+                        <span style="font-size:30px;line-height:40px;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF">{{ k.label }}</span>
+                      </li>
+                    </sc-for>
+                  </ul>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ wayOld }}" hint-placeholder-val="{{ false }}">
             <div ref="{{ quadRef }}" style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
               <sc-for list="{{ wayQuad }}" as="w" hint-placeholder-count="4">
                 <div style="min-height:300px;padding:44px {{ w.padR }} 44px {{ w.padL }};background:{{ w.bg }};border:1px solid #E3E7ED;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:{{ w.align }};gap:40px;text-align:{{ w.ta }}">
@@ -108,6 +156,7 @@ a:hover { color: #1438A6; }
                 </div>
               </sc-if>
             </div>
+            </sc-if>
           </sc-if>
         </section>
 
@@ -135,7 +184,7 @@ a:hover { color: #1438A6; }
           <sc-if value="{{ hlA }}" hint-placeholder-val="{{ true }}">
             <div data-screen-label="연혁 A" style="display:flex;flex-direction:column;gap:8px">
               <h3 style="margin:0;font-size:22px;line-height:32px;font-weight:700">연혁</h3>
-              <p style="margin:0;font-size:16px;line-height:24px;color:#4A5260">1996년 설립 이후 미코가 걸어온 길이에요.</p>
+              <p style="margin:0;font-size:16px;line-height:24px;color:#4A5260">1996년 설립 이후 미코가 걸어온 길</p>
             </div>
             <div role="tablist" aria-label="연혁 구분" style="position:sticky;top:var(--gnb-offset, 0px);transition:top .25s ease;z-index:5;background:#F4F6F9;display:flex;column-gap:32px;border-bottom:1px solid #E3E7ED">
               <sc-for list="{{ histTabs }}" as="t" hint-placeholder-count="2">
@@ -167,7 +216,7 @@ a:hover { color: #1438A6; }
                 <div style="display:flex;flex-direction:column;gap:8px">
                   <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.12em;color:#B9CCFF">HISTORY</span>
                   <h3 style="margin:0;font-size:26px;line-height:36px;font-weight:700;color:#FFFFFF">연혁</h3>
-                  <p style="margin:0;font-size:15px;line-height:24px;color:#DCE6FF;text-wrap:pretty">1996년 설립 이후 미코가 걸어온 길이에요.</p>
+                  <p style="margin:0;font-size:15px;line-height:24px;color:#DCE6FF;text-wrap:pretty">1996년 설립 이후 미코가 걸어온 길</p>
                 </div>
                 <div role="tablist" aria-label="연혁 구분" aria-orientation="vertical" style="display:flex;flex-direction:column;gap:8px">
                   <sc-for list="{{ histTabs }}" as="t" hint-placeholder-count="2">
@@ -209,7 +258,7 @@ a:hover { color: #1438A6; }
             <div data-screen-label="연혁 C" style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <h3 style="margin:0;font-size:28px;line-height:38px;font-weight:700">연혁</h3>
-                <p style="margin:0;font-size:16px;line-height:24px;color:#4A5260">1996년 설립 이후 미코가 걸어온 길이에요.</p>
+                <p style="margin:0;font-size:16px;line-height:24px;color:#4A5260">1996년 설립 이후 미코가 걸어온 길</p>
               </div>
               <div role="tablist" aria-label="연혁 구분" style="display:inline-flex;gap:4px;padding:4px;background:#E3E7ED;border-radius:9999px">
                 <sc-for list="{{ histTabs }}" as="t" hint-placeholder-count="2">
@@ -272,11 +321,78 @@ a:hover { color: #1438A6; }
 
         <section id="sec-talent" data-screen-label="인재상" style="display:flex;flex-direction:column;gap:28px;scroll-margin-top:24px">
           <h3 style="margin:0;padding-bottom:14px;border-bottom:2px solid #2A2A2A;font-size:22px;line-height:32px;font-weight:700">인재상</h3>
+          <sc-if value="{{ wayNew }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:72px">
+              <div style="display:flex;flex-direction:column;gap:28px">
+                <p style="margin:0;font-size:28px;line-height:40px;font-weight:700;letter-spacing:-0.02em;color:#14181F"><span style="color:#1C59FE">미코는</span> 사람을 소중히 여기는 기업입니다.</p>
+                <ul style="list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+                  <sc-for list="{{ talents }}" as="t" hint-placeholder-count="4">
+                    <li class="tl-card" style="background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:20px">
+                      <sc-if value="{{ talentIcon }}" hint-placeholder-val="{{ true }}">
+                        <div aria-hidden="true" style="width:80px;height:80px;background:center/80px no-repeat;background-image:{{ t.iconBg }}"></div>
+                      </sc-if>
+                      <sc-if value="{{ talentIllust }}" hint-placeholder-val="{{ false }}">
+                        <div aria-hidden="true" style="height:132px;background:center/contain no-repeat;background-image:{{ t.illustBg }}"></div>
+                      </sc-if>
+                      <div style="display:flex;flex-direction:column;gap:8px">
+                        <span style="font-size:19px;line-height:28px;font-weight:700"><span style="color:#1C59FE">{{ t.k1 }}</span> {{ t.k2 }}</span>
+                        <p style="margin:0;font-size:15px;line-height:24px;color:#4A5260;text-wrap:pretty">{{ t.desc }}</p>
+                      </div>
+                    </li>
+                  </sc-for>
+                </ul>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:24px">
+                <h4 style="margin:0;font-size:16px;line-height:24px;font-weight:700;color:#1C59FE">인사방향</h4>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">
+                  <div class="hr-dir" style="position:relative;min-height:320px;background:#1F2A3A;border-radius:16px;overflow:hidden">
+                    <img src="assets/talent/photo/dir_youth.jpg" alt="회사소개 시간에 발표를 듣는 젊은 참가자들" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block">
+                    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,28,0) 30%,rgba(10,16,28,0.5) 58%,rgba(10,16,28,0.88) 100%)"></div>
+                    <div style="position:absolute;left:36px;right:36px;bottom:34px;display:flex;flex-direction:column;gap:4px;color:#FFFFFF">
+                      <span style="font-size:14px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:rgba(255,255,255,0.8)">지금</span>
+                      <p style="margin:0;font-size:40px;line-height:50px;font-weight:800;letter-spacing:-0.03em">청춘 바쳐</p>
+                      <p style="margin:0;font-size:19px;line-height:28px;font-weight:600">일할 가치가 있는 회사</p>
+                      <p style="margin:10px 0 0;font-size:15px;line-height:24px;color:rgba(255,255,255,0.86)">젊은 열정을 쏟을 만한 일과 성장의 기회</p>
+                    </div>
+                  </div>
+                  <div class="hr-dir" style="position:relative;min-height:320px;background:#1F2A3A;border-radius:16px;overflow:hidden">
+                    <img src="assets/talent/photo/dir_lifelong.jpg" alt="미코그룹 창립 30주년 기념식에서 연설하는 모습" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 35%;display:block">
+                    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,22,70,0) 30%,rgba(0,22,70,0.55) 58%,rgba(0,22,70,0.92) 100%)"></div>
+                    <div style="position:absolute;left:36px;right:36px;bottom:34px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;color:#FFFFFF">
+                      <span style="font-size:14px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:rgba(255,255,255,0.8)">앞으로</span>
+                      <p style="margin:0;font-size:40px;line-height:50px;font-weight:800;letter-spacing:-0.03em">평생 같이</p>
+                      <p style="margin:0;font-size:19px;line-height:28px;font-weight:600">일할 수 있는 회사</p>
+                      <p style="margin:10px 0 0;font-size:15px;line-height:24px;color:rgba(255,255,255,0.86)">오래 함께할 수 있는 안정과 신뢰</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:24px">
+                <h4 style="margin:0;font-size:16px;line-height:24px;font-weight:700;color:#1C59FE">인사원칙</h4>
+                <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:end">
+                  <sc-for list="{{ ruleCards }}" as="r" hint-placeholder-count="3">
+                    <li style="position:relative;isolation:isolate;overflow:hidden;min-height:{{ r.h }};padding:30px 28px 32px;background:{{ r.bg }};border-radius:16px;display:flex;flex-direction:column;justify-content:flex-start;gap:6px">
+                      <span aria-hidden="true" style="position:absolute;z-index:-1;right:-12px;bottom:-4px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:72px;line-height:72px;font-weight:800;letter-spacing:0;color:{{ r.wm }};white-space:nowrap;pointer-events:none;user-select:none">{{ r.word }}</span>
+                      <span style="font-size:16px;line-height:24px;font-weight:600;color:{{ r.sub }}">{{ r.lead }}</span>
+                      <span style="font-size:44px;line-height:54px;font-weight:800;letter-spacing:-0.03em;color:{{ r.ink }}">{{ r.kw }}</span>
+                      <p style="margin: 14px 0 0; font-size: 15px; line-height: 25px; color: {{ r.sub }}; text-wrap: pretty; margin-top: 32px">{{ r.desc }}</p>
+                    </li>
+                  </sc-for>
+                </ol>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ wayOld }}" hint-placeholder-val="{{ false }}">
           <p style="margin:0;font-size:28px;line-height:40px;font-weight:700"><span style="color:#1C59FE">미코는</span> 사람을 소중히 여기는 기업입니다.</p>
           <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
             <sc-for list="{{ talents }}" as="t" hint-placeholder-count="4">
               <li style="background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:20px">
-                <div aria-hidden="true" style="height:132px;background:center/contain no-repeat;background-image:{{ t.illustBg }}"></div>
+                <sc-if value="{{ talentIcon }}" hint-placeholder-val="{{ true }}">
+                  <div aria-hidden="true" style="width:80px;height:80px;background:center/80px no-repeat;background-image:{{ t.iconBg }}"></div>
+                </sc-if>
+                <sc-if value="{{ talentIllust }}" hint-placeholder-val="{{ false }}">
+                  <div aria-hidden="true" style="height:132px;background:center/contain no-repeat;background-image:{{ t.illustBg }}"></div>
+                </sc-if>
                 <div style="display:flex;flex-direction:column;gap:8px">
                   <span style="font-size:19px;line-height:28px;font-weight:700"><span style="color:#1C59FE">{{ t.k1 }}</span> {{ t.k2 }}</span>
                   <p style="margin:0;font-size:15px;line-height:24px;color:#4A5260;text-wrap:pretty">{{ t.desc }}</p>
@@ -412,6 +528,7 @@ a:hover { color: #1438A6; }
               </ol>
             </sc-if>
           </div>
+          </sc-if>
         </section>
       </div>
     </sc-if>
@@ -424,21 +541,21 @@ a:hover { color: #1438A6; }
             <div style="display: flex; flex-direction: column; gap: 28px; max-width: 760px">
               <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:12px">
                 <p style="margin: 0; font-size: 42px; line-height: 54px; font-weight: 700; text-wrap: pretty">배움의 공간을, 성장의 경험으로</p>
-                <p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #4A5260"><span style="color:#1C59FE">미코인의 연결과 성장을 위해</span> 미코스쿨상상이상이 함께하겠습니다.</p>
+                <p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #4A5260"><span style="color:#1C59FE">미코인의 연결과 성장을 위해</span> 미코 상상이상 연수원이 함께하겠습니다.</p>
               </div>
-              <p style="margin: 8px 0 0; font-size: 20px; line-height: 28px; font-weight: 700">안녕하십니까. 미코스쿨상상이상 연수원장 박신윤입니다.</p>
+              <p style="margin: 8px 0 0; font-size: 20px; line-height: 28px; font-weight: 700">안녕하십니까. 미코 상상이상 연수원장 박신윤입니다.</p>
               <sc-for list="{{ greeting }}" as="p" hint-placeholder-count="5">
                 <p style="margin:0;font-size:17px;line-height:32px;color:#2A2A2A;text-wrap:pretty">{{ p }}</p>
               </sc-for>
               <p style="margin:0;font-size:17px;line-height:32px">감사합니다.</p>
-              <p style="margin:16px 0 0;align-self:flex-end;font-size:16px;line-height:24px;color:#4A5260">미코스쿨상상이상 연수원장 <b style="font-size:20px;font-weight:700;color:#2A2A2A;margin-left:6px">박신윤</b></p>
+              <p style="margin:16px 0 0;align-self:flex-end;font-size:16px;line-height:24px;color:#4A5260">미코 상상이상 연수원장 <b style="font-size:20px;font-weight:700;color:#2A2A2A;margin-left:6px">박신윤</b></p>
             </div>
             <div style="position:sticky;top:calc(var(--gnb-offset, 0px) + 24px);transition:top .25s ease;width:252px;padding:2px;background:#FFFFFF;border:1px solid #D5DAE1;display:flex;flex-direction:column">
               <div style="height:270px">
                 <img src="assets/greeting-portrait-v2.jpg" alt="연수원장 프로필 사진" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%">
               </div>
               <div style="background:#002060;padding:20px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
-                <span style="font-size:15px;line-height:22px;font-weight:500;color:#B9CCFF">미코스쿨상상이상 연수원장</span>
+                <span style="font-size:15px;line-height:22px;font-weight:500;color:#B9CCFF">미코 상상이상 연수원장</span>
                 <span style="font-size:30px;line-height:38px;font-weight:700;color:#FFFFFF;letter-spacing:0.04em">박신윤</span>
               </div>
             </div>
@@ -461,28 +578,11 @@ a:hover { color: #1438A6; }
             </dl>
           </sc-if>
           <sc-if value="{{ v2 }}" hint-placeholder-val="{{ true }}">
-            <p style="margin:0;font-size:24px;line-height:36px;font-weight:700;text-wrap:pretty">미코인이 머물고 연결되며 다시 성장하는 <span style="color:#1C59FE">배움의 허브</span></p>
-            <div data-screen-label="숫자 스트립" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 0;padding:28px 0;border-top:1px solid #D5DAE1;border-bottom:1px solid #D5DAE1">
-              <dl style="margin:0;flex:1 1 560px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
-                <div style="padding:0 16px 0 0;display:flex;flex-direction:column;gap:6px">
-                  <dd style="margin:0;order:1;font-size:clamp(24px,2.6vw,36px);line-height:1.25;font-weight:700;color:#002060;white-space:nowrap;font-variant-numeric:tabular-nums">2026.01</dd>
-                  <dt style="order:2;font-size:15px;line-height:22px;font-weight:500;color:#4A5260">개소</dt>
-                </div>
-                <div style="padding:0 24px;border-left:1px solid #D5DAE1;display:flex;flex-direction:column;gap:6px">
-                  <dd style="margin:0;order:1;display:flex;align-items:baseline;gap:4px;font-size:clamp(24px,2.6vw,36px);line-height:1.25;font-weight:700;color:#002060;white-space:nowrap"><span style="font-size:16px;font-weight:600;color:#4A5260">약</span>100<span style="font-size:20px;font-weight:600;color:#2A2A2A">실</span></dd>
-                  <dt style="order:2;font-size:15px;line-height:22px;font-weight:500;color:#4A5260">객실</dt>
-                </div>
-                <div style="padding:0 24px;border-left:1px solid #D5DAE1;display:flex;flex-direction:column;gap:6px">
-                  <dd style="margin:0;order:1;display:flex;align-items:baseline;gap:4px;font-size:clamp(24px,2.6vw,36px);line-height:1.25;font-weight:700;color:#002060;white-space:nowrap"><span style="font-size:16px;font-weight:600;color:#4A5260">최대</span>250<span style="font-size:20px;font-weight:600;color:#2A2A2A">명</span></dd>
-                  <dt style="order:2;font-size:15px;line-height:22px;font-weight:500;color:#4A5260">수용</dt>
-                </div>
-                <div style="padding:0 24px;border-left:1px solid #D5DAE1;display:flex;flex-direction:column;gap:6px">
-                  <dd style="margin:0;order:1;display:flex;align-items:baseline;gap:4px;font-size:clamp(24px,2.6vw,36px);line-height:1.25;font-weight:700;color:#002060;white-space:nowrap"><span style="font-size:16px;font-weight:600;color:#4A5260">약</span>2만<span style="font-size:20px;font-weight:600;color:#2A2A2A">평</span></dd>
-                  <dt style="order:2;font-size:15px;line-height:22px;font-weight:500;color:#4A5260">부지</dt>
-                </div>
-              </dl>
-              <span style="flex:none;height:26px;padding:0 10px;border-radius:4px;background:#FFF4E0;display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:#9A5B00">더미</span>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <p style="margin:0;font-size:24px;line-height:36px;font-weight:700;text-wrap:pretty">상상(想像) 그 이상(以上)의 성장, <span style="color:#1C59FE">미코 상상이상 연수원</span>에서 시작됩니다</p>
+              <p style="margin: 0; max-width: 880px; font-size: 17px; line-height: 30px; color: #4A5260; text-wrap: pretty; padding-bottom: 20px">미코 상상이상 연수원(MiCo School)은 미코그룹 임직원의 성장과 교류를 위해 마련된 그룹 연수원입니다. <br>400명 규모의 대강당부터 분임 토의실, 100여 개의 객실과 운동장까지 배우고, 머물고, 함께 움직이는 모든 과정을 <br>한 곳에서 해결하는 체류형 교육 공간입니다.</p>
             </div>
+            
 
             <div data-screen-label="연수원이 하는 일" style="display:flex;flex-direction:column;gap:20px;padding-top:24px">
               <h4 style="margin:0;font-size:22px;line-height:32px;font-weight:700">연수원이 하는 일</h4>
@@ -491,19 +591,19 @@ a:hover { color: #1438A6; }
                   <div aria-hidden="true" style="position:absolute;z-index:-1;top:0;right:0;width:240px;height:150px;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)"><x-import component-from-global-scope="Sangsang.GridPattern" width="{{ 240 }}" height="{{ 150 }}" cell="{{ 30 }}" fade="left" lit="{{ 3 }}" seed="{{ 7 }}" hint-size="240px,150px"></x-import></div>
                   <span style="margin-bottom:8px;font-size:48px;line-height:56px;font-weight:900;color:#1C59FE;font-variant-numeric:tabular-nums;letter-spacing:-0.01em">01</span>
                   <h5 style="margin:0;font-size:20px;line-height:30px;font-weight:700">직무 전문성 강화</h5>
-                  <p style="margin:0;font-size:16px;line-height:26px;color:#4A5260;text-wrap:pretty">현업에 바로 쓰는 직무 교육을 운영해요.</p>
+                  <p style="margin:0;font-size:16px;line-height:26px;color:#4A5260;text-wrap:pretty">현업에 바로 적용 가능한 직무 교육을 운영합니다.</p>
                 </li>
                 <li style="position:relative;isolation:isolate;overflow:hidden;padding:28px;background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;display:flex;flex-direction:column;gap:12px">
                   <div aria-hidden="true" style="position:absolute;z-index:-1;top:0;right:0;width:240px;height:150px;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)"><x-import component-from-global-scope="Sangsang.GridPattern" width="{{ 240 }}" height="{{ 150 }}" cell="{{ 30 }}" fade="left" lit="{{ 3 }}" seed="{{ 19 }}" hint-size="240px,150px"></x-import></div>
                   <span style="margin-bottom:8px;font-size:48px;line-height:56px;font-weight:900;color:#1C59FE;font-variant-numeric:tabular-nums;letter-spacing:-0.01em">02</span>
                   <h5 style="margin:0;font-size:20px;line-height:30px;font-weight:700">기술 · 경험 공유</h5>
-                  <p style="margin:0;font-size:16px;line-height:26px;color:#4A5260;text-wrap:pretty">계열사의 기술과 현장 노하우를 서로 나눠요.</p>
+                  <p style="margin:0;font-size:16px;line-height:26px;color:#4A5260;text-wrap:pretty">계열사 간 기술과 현장 노하우를 공유합니다.</p>
                 </li>
                 <li style="position:relative;isolation:isolate;overflow:hidden;padding:28px;background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;display:flex;flex-direction:column;gap:12px">
                   <div aria-hidden="true" style="position:absolute;z-index:-1;top:0;right:0;width:240px;height:150px;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)"><x-import component-from-global-scope="Sangsang.GridPattern" width="{{ 240 }}" height="{{ 150 }}" cell="{{ 30 }}" fade="left" lit="{{ 3 }}" seed="{{ 31 }}" hint-size="240px,150px"></x-import></div>
                   <span style="margin-bottom:8px;font-size:48px;line-height:56px;font-weight:900;color:#1C59FE;font-variant-numeric:tabular-nums;letter-spacing:-0.01em">03</span>
                   <h5 style="margin:0;font-size:20px;line-height:30px;font-weight:700">조직 간 협업</h5>
-                  <p style="margin:0;font-size:16px;line-height:26px;color:#4A5260;text-wrap:pretty">부서와 계열사를 넘어 함께 배우고 연결돼요.</p>
+                  <p style="margin:0;font-size:16px;line-height:26px;color:#4A5260;text-wrap:pretty">부서와 계열사를 넘어 함께 배우고 연결됩니다.</p>
                 </li>
               </ul>
             </div>
@@ -529,7 +629,7 @@ a:hover { color: #1438A6; }
                   <div role="img" aria-label="파라솔과 테이블이 놓인 야외 테라스" style="position:absolute;inset:0;background:#D5DAE1 url(assets/space/terrace-hd.jpg) center/cover no-repeat;filter:{{ toneTerrace }}"></div>
                   <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:48px 24px 20px;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.82) 100%);pointer-events:none;z-index:2;display:flex;flex-direction:column;gap:2px">
                     <span style="font-size:20px;line-height:30px;font-weight:700;color:#FFFFFF">몸도 쉬어가는 곳</span>
-                    <span style="font-size:15px;line-height:22px;color:#FFFFFF">운동장과 테니스장 등 옥외 공간</span>
+                    <span style="font-size:15px;line-height:22px;color:#FFFFFF">소운동장 · 가자마당 · 함께터</span>
                   </figcaption>
                 </figure>
               </div>
@@ -544,15 +644,311 @@ a:hover { color: #1438A6; }
       </div>
     </sc-if>
 
+    <sc-if value="{{ isProgram }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="교육 프로그램" style="display:flex;flex-direction:column;gap:100px">
+        <section id="sec-prog" data-screen-label="대표 교육 프로그램" style="display:flex;flex-direction:column;gap:48px;scroll-margin-top:24px">
+          <div role="tablist" aria-label="대표 교육 프로그램" style="position:sticky;top:var(--gnb-offset, 0px);transition:top .25s ease;z-index:5;background:#F4F6F9;display:flex;flex-wrap:wrap;column-gap:32px;border-bottom:1px solid #E3E7ED">
+            <sc-for list="{{ progSegs }}" as="g" hint-placeholder-count="4">
+              <sc-if value="{{ g.on }}" hint-placeholder-val="{{ false }}">
+                <button type="button" role="tab" aria-selected="true" onClick="{{ g.pick }}" style="height:56px;padding:0;margin-bottom:-1px;border:0;border-bottom:2px solid #2A2A2A;background:transparent;font:inherit;font-size:18px;font-weight:700;color:#2A2A2A;cursor:pointer;white-space:nowrap">{{ g.label }}</button>
+              </sc-if>
+              <sc-if value="{{ g.off }}" hint-placeholder-val="{{ true }}">
+                <button type="button" role="tab" aria-selected="false" onClick="{{ g.pick }}" style="height:56px;padding:0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:transparent;font:inherit;font-size:18px;font-weight:500;color:#666E7A;cursor:pointer;white-space:nowrap" style-hover="color:#2A2A2A">{{ g.label }}</button>
+              </sc-if>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:80px">
+          <sc-if value="{{ pAi }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ introWide }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:40px">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 01<span style="margin-left:12px;color:#8A919C">직무역량</span></span>
+                  <h4 style="margin:0;font-size:36px;line-height:46px;font-weight:700;color:#002060;text-wrap:balance">AI 역량강화 교육</h4>
+                </div>
+                <p style="margin:0;padding-bottom:6px;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">실무에 즉시 적용 가능한 AI 활용 기술로 조직 생산성을 높입니다.</p>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.ai.enter }}" onMouseLeave="{{ dk.ai.leave }}" style="position:relative;width:100%;height:400px">
+                  <sc-for list="{{ dk.ai.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:400px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+            <sc-if value="{{ introSplit }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:40px;align-items:center">
+              <div style="display:flex;flex-direction:column;gap:36px">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 01<span style="margin-left:12px;color:#8A919C">직무역량</span></span>
+                  <h4 style="margin:0;font-size:32px;line-height:42px;font-weight:700;color:#002060;text-wrap:balance">AI 역량강화 교육</h4>
+                  <p style="margin:0;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">실무에 즉시 적용 가능한 AI 활용 기술로 조직 생산성을 높입니다.</p>
+                </div>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.ai.enter }}" onMouseLeave="{{ dk.ai.leave }}" style="position:relative;width:100%;height:420px">
+                  <sc-for list="{{ dk.ai.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:420px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ pLead }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ introWide }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:40px">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 02<span style="margin-left:12px;color:#8A919C">리더십</span></span>
+                  <h4 style="margin:0;font-size:36px;line-height:46px;font-weight:700;color:#002060;text-wrap:balance">팀장 리더십 강화 교육</h4>
+                </div>
+                <p style="margin:0;padding-bottom:6px;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">성과 창출형 조직 문화를 만들고 팀장 리더십을 상향 평준화합니다.</p>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.lead.enter }}" onMouseLeave="{{ dk.lead.leave }}" style="position:relative;width:100%;height:400px">
+                  <sc-for list="{{ dk.lead.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:400px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+            <sc-if value="{{ introSplit }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:40px;align-items:center">
+              <div style="display:flex;flex-direction:column;gap:36px">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 02<span style="margin-left:12px;color:#8A919C">리더십</span></span>
+                  <h4 style="margin:0;font-size:32px;line-height:42px;font-weight:700;color:#002060;text-wrap:balance">팀장 리더십 강화 교육</h4>
+                  <p style="margin:0;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">성과 창출형 조직 문화를 만들고 팀장 리더십을 상향 평준화합니다.</p>
+                </div>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.lead.enter }}" onMouseLeave="{{ dk.lead.leave }}" style="position:relative;width:100%;height:420px">
+                  <sc-for list="{{ dk.lead.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:420px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ pWomen }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ introWide }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:40px">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 03<span style="margin-left:12px;color:#8A919C">리더십</span></span>
+                  <h4 style="margin:0;font-size:36px;line-height:46px;font-weight:700;color:#002060;text-wrap:balance">여성 리더십 강화 교육 Lead-On</h4>
+                </div>
+                <p style="margin:0;padding-bottom:6px;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">여성 리더의 정체성을 확립하고 조직 내 실질적 영향력을 강화합니다.</p>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.women.enter }}" onMouseLeave="{{ dk.women.leave }}" style="position:relative;width:100%;height:400px">
+                  <sc-for list="{{ dk.women.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:400px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+            <sc-if value="{{ introSplit }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:40px;align-items:center">
+              <div style="display:flex;flex-direction:column;gap:36px">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 03<span style="margin-left:12px;color:#8A919C">리더십</span></span>
+                  <h4 style="margin:0;font-size:32px;line-height:42px;font-weight:700;color:#002060;text-wrap:balance">여성 리더십 강화 교육 Lead-On</h4>
+                  <p style="margin:0;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">여성 리더의 정체성을 확립하고 조직 내 실질적 영향력을 강화합니다.</p>
+                </div>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.women.enter }}" onMouseLeave="{{ dk.women.leave }}" style="position:relative;width:100%;height:420px">
+                  <sc-for list="{{ dk.women.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:420px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ pNew }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ introWide }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:40px">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 04<span style="margin-left:12px;color:#8A919C">조직 성장</span></span>
+                  <h4 style="margin:0;font-size:36px;line-height:46px;font-weight:700;color:#002060;text-wrap:balance">신규입사자 입문교육</h4>
+                </div>
+                <p style="margin:0;padding-bottom:6px;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">그룹 가치를 이해하고 미코라는 이름 아래 하나 되는 과정입니다.</p>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.new.enter }}" onMouseLeave="{{ dk.new.leave }}" style="position:relative;width:100%;height:400px">
+                  <sc-for list="{{ dk.new.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:400px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+            <sc-if value="{{ introSplit }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:40px;align-items:center">
+              <div style="display:flex;flex-direction:column;gap:36px">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 04<span style="margin-left:12px;color:#8A919C">조직 성장</span></span>
+                  <h4 style="margin:0;font-size:32px;line-height:42px;font-weight:700;color:#002060;text-wrap:balance">신규입사자 입문교육</h4>
+                  <p style="margin:0;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">그룹 가치를 이해하고 미코라는 이름 아래 하나 되는 과정입니다.</p>
+                </div>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.new.enter }}" onMouseLeave="{{ dk.new.leave }}" style="position:relative;width:100%;height:420px">
+                  <sc-for list="{{ dk.new.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:420px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ pJob }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ introWide }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:40px">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 05<span style="margin-left:12px;color:#8A919C">직무역량, 조직 성장</span></span>
+                  <h4 style="margin:0;font-size:36px;line-height:46px;font-weight:700;color:#002060;text-wrap:balance">직무 교육과 CoP</h4>
+                </div>
+                <p style="margin:0;padding-bottom:6px;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">직무별 실무 과정과 현업 과제 중심의 학습조직으로 현장의 전문성을 키웁니다.</p>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.job.enter }}" onMouseLeave="{{ dk.job.leave }}" style="position:relative;width:100%;height:400px">
+                  <sc-for list="{{ dk.job.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:400px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+            <sc-if value="{{ introSplit }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:40px;align-items:center">
+              <div style="display:flex;flex-direction:column;gap:36px">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:13px;line-height:20px;font-weight:700;letter-spacing:0.06em;color:#1C59FE">PROGRAM 05<span style="margin-left:12px;color:#8A919C">직무역량, 조직 성장</span></span>
+                  <h4 style="margin:0;font-size:32px;line-height:42px;font-weight:700;color:#002060;text-wrap:balance">직무 교육과 CoP</h4>
+                  <p style="margin:0;font-size:18px;line-height:30px;color:#4A5260;text-wrap:pretty">직무별 실무 과정과 현업 과제 중심의 학습조직으로 현장의 전문성을 키웁니다.</p>
+                </div>
+              </div>
+              <figure style="margin:0">
+                <div aria-label="현장 사진 묶음" onMouseEnter="{{ dk.job.enter }}" onMouseLeave="{{ dk.job.leave }}" style="position:relative;width:100%;height:420px">
+                  <sc-for list="{{ dk.job.cards }}" as="c" hint-placeholder-count="3">
+                    <button type="button" class="fd-card" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:absolute;left:50%;top:50%;width:420px;padding:3px;border:0;border-radius:0;background:#FFFFFF;box-shadow:{{ c.shadow }};transform:{{ c.tf }};z-index:{{ c.z }};transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;overflow:hidden">
+                      <span aria-hidden="true" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;background:#E3E7ED center/cover no-repeat;background-image:{{ c.bg }}"></span>
+                      <span style="position:absolute;left:3px;right:3px;bottom:3px;padding:32px 16px 14px;border-radius:0;background:linear-gradient(180deg,rgba(0,16,48,0) 0%,rgba(0,16,48,0.72) 100%);font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </figure>
+            </div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ pJob }}" hint-placeholder-val="{{ false }}">
+            <div role="group" aria-label="과정 선택" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:-40px">
+              <sc-for list="{{ jobSegs }}" as="j" hint-placeholder-count="3">
+                <x-import component-from-global-scope="Sangsang.Tag" selected="{{ j.on }}" onClick="{{ j.pick }}" hint-size="130px,40px">{{ j.label }}</x-import>
+              </sc-for>
+            </div>
+          </sc-if>
+            <div style="display:flex;flex-direction:column;gap:80px">
+              <section style="display:flex;flex-direction:column;gap:20px">
+                <h3 style="margin:0;padding-bottom:14px;border-bottom:2px solid #2A2A2A;font-size:22px;line-height:32px;font-weight:700">교육 개요</h3>
+                <dl style="margin:0;border-top:1px solid #D5DAE1">
+                  <sc-for list="{{ pd.meta }}" as="r" hint-placeholder-count="3">
+                    <div style="display:grid;grid-template-columns:168px minmax(0,1fr);border-bottom:1px solid #D5DAE1">
+                      <dt style="padding:16px 20px;background:#EEF0F3;font-size:15px;line-height:24px;font-weight:600">{{ r.k }}</dt>
+                      <dd style="margin:0;padding:16px 20px;background:#FFFFFF;font-size:16px;line-height:24px">{{ r.v }}</dd>
+                    </div>
+                  </sc-for>
+                </dl>
+              </section>
+              <section style="display:flex;flex-direction:column;gap:20px">
+                <h3 style="margin:0;padding-bottom:14px;border-bottom:2px solid #2A2A2A;font-size:22px;line-height:32px;font-weight:700">교육 목적</h3>
+                <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
+                  <sc-for list="{{ pd.goals }}" as="g" hint-placeholder-count="3">
+                    <li style="display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:12px;font-size:16px;line-height:26px">
+                      <span style="width:28px;height:28px;border-radius:9999px;background:#EAF0FF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#1A47D1">{{ g.n }}</span>
+                      <span style="text-wrap:pretty">{{ g.t }}</span>
+                    </li>
+                  </sc-for>
+                </ol>
+                <p style="margin:12px 0 0;padding:18px 24px;border-radius:8px;background:#EAF0FF;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px"><b style="font-size:14px;line-height:22px;font-weight:700;color:#1C59FE">기대 효과</b><span style="font-size:17px;line-height:26px;font-weight:600;color:#002060">{{ pd.effect }}</span></p>
+              </section>
+              <section style="display:flex;flex-direction:column;gap:20px">
+                <h3 style="margin:0;padding-bottom:14px;border-bottom:2px solid #2A2A2A;font-size:22px;line-height:32px;font-weight:700">주요 커리큘럼</h3>
+                <div style="background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;overflow-x:auto">
+                  <table style="width:100%;min-width:560px;border-collapse:collapse;font-size:15px">
+                    <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">주요 커리큘럼</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" style="width:140px;height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;border-bottom:1px solid #E3E7ED;text-align:left">구분</th>
+                        <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;border-bottom:1px solid #E3E7ED;text-align:left">교육 내용</th>
+                        <th scope="col" style="width:140px;height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;border-bottom:1px solid #E3E7ED;text-align:right">{{ pd.timeLabel }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <sc-for list="{{ pd.cur }}" as="c" hint-placeholder-count="4">
+                        <tr>
+                          <td style="height:56px;padding:0 16px;border-bottom:{{ c.line }};font-weight:700;color:#1C59FE;white-space:nowrap">{{ c.k }}</td>
+                          <td style="padding:12px 16px;border-bottom:{{ c.line }};font-size:16px;line-height:24px">{{ c.t }}</td>
+                          <td style="padding:0 16px;border-bottom:{{ c.line }};text-align:right;color:#4A5260;font-variant-numeric:tabular-nums;white-space:nowrap">{{ c.h }}</td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isFacility }}" hint-placeholder-val="{{ false }}">
       <div data-screen-label="시설 안내" style="display:flex;flex-direction:column;gap:20px">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
             <div role="group" aria-label="시설 구분" style="display:flex;flex-wrap:wrap;gap:8px">
               <sc-for list="{{ facCats }}" as="c" hint-placeholder-count="3">
-                <x-import component-from-global-scope="Sangsang.Tag" selected="{{ c.on }}" onClick="{{ c.pick }}" hint-size="96px,36px">{{ c.label }}</x-import>
+                <x-import component-from-global-scope="Sangsang.Tag" selected="{{ c.on }}" onClick="{{ c.pick }}" hint-size="110px,40px">{{ c.label }}</x-import>
               </sc-for>
             </div>
-            <span style="height:22px;padding:0 8px;border-radius:4px;background:#FFF4E0;display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#9A5B00">더미 데이터</span>
           </div>
           <div role="tablist" aria-label="{{ facCatLabel }}" style="position:sticky;top:var(--gnb-offset, 0px);transition:top .25s ease;z-index:5;background:#F4F6F9;display:flex;flex-wrap:wrap;column-gap:32px;border-bottom:1px solid #E3E7ED">
             <sc-for list="{{ facItems }}" as="t" hint-placeholder-count="6">
@@ -572,18 +968,29 @@ a:hover { color: #1438A6; }
                 <button type="button" aria-label="이전 사진" onClick="{{ photoPrev }}" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:9999px;background:rgba(255,255,255,0.92);color:#2A2A2A;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(16,24,40,0.12)"><x-import component-from-global-scope="Sangsang.Icon" name="chevron-left" size="{{ 20 }}" hint-size="20px,20px"></x-import></button>
                 <button type="button" aria-label="다음 사진" onClick="{{ photoNext }}" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:9999px;background:rgba(255,255,255,0.92);color:#2A2A2A;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(16,24,40,0.12)"><x-import component-from-global-scope="Sangsang.Icon" name="chevron-right" size="{{ 20 }}" hint-size="20px,20px"></x-import></button>
                 </sc-if>
+                <sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ true }}">
                 <span aria-live="polite" style="position:absolute;right:12px;bottom:12px;height:28px;padding:0 12px;border-radius:9999px;background:rgba(13,20,33,0.72);display:flex;align-items:center;font-size:13px;font-weight:600;color:#FFFFFF">{{ photoNo }} / {{ photoTotal }}</span>
+                </sc-if>
+                <sc-if value="{{ hasCap }}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute;left:12px;bottom:12px;height:28px;padding:0 12px;border-radius:9999px;background:rgba(13,20,33,0.72);display:flex;align-items:center;font-size:13px;font-weight:600;color:#FFFFFF">{{ photoCap }}</span>
+                </sc-if>
+                <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#666E7A">사진 준비 중</span>
+                </sc-if>
               </div>
+              <sc-if value="{{ photoMulti }}" hint-placeholder-val="{{ true }}">
               <div role="group" aria-label="사진 선택" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
                 <sc-for list="{{ thumbs }}" as="p" hint-placeholder-count="4">
                   <button type="button" aria-label="{{ p.label }}" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}" style="width:100%;min-width:0;height:clamp(44px,7vw,96px);padding:0;border:2px solid {{ p.ring }};border-radius:8px;background:#E3E7ED center/cover no-repeat;background-image:{{ p.bg }};cursor:pointer;opacity:{{ p.op }}"></button>
                 </sc-for>
               </div>
+              </sc-if>
             </div>
             <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:20px">
               <div style="display:flex;flex-direction:column;gap:4px">
-                <span style="font-size:13px;line-height:20px;font-weight:600;color:#666E7A">{{ facCatLabel }}</span>
+                <span style="font-size:13px;line-height:20px;font-weight:600;color:#666E7A">{{ fi.sub }}</span>
                 <h3 style="margin:0;font-size:24px;line-height:34px;font-weight:700">{{ fi.name }}</h3>
+                <p style="margin:6px 0 0;font-size:15px;line-height:24px;color:#4A5260;text-wrap:pretty">{{ fi.desc }}</p>
               </div>
               <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #E3E7ED">
                 <sc-for list="{{ fi.specs }}" as="r" hint-placeholder-count="4">
@@ -601,6 +1008,7 @@ a:hover { color: #1438A6; }
                   </sc-for>
                 </ul>
               </div>
+              <p style="margin:0;padding-top:16px;border-top:1px solid #EEF0F3;font-size:13px;line-height:20px;color:#666E7A">요금은 VAT 별도입니다. 세부 기준은 이용 안내에서 확인하실 수 있습니다.</p>
             </div>
           </div>
 
@@ -638,8 +1046,7 @@ a:hover { color: #1438A6; }
                 <tr>
                   <th scope="col" style="width:120px;height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;text-align:left;border-bottom:1px solid #E3E7ED">구분</th>
                   <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;text-align:left;border-bottom:1px solid #E3E7ED">시설</th>
-                  <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;text-align:right;border-bottom:1px solid #E3E7ED">면적</th>
-                  <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;text-align:right;border-bottom:1px solid #E3E7ED">공간 갯수</th>
+                  <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;text-align:right;border-bottom:1px solid #E3E7ED">공간 수</th>
                   <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;text-align:right;border-bottom:1px solid #E3E7ED">수용 인원</th>
                 </tr>
               </thead>
@@ -650,7 +1057,6 @@ a:hover { color: #1438A6; }
                       <th scope="rowgroup" rowSpan="{{ r.span }}" style="padding:0 16px;background:#F8F9FA;border-bottom:1px solid #D5DAE1;border-right:1px solid #E3E7ED;text-align:left;vertical-align:middle;font-size:14px;font-weight:700;color:#002060">{{ r.group }}</th>
                     </sc-if>
                     <td style="height:48px;padding:0 16px;border-bottom:{{ r.line }};font-weight:600">{{ r.name }}</td>
-                    <td style="padding:0 16px;border-bottom:{{ r.line }};text-align:right;font-variant-numeric:tabular-nums;color:{{ r.areaInk }}">{{ r.area }}</td>
                     <td style="padding:0 16px;border-bottom:{{ r.line }};text-align:right;font-variant-numeric:tabular-nums">{{ r.qty }}</td>
                     <td style="padding:0 16px;border-bottom:{{ r.line }};text-align:right;font-variant-numeric:tabular-nums;color:{{ r.capInk }}">{{ r.cap }}</td>
                   </tr>
@@ -664,6 +1070,83 @@ a:hover { color: #1438A6; }
 
     <sc-if value="{{ isGuide }}" hint-placeholder-val="{{ false }}">
       <div data-screen-label="이용 안내" style="display:flex;flex-direction:column;gap:80px">
+        <section id="sec-process" data-screen-label="이용 절차" style="display:flex;flex-direction:column;gap:30px;scroll-margin-top:24px">
+          <h3 style="margin:0;padding-bottom:14px;border-bottom:2px solid #2A2A2A;font-size:22px;line-height:32px;font-weight:700">이용 절차</h3>
+          <ol style="list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+            <sc-for list="{{ process }}" as="p" hint-placeholder-count="4">
+              <li style="display:flex;flex-direction:column;gap:20px;min-width:0">
+                <div style="display:flex;align-items:center">
+                  <span style="flex:none;width:52px;height:52px;border-radius:9999px;background:{{ p.dot }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:{{ p.numSize }};font-weight:{{ p.numWeight }};letter-spacing:{{ p.numLs }};line-height:1">{{ p.num }}</span>
+                  <sc-if value="{{ p.notLast }}" hint-placeholder-val="{{ true }}">
+                    <span aria-hidden="true" style="flex:1;height:2px;margin:0 16px;background:#D5DAE1"></span>
+                  </sc-if>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;padding-right:32px">
+                  <span style="font-size:19px;line-height:28px;font-weight:700;color:#002060">{{ p.t }}</span>
+                  <span style="font-size:15px;line-height:24px;color:#4A5260;text-wrap:pretty">{{ p.d }}</span>
+                </div>
+              </li>
+            </sc-for>
+          </ol>
+        </section>
+
+        <section id="sec-fee" data-screen-label="대관료" style="display: flex; flex-direction: column; gap: 30px; scroll-margin-top: 24px">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:2px solid #2A2A2A">
+            <h3 style="margin:0;font-size:22px;line-height:32px;font-weight:700">대관료</h3>
+            <span style="font-size:14px;line-height:22px;font-weight:500;color:#666E7A">2026년 9월 기준 · VAT 별도</span>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;overflow-x:auto">
+            <table style="width:100%;min-width:600px;border-collapse:collapse;font-size:15px">
+              <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">연수원 대관료표 (VAT 별도)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:160px;height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;border-bottom:1px solid #E3E7ED;text-align:left">구분</th>
+                  <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;border-bottom:1px solid #E3E7ED;text-align:left">항목</th>
+                  <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;border-bottom:1px solid #E3E7ED;text-align:left">기준</th>
+                  <th scope="col" style="height:44px;padding:0 16px;background:#F4F6F9;color:#4A5260;font-size:13px;font-weight:600;border-bottom:1px solid #E3E7ED;text-align:right">요금</th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ feeRows }}" as="r" hint-placeholder-count="12">
+                  <tr>
+                    <sc-if value="{{ r.first }}" hint-placeholder-val="{{ false }}">
+                      <th scope="rowgroup" rowSpan="{{ r.span }}" style="padding:0 16px;background:#F8F9FA;border-bottom:1px solid #D5DAE1;text-align:left;vertical-align:middle;font-size:14px;font-weight:700;color:#002060">{{ r.group }}</th>
+                    </sc-if>
+                    <td style="height:52px;padding:0 16px;border-bottom:{{ r.line }};font-weight:600">{{ r.name }}</td>
+                    <td style="padding:0 16px;border-bottom:{{ r.line }};color:{{ r.basisInk }}">{{ r.basis }}</td>
+                    <td style="padding:0 16px;border-bottom:{{ r.line }};text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.fee }}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 48px; padding-top: 8px">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <h4 style="margin:0;font-size:17px;line-height:26px;font-weight:700">꼭 확인해 주세요</h4>
+              <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px">
+                <sc-for list="{{ feeNotes }}" as="n" hint-placeholder-count="3">
+                  <li style="display:grid;grid-template-columns:8px minmax(0,1fr);align-items:baseline;gap:10px;font-size:15px;line-height:26px;color:#4A5260;text-wrap:pretty"><span aria-hidden="true" style="width:4px;height:4px;border-radius:9999px;background:#8A919C;transform:translateY(-3px)"></span>{{ n }}</li>
+                </sc-for>
+              </ul>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px">
+                <h4 style="margin:0;font-size:17px;line-height:26px;font-weight:700">할인 적용 기준</h4>
+                <span style="font-size:14px;line-height:22px;color:#666E7A">총금액은 VAT 제외 기준</span>
+              </div>
+              <dl style="margin:0;border-top:1px solid #D5DAE1">
+                <sc-for list="{{ discounts }}" as="d" hint-placeholder-count="2">
+                  <div style="display:grid;grid-template-columns:220px minmax(0,1fr);border-bottom:1px solid #D5DAE1">
+                    <dt style="padding:16px 20px;background:#EEF0F3;font-size:15px;line-height:24px;font-weight:600">{{ d.k }}</dt>
+                    <dd style="margin:0;padding:16px 20px;background:#FFFFFF;font-size:15px;line-height:24px;font-weight:600">{{ d.v }}</dd>
+                  </div>
+                </sc-for>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <sc-if value="{{ showGuideExtra }}" hint-placeholder-val="{{ false }}">
         <section id="sec-hours" data-screen-label="이용 시간" style="display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px">
           <div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid #2A2A2A">
             <h3 style="margin:0;font-size:22px;line-height:32px;font-weight:700">이용 시간</h3>
@@ -697,6 +1180,7 @@ a:hover { color: #1438A6; }
             </sc-for>
           </ol>
         </section>
+        </sc-if>
 
       </div>
     </sc-if>
@@ -706,7 +1190,7 @@ a:hover { color: #1438A6; }
         <section id="sec-map" data-screen-label="오시는 길" style="display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px">
           <h3 style="margin:0;padding-bottom:14px;border-bottom:2px solid #2A2A2A;font-size:22px;line-height:32px;font-weight:700">위치 안내</h3>
           <div style="position:relative;width:100%;aspect-ratio:2.4/1;min-height:320px;border-radius:12px;border:1px solid #E3E7ED;overflow:hidden;background:#E3E7ED">
-            <div ref="{{ mapRef }}" role="region" aria-label="미코스쿨상상이상 위치 지도. 끌어서 이동하고 +·− 버튼으로 확대·축소할 수 있어요." style="position:absolute;inset:0;z-index:0"></div>
+            <img src="assets/map.png" alt="미코 상상이상 연수원 위치 지도: 경기도 안성시 공도읍, 38번 국도와 한천 인근" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block">
           </div>
           <dl style="margin:0;border-top:1px solid #D5DAE1">
             <div style="display:grid;grid-template-columns:168px minmax(0,1fr);border-bottom:1px solid #D5DAE1">
@@ -714,22 +1198,31 @@ a:hover { color: #1438A6; }
               <dd style="margin:0;padding:16px 20px;background:#FFFFFF;font-size:16px;line-height:24px;font-weight:600">경기도 안성시 공도읍 하마정길 45</dd>
             </div>
           </dl>
-          <div style="display:flex;flex-direction:column;gap:12px;padding-top:12px">
-            <div style="display:flex;align-items:center;gap:10px">
-              <h4 style="margin:0;font-size:18px;line-height:27px;font-weight:700">교통 안내</h4>
-              <span style="height:22px;padding:0 8px;border-radius:4px;background:#FFF4E0;display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#9A5B00">더미</span>
+          
+        </section>
+
+        <section id="sec-parking" data-screen-label="주차 안내" style="display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px">
+          <h3 style="margin:0;padding-bottom:14px;border-bottom:2px solid #2A2A2A;font-size:22px;line-height:32px;font-weight:700">주차 안내</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 48px;align-items:start">
+            <div style="border-radius:12px;border:1px solid #E3E7ED;overflow:hidden;background:#E3E7ED;aspect-ratio:870/828">
+              <img src="assets/parking-guide.jpg" alt="연수원 주차 구역 안내 항공사진: 노란색 테두리는 주차 가능 구역, 빨간색 테두리는 주차 금지 구역" style="display:block;width:100%;height:100%;object-fit:cover">
             </div>
-            <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
-              <sc-for list="{{ routes }}" as="r" hint-placeholder-count="3">
-                <li style="padding:24px;background:#FFFFFF;border:1px solid #E3E7ED;border-radius:12px;display:flex;flex-direction:column;gap:10px">
-                  <div style="display:flex;align-items:center;gap:10px">
-                    <span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:10px;background:#EAF0FF;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:#1C59FE;-webkit-mask:{{ r.mask }} center/contain no-repeat;mask:{{ r.mask }} center/contain no-repeat"></span></span>
-                    <span style="font-size:18px;line-height:27px;font-weight:700">{{ r.k }}</span>
-                  </div>
-                  <p style="margin:0;font-size:15px;line-height:24px;color:#4A5260;text-wrap:pretty">{{ r.d }}</p>
-                </li>
-              </sc-for>
-            </ul>
+            <div style="display:flex;flex-direction:column;gap:32px">
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <h4 style="margin:0;font-size:17px;line-height:26px;font-weight:700">구역 표시</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+                  <li style="display:flex;align-items:center;gap:10px;font-size:15px;line-height:26px;color:#4A5260"><span aria-hidden="true" style="flex:none;width:20px;height:12px;border:2px solid #F5D90A;border-radius:2px"></span>노란색 : 주차 가능 구역</li>
+                  <li style="display:flex;align-items:center;gap:10px;font-size:15px;line-height:26px;color:#4A5260"><span aria-hidden="true" style="flex:none;width:20px;height:12px;border:2px solid #E5262A;border-radius:2px"></span>빨간색 : 주차 금지 구역</li>
+                </ul>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <h4 style="margin:0;font-size:17px;line-height:26px;font-weight:700">유의사항</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px">
+                  <li style="display:grid;grid-template-columns:8px minmax(0,1fr);align-items:baseline;gap:10px;font-size:15px;line-height:26px;color:#4A5260;text-wrap:pretty"><span aria-hidden="true" style="width:4px;height:4px;border-radius:9999px;background:#8A919C;transform:translateY(-3px)"></span>강의동(상상동) 앞 주차 구역은 임원 및 강사 전용으로, 일반 방문객의 주차가 제한됩니다.</li>
+                  <li style="display:grid;grid-template-columns:8px minmax(0,1fr);align-items:baseline;gap:10px;font-size:15px;line-height:26px;color:#4A5260;text-wrap:pretty"><span aria-hidden="true" style="width:4px;height:4px;border-radius:9999px;background:#8A919C;transform:translateY(-3px)"></span>지정된 주차 구역을 이용해 주시기 바라며, 지정 구역 외 주차는 자제해 주시기 바랍니다.</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -741,13 +1234,17 @@ a:hover { color: #1438A6; }
         <section id="sec-contact" data-screen-label="문의처" style="display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px">
           <div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid #2A2A2A">
             <h3 style="margin:0;font-size:22px;line-height:32px;font-weight:700">문의처</h3>
-            <span style="height:22px;padding:0 8px;border-radius:4px;background:#FFF4E0;display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#9A5B00">더미</span>
           </div>
           <dl style="margin:0;border-top:1px solid #D5DAE1">
             <sc-for list="{{ contact }}" as="r" hint-placeholder-count="4">
               <div style="display:grid;grid-template-columns:168px minmax(0,1fr);border-bottom:1px solid #D5DAE1">
                 <dt style="padding:16px 20px;background:#EEF0F3;font-size:15px;line-height:24px;font-weight:600">{{ r.k }}</dt>
-                <dd style="margin:0;padding:16px 20px;background:#FFFFFF;font-size:15px;line-height:24px">{{ r.v }}</dd>
+                <dd style="margin:0;padding:16px 20px;background:#FFFFFF;font-size:15px;line-height:24px">
+                  <sc-if value="{{ r.isText }}" hint-placeholder-val="{{ true }}">{{ r.v }}</sc-if>
+                  <sc-if value="{{ r.isLink }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ r.href }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;color:#1C59FE;font-weight:600;text-decoration:underline;text-underline-offset:3px" style-hover="color:#002060">{{ r.v }}<span aria-hidden="true">↗</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(새 창)</span></a>
+                  </sc-if>
+                </dd>
               </div>
             </sc-for>
           </dl>
@@ -759,8 +1256,8 @@ a:hover { color: #1438A6; }
 
 <dc-import name="Footer" hint-size="100%,200px"></dc-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;photoTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;보정&quot;,&quot;원본&quot;],&quot;default&quot;:&quot;보정&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;공간 이야기&quot;}}">
-const U = id => `url(https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=80)`;
+<script type="text/x-dc" data-dc-script data-props="{&quot;wayLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;새 구성&quot;,&quot;기존 구성&quot;],&quot;default&quot;:&quot;새 구성&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;미코 Way&quot;},&quot;talentArt&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;자체 아이콘&quot;,&quot;기존 아이콘·일러스트&quot;],&quot;default&quot;:&quot;기존 아이콘·일러스트&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;미코 Way&quot;},&quot;photoTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;보정&quot;,&quot;원본&quot;],&quot;default&quot;:&quot;보정&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;공간 이야기&quot;},&quot;guideExtra&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;숨김&quot;,&quot;표시&quot;],&quot;default&quot;:&quot;숨김&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;이용 시간 · 이용 수칙&quot;},&quot;stepNum&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;한 자리&quot;,&quot;두 자리 얇게&quot;,&quot;기존&quot;],&quot;default&quot;:&quot;두 자리 얇게&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;이용 절차 숫자&quot;},&quot;introLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;와이드&quot;,&quot;좌우&quot;],&quot;default&quot;:&quot;와이드&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;교육 프로그램 상단&quot;}}">
+const U = id => `url(assets/course/${id}.jpg)`;
 const TABS_OLD = [
   { id: 'way', label: '미코 WAY · 인재상', subs: [['미코 WAY', 'sec-way'], ['연혁', 'sec-history'], ['인재상', 'sec-talent']] },
   { id: 'greeting', label: '인사말 · 연수원 소개', subs: [['연수원장 인사말', 'sec-greeting'], ['연수원 소개', 'sec-center']] }
@@ -768,9 +1265,10 @@ const TABS_OLD = [
 const TABS_NEW = [
   { id: 'way', label: '미코 Way', subs: [['미코 WAY', 'sec-way'], ['연혁', 'sec-history'], ['인재상', 'sec-talent']] },
   { id: 'greeting', label: '연수원 소개', subs: [['인사말', 'sec-greeting'], ['연수원 소개', 'sec-center']] },
+  { id: 'program', label: '교육 프로그램', subs: [] },
   { id: 'facility', label: '시설 안내', subs: [] },
-  { id: 'guide', label: '이용 안내', subs: [['이용 시간', 'sec-hours'], ['이용 수칙', 'sec-rules'], ['문의처', 'sec-contact']] },
-  { id: 'map', label: '오시는 길', subs: [] }
+  { id: 'guide', label: '이용 안내', subs: [['이용 절차', 'sec-process'], ['대관료', 'sec-fee'], ['이용 시간', 'sec-hours'], ['이용 수칙', 'sec-rules'], ['문의처', 'sec-contact']] },
+  { id: 'map', label: '오시는 길', subs: [['위치 안내', 'sec-map'], ['주차 안내', 'sec-parking']] }
 ];
 const WAYS = [
   { ko: '전략', en: 'Strategy', value: 'Value Creation', icon: 'assets/way_strategy.png' },
@@ -829,69 +1327,99 @@ const HR_RULES = [
   { step: 'STEP 03', title: '인품 있는 자에게 직책', desc: '개인의 역량을 아낌없이 발휘할 뿐만 아니라 타 구성원에게 귀감이 되고 조직문화를 이끌어 갈 수 있는, 미코의 인재상에 부합하는 인품 있는 인재에게는 직책을 부여한다.' }
 ];
 const GREETING = [
-  '미코스쿨상상이상은 단순히 교육을 듣는 공간이 아니라, 미코인이 언제든 머물고 연결되며 다시 성장의 에너지를 얻는 배움의 허브가 되고자 합니다. 미코그룹이 보유한 기술력과 구성원의 잠재력이 이곳에서 만나, 서로의 경험을 나누고 현장의 문제를 함께 해결하여 “상상이상”의 혁신을 만들어가길 바랍니다.',
-  '우리가 지향하는 교육의 출발점은 현장입니다. 교육은 현업에서 바로 적용되고, 문제 해결로 이어져야 합니다. 그래서 미코스쿨상상이상은 이론에 머무르지 않고 실습, 프로젝트, CoP, 워크숍을 통해 배우고 실행하고 공유하는 학습 문화를 만들어가겠습니다. 또한 모든 배움의 과정이 기록되고 축적되어, 개인의 성장뿐 아니라 그룹 전체의 지식자산으로 이어지도록 하겠습니다.',
-  '지금 우리는 AI와 디지털 전환이라는 큰 변화의 한가운데에 서 있습니다. 미코스쿨상상이상은 직무 역량, 디지털 역량, AI 역량을 함께 키우며, 구성원 각자가 자신의 업무 안에서 더 나은 답을 찾고 새로운 가능성을 실현하도록 돕겠습니다. AI는 사람을 대체하는 기술이 아니라, 더 나은 판단과 실행을 돕는 든든한 업무 파트너가 되어야 합니다.',
+  '미코 상상이상 연수원은 단순히 교육을 듣는 공간이 아니라, 미코인이 언제든 머물고 연결되며 다시 성장의 에너지를 얻는 배움의 허브가 되고자 합니다. 미코그룹이 보유한 기술력과 구성원의 잠재력이 이곳에서 만나, 서로의 경험을 나누고 현장의 문제를 함께 해결하여 “상상이상”의 혁신을 만들어가길 바랍니다.',
+  '우리가 지향하는 교육의 출발점은 현장입니다. 교육은 현업에서 바로 적용되고, 문제 해결로 이어져야 합니다. 그래서 미코 상상이상 연수원은 이론에 머무르지 않고 실습, 프로젝트, CoP, 워크숍을 통해 배우고 실행하고 공유하는 학습 문화를 만들어가겠습니다. 또한 모든 배움의 과정이 기록되고 축적되어, 개인의 성장뿐 아니라 그룹 전체의 지식자산으로 이어지도록 하겠습니다.',
+  '지금 우리는 AI와 디지털 전환이라는 큰 변화의 한가운데에 서 있습니다. 미코 상상이상 연수원은 직무 역량, 디지털 역량, AI 역량을 함께 키우며, 구성원 각자가 자신의 업무 안에서 더 나은 답을 찾고 새로운 가능성을 실현하도록 돕겠습니다. AI는 사람을 대체하는 기술이 아니라, 더 나은 판단과 실행을 돕는 든든한 업무 파트너가 되어야 합니다.',
   '무엇보다 저는 이곳이 다시 찾고 싶은 공간이 되기를 바랍니다. 심리적으로 안전하고, 자유롭게 질문하고, 서로의 지혜를 나눌 수 있는 공간. 이곳에서 얻는 작은 확신이 현업의 도전 앞에서 큰 용기가 되기를 바랍니다.',
-  '업무의 막막함 속에서 더 나은 해답이 필요할 때, 새로운 성장의 전환점이 필요할 때 언제든 미코스쿨상상이상으로 오세요. 저는 운영자가 아니라 여러분과 함께 길을 찾는 성장의 동반자로서 여러분 곁에서 함께하겠습니다.'
+  '업무의 막막함 속에서 더 나은 해답이 필요할 때, 새로운 성장의 전환점이 필요할 때 언제든 미코 상상이상 연수원으로 오세요. 저는 운영자가 아니라 여러분과 함께 길을 찾는 성장의 동반자로서 여러분 곁에서 함께하겠습니다.'
 ];
 const CENTER_INFO = [
-  { k: '연수원명', v: '미코스쿨 상상이상' },
+  { k: '연수원명', v: '미코 상상이상 연수원' },
   { k: '주소', v: '경기도 안성시 공도읍 하마정길 45 (마정리)' },
   { k: '운영 시간', v: '평일 09:00 – 18:00' }
 ];
-const CENTER_STATS = [['강의실', '13', '개'], ['객실', '60', '실'], ['최대 수용', '200', '명'], ['연면적', '○○', '㎡']];
+const CENTER_STATS = [['교육 · 회의 공간', '13', '개'], ['객실', '103', '실'], ['대강당 수용', '400', '명'], ['운동장', '2', '개']];
 const AIMS = [
-  { t: '현장 중심 교육', d: '현업에 바로 적용하고 문제 해결로 이어지도록 실습 · 프로젝트 · 워크숍 중심으로 배워요.' },
-  { t: '함께 배우는 문화', d: 'CoP와 워크숍으로 서로의 경험을 나누고, 현장의 문제를 함께 풀어요.' },
-  { t: '쌓이는 학습 기록', d: '모든 배움을 기록하고 축적해 개인의 성장과 그룹의 지식자산으로 이어가요.' }
+  { t: '현장 중심 교육', d: '현업 적용과 문제 해결을 위해 실습 · 프로젝트 · 워크숍 중심으로 운영합니다.' },
+  { t: '함께 배우는 문화', d: 'CoP와 워크숍을 통해 경험을 공유하고 현장의 문제를 함께 해결합니다.' },
+  { t: '쌓이는 학습 기록', d: '모든 배움을 기록·축적하여 개인의 성장과 그룹의 지식자산으로 연결합니다.' }
 ];
-const FAC_CATS = [['edu', '교육 시설', '주요 장비'], ['stay', '숙박 시설', '비품'], ['amen', '편의 시설', '주요 시설 · 운영']];
+const PROG_DETAIL = {
+  ai: { meta: [['교육 대상', 'G/R직군 임직원 (필수)'], ['교육 시간', '기본 7H, 심화 7H'], ['교육 방식', '집합 실습형 (PC 실습)']],
+    goals: ['생성형 AI의 원리 이해 및 활용 역량 확보', '직무별 AI 활용 실습으로 업무 생산성 향상', '(심화) 업무 자동화, 데이터 분석 등 현업 과제 해결'], effect: 'AI 기반 업무 방식 정착 및 디지털 전환 가속',
+    cur: [['기본', '생성형 AI 이해와 프롬프트 작성 기초', '3H'], ['기본', '문서, 보고서, 이메일 작성 실습', '4H'], ['심화', '데이터 분석과 시각화를 위한 AI 활용', '3H'], ['심화', '업무 자동화 및 현업 과제 해결 실습', '4H']] },
+  lead: { meta: [['교육 대상', '팀장급 리더'], ['교육 시간', '10H (1박 2일)'], ['교육 방식', '집합, 워크숍형']],
+    goals: ['팀장의 역할 인식 및 리더십 역량 강화', '목표 설정과 성과관리 실행력 제고', '코칭과 피드백을 통한 구성원 성장 지원'], effect: '팀 성과 향상 및 신뢰 기반 조직문화 조성',
+    cur: [['Module 1', '팀장의 역할과 리더십 진단', '3H'], ['Module 2', '목표 설정과 성과관리', '3H'], ['Module 3', '코칭, 피드백 실습', '2H'], ['Module 4', '갈등관리와 팀 커뮤니케이션', '2H']] },
+  women: { meta: [['교육 대상', '여성 관리자 및 예비 리더'], ['교육 시간', '회차별 6H'], ['교육 방식', '집합, 워크숍형']],
+    goals: ['강점 기반의 셀프 리더십 개발', '커리어 비전 수립 및 성장 경로 설계', '사내 여성 리더 네트워크 구축'], effect: '여성 리더의 자기효능감 향상 및 다양성 확대',
+    cur: [['1회차', '셀프 리더십과 강점 진단, 커리어 비전 설계', '6H'], ['2회차', '영향력 있는 커뮤니케이션', '6H'], ['3회차', '멘토링, 네트워킹 세션', '6H']] },
+  hr: { meta: [['교육 대상', 'G/R직군 및 인사직무 임직원'], ['교육 시간', '회차별 6~7H'], ['교육 방식', '집합, 사례 실습형']],
+    goals: ['마케팅, 인사관리, 노무 핵심 지식 습득', '실무 사례 중심 문제 해결 역량 강화', '직무 전문가 육성 기반 마련'], effect: '직무 전문성 향상 및 업무 품질 제고',
+    cur: [['1회차', '마케팅 전략, 고객 분석, 디지털 마케팅 실무', '6H'], ['2회차', '인사관리, 인사제도, 채용, 평가, 육성 실무', '6H'], ['3회차', '노무, 노동법 기초 및 노무관리 실무', '7H']] },
+  ceramic: { meta: [['교육 대상', 'G/R직군 임직원'], ['교육 시간', '16H (2일)'], ['교육 방식', '집합, 이론형']],
+    goals: ['세라믹 소재 및 공정에 대한 이해도 제고', '품질관리 및 공정 개선 역량 강화', '현장 기술 노하우 체계적 전수'], effect: '공정 품질 향상 및 현장 기술 내재화',
+    cur: [['Module 1', '세라믹 소재의 이해', '4H'], ['Module 2', '성형과 소성 공정', '4H'], ['Module 3', '품질관리와 불량 분석', '4H'], ['Module 4', '현장 사례 및 공정 개선 실습', '4H']] },
+  cop: { meta: [['교육 대상', '학습 희망 임직원 (자율)'], ['교육 시간', '월 2회 정기 모임'], ['교육 방식', '자율 학습, 퍼실리테이션']],
+    goals: ['직무와 관심 주제별 자율 학습조직 운영', '현업 문제 해결 및 노하우 공유', '우수 사례 발굴 및 전사 확산'], effect: '자발적 학습문화 정착 및 집단지성 강화', timeLabel: '시기',
+    cur: [['1단계', '킥오프 및 학습 주제, 목표 선정', '4월, 6월'], ['2단계', '정기 학습 모임 및 과제 수행', '4~6월, 6~8월'], ['3단계', '중간 공유회 및 피드백', '6월, 8월'], ['4단계', '성과 공유회 및 우수 CoP 시상', '7월, 9월']] },
+  new: { meta: [['교육 대상', '신규 입사자 (신입, 경력)'], ['교육 시간', '28H (3박 4일)'], ['교육 방식', '집합, 체험형']],
+    goals: ['회사 비전과 핵심가치 이해 및 소속감 형성', '직장인 기본 역량 및 비즈니스 매너 함양', '입사 동기 간 네트워크 형성'], effect: '조기 정착 지원 및 이직률 감소',
+    timeLabel: '일정', cur: [['1일차', '회사 소개, 비전 및 핵심가치 이해, 미코그룹 사업 분야 이해', '9. 7.'], ['2일차', '비즈니스 매너와 커뮤니케이션, 반도체/에너지 기초교육', '9. 8.'], ['3일차', '그룹 CEO 특강', '9. 9.'], ['4일차', '팀별 미션 결과 발표 및 수료식', '9. 10.']] }
+};
+const FIELD_PHOTOS = {
+  ai: [['AI 역량강화 교육 강의', 'ai_1'], ['노트북 실습', 'ai_2'], ['실습 코칭', 'ai_3']],
+  lead: [['팀장 리더십 교육 토의', 'lead_1'], ['그룹별 토의', 'lead_2'], ['팀 미션 활동', 'lead_3']],
+  women: [['카페 콘셉트 특강', 'women_1'], ['테이블별 네트워킹 토크', 'women_2'], ['소통 워크숍', 'women_3']],
+  new: [['시상식', 'new_1'], ['해무지개홀 앞 단체 사진', 'new_2'], ['야외 프로그램', 'new_3']],
+  job: [['마케팅 직무 강의', 'job_1'], ['직무 특강 현장', 'job_2'], ['CoP 과제 발표', 'cop_1']]
+};
+const FAC_CATS = [['edu', '교육 공간', '주요 시설 · 장비'], ['meet', '회의 공간', '주요 장비'], ['stay', '숙박 시설', '객실 구성'], ['amen', '부대시설', '주요 용도']];
+const FAC_BATH = '욕실: 레인 샤워 · 비데 · 세면대 · 어메니티';
+const FAC_OVER = '기준 인원 초과 시 1인당 10,000원 추가';
 const FAC2 = {
   edu: [
-    { name: '대강당', floor: '지하 1층', area: 360, cap: '160명', qty: '1실', list: ['프로젝터', '200인치 스크린', '음향 설비', '무선 마이크', '강의 녹화'], proj: 1, screen: '200인치', mic: 1, rec: 1 },
-    { name: '계단식 강의실', floor: '1층', area: 200, cap: '100명', qty: '1실', list: ['프로젝터', '150인치 스크린', '무선 마이크'], proj: 1, screen: '150인치', mic: 1, rec: 0 },
-    { name: '중강의실', floor: '2층', area: 150, cap: '60명', qty: '4실', list: ['프로젝터', '180인치 스크린', '무선 마이크'], proj: 1, screen: '180인치', mic: 1, rec: 0 },
-    { name: '소강의실', floor: '2층', area: 110, cap: '30명', qty: '3실', list: ['프로젝터', '전자칠판'], proj: 1, screen: '', mic: 0, rec: 0 },
-    { name: '분임토의실', floor: '3층', area: 34, cap: '10명', qty: '6실', list: ['화이트보드', 'TV 모니터'], proj: 0, screen: '', mic: 0, rec: 0 },
-    { name: '디지털 실습실', floor: '3층', area: 120, cap: '30명', qty: '1실', list: ['PC 30대', '실습용 소프트웨어'], proj: 0, screen: '', mic: 0, rec: 0 },
-    { name: '퍼포먼스룸', floor: '', area: 0, cap: '', qty: '1실', list: ['전면 거울', '촬영용 삼각대', '프로젝터'], proj: 1, screen: '', mic: 0, rec: 1 }
+    { name: '해무지개홀', sub: '대강당', cap: '최대 400명', qty: '1실', type: '2층 고정 객석', fee: '4,000,000원', desc: '입학식 · 그룹 행사 · 대규모 세미나에 적합한 메인 홀입니다.', list: ['2층 고정 객석', '무대 조명', '음향 · 영상 조정실'] },
+    { name: '아젤리아홀', sub: '소강당', cap: '최대 110명', qty: '1실', type: '이동식 좌석', fee: '1,500,000원', desc: '특강 · 워크숍 · 설명회 등 중규모 행사에 적합합니다.', list: ['무대', '대형 스크린', '피아노', '이동식 좌석'] },
+    { name: '강의장', sub: '강의장 4실', cap: '총 200명', qty: '4실', type: '좌석 배치 조정', fee: '700,000원', desc: '교육 형태에 맞춰 좌석 배치를 조정할 수 있습니다.', listLabel: '강의장 구성 · 공통 장비', list: ['1강의장 50명 · 정면 강의형', '2강의장 40명 · 원형 · 그룹형 자유 좌석', '3강의장 60명 · 가장 넓은 일반 강의장', '4강의장 50명 · 넓은 게시판 벽면, 워크숍 · 실습형', '공통 장비: 빔프로젝터 · 스크린 · 화이트보드 · 강의용 PC · 음향 장비 · Wi-Fi'] }
+  ],
+  meet: [
+    { name: '화상회의실', sub: '신축', cap: '최대 45명', qty: '1실', type: '신축', fee: '1,500,000원', desc: '그룹사 · 임원 회의와 원격 화상회의에 최적화된 공간입니다.', list: ['개별 회의 마이크', '대형 디스플레이', '회의용 카메라', '보조 좌석 배치'] },
+    { name: '분임 토의실', sub: '분임 토의실 6실', cap: '총 98명', qty: '6실', type: 'ㄷ자 배치', fee: '200,000원', desc: '팀별 토의와 과제 수행에 맞춘 소규모 공간입니다.', listLabel: '구성 · 장비', list: ['ㄷ자 배치 · 이동식 파티션', '스크린 · 프로젝터', '토의실 1 10명 · 토의실 2~4 각 16명 · 토의실 5~6 각 20명'] }
   ],
   stay: [
-    { name: '2인실', floor: '', area: 26, cap: '2명', qty: '80실', list: ['침대 2', '책상', '냉장고', '샤워부스', 'Wi-Fi'] },
-    { name: '1인실', floor: '', area: 20, cap: '1명', qty: '20실', list: ['침대', '책상', '냉장고', '샤워부스', 'Wi-Fi'] },
-    { name: '휴게실', floor: '층별 1곳', area: 0, cap: '', qty: '4곳', list: ['정수기', 'TV', '소파'] }
+    { name: '2인실', sub: '객실', cap: '실당 2명 (총 106명)', qty: '53실', type: '숲 전망', fee: '인당 50,000원 / 박', desc: '숲 전망 창과 개별 침대, 수납장을 갖춘 객실입니다.', list: ['개별 침대 2', '수납장', '숲 전망 창', FAC_BATH] },
+    { name: '4인실', sub: '객실', cap: '실당 4명 (총 192명)', qty: '48실', type: '2층 침대', fee: '인당 30,000원 / 박', desc: '2층 침대 구성으로 동기 · 팀 단위 숙박에 적합합니다.', list: ['2층 침대', '동기 · 팀 단위 숙박', FAC_BATH] },
+    { name: 'VIP 1인실', sub: '객실', cap: '1명', qty: '2실', type: '임원 · 귀빈용', fee: '100,000원 / 박', desc: '임원 · 귀빈 · 외부 강사를 위한 객실입니다.', list: ['임원 · 귀빈 · 외부 강사 숙박'] },
+    { name: '숙소 휴게실', sub: '공용 공간', cap: '', qty: '공용', type: '공용 휴게', fee: '', desc: '숙박 이용자가 함께 쓰는 공용 휴게 공간입니다.', listLabel: '비품', list: ['소파', 'TV', '전자레인지'] }
   ],
   amen: [
-    { name: '카페테리아', floor: '1층', area: 420, cap: '180석', qty: '1곳', list: ['조식 07:00 – 08:30', '중식 12:00 – 13:00', '석식 18:00 – 19:00'], hours: '조식 07:00 – 08:30 · 중식 12:00 – 13:00 · 석식 18:00 – 19:00' },
-    { name: '라운지', floor: '1층', area: 0, cap: '', qty: '1곳', list: ['커피 머신', '업무 공간'], hours: '' },
-    { name: '비즈니스센터', floor: '', area: 0, cap: '', qty: '1곳', list: ['회의 테이블', 'PC', '복합기'], hours: '' },
-    { name: '공유 사무실', floor: '', area: 0, cap: '', qty: '1곳', list: ['개인 좌석', '모니터', '전원 콘센트'], hours: '' },
-    { name: '피트니스센터', floor: '지하 1층', area: 0, cap: '', qty: '1곳', list: ['운영 06:00 – 22:00'], hours: '06:00 – 22:00' },
-    { name: '세탁실 · 매점', floor: '지하 1층', area: 0, cap: '', qty: '각 1곳', list: ['매점(편의점)', '세탁기 · 다리미'], hours: '' },
-    { name: '주차장', floor: '지하 · 지상', area: 0, cap: '', qty: '140대', list: ['지하 100대', '지상 40대'], hours: '' }
+    { name: '한솥밥', sub: '식당', cap: '', qty: '1곳', type: '단체 식당', fee: '일반식 12,000원 · 특식 40,000원', desc: '넓은 창으로 자연광이 드는 단체 식당입니다.', list: ['일반식 · 특식 · 단체 식사', '특식은 희망 메뉴에 맞춰 비용 책정'] },
+    { name: '카페', sub: '휴게 라운지', cap: '', qty: '1곳', type: '휴게 라운지', fee: '', desc: '커피 머신과 단체 테이블, 개별 좌석을 갖춘 휴게 라운지입니다.', listLabel: '주요 시설', list: ['커피 머신', '단체 테이블', '개별 좌석'] },
+    { name: '소운동장', sub: '운동장', cap: '50명 기준', qty: '1곳', type: '잔디 운동장', fee: '500,000원', desc: '숲으로 둘러싸인 잔디 운동장입니다.', list: ['팀빌딩', '레크리에이션', FAC_OVER] },
+    { name: '가자마당', sub: '대운동장', cap: '100명 기준', qty: '1곳', type: '골대 · 잔디', fee: '1,000,000원', desc: '골대가 있는 넓은 잔디 운동장입니다.', list: ['체육대회', '대규모 야외 행사', FAC_OVER] },
+    { name: '함께터', sub: '야외 공간', cap: '', qty: '1곳', type: '야외 광장', fee: '', desc: '파라솔 테이블과 계단식 광장이 있는 야외 소통 공간입니다.', listLabel: '주요 시설', list: ['파라솔 테이블', '계단식 광장'] },
+    { name: '주차장', sub: '야외 주차장', cap: '', qty: '1곳', type: '야외 주차', fee: '', desc: '입 · 출차 동선을 분리한 대형 야외 주차장입니다.', list: ['교육생 · 방문객 이용', '입 · 출차 동선 분리'] }
   ]
 };
+const FP = n => 'assets/facility2/' + n + '.jpg';
 const FAC_PHOTOS = {
-  '대강당': ['assets/facility/hall_1.jpg', 'assets/facility/hall_2.jpg', 'assets/facility/hall_3.jpg', 'assets/facility/hall_4.jpg'],
-  '계단식 강의실': ['assets/facility/tier_1.jpg', 'assets/facility/tier_2.jpg'],
-  '중강의실': ['assets/facility/mid_1.jpg', 'assets/facility/mid_2.jpg', 'assets/facility/mid_3.jpg', 'assets/facility/mid_4.jpg'],
-  '소강의실': ['assets/facility/small_1.jpg', 'assets/facility/small_2.jpg', 'assets/facility/small_3.jpg', 'assets/facility/small_4.jpg'],
-  '분임토의실': ['assets/facility/group_1.jpg', 'assets/facility/group_2.jpg', 'assets/facility/group_3.jpg', 'assets/facility/group_4.jpg'],
-  '퍼포먼스룸': ['assets/facility/perf_1.jpg', 'assets/facility/perf_2.jpg', 'assets/facility/perf_3.jpg'],
-  '디지털 실습실': ['1497215842964-222b430dc094', '1593642632559-0c6d3fc62b89'],
-  '2인실': ['assets/facility/twin_1.jpg', 'assets/facility/twin_2.jpg', 'assets/facility/twin_3.jpg', 'assets/facility/twin_4.jpg'],
-  '1인실': ['assets/facility/single_1.jpg', 'assets/facility/single_2.jpg', 'assets/facility/single_3.jpg'],
-  '휴게실': ['assets/facility/rest_1.jpg', 'assets/facility/rest_2.jpg', 'assets/facility/rest_3.jpg', 'assets/facility/rest_4.jpg'],
-  '카페테리아': ['assets/facility/cafe_1.jpg', 'assets/facility/cafe_2.jpg', 'assets/facility/cafe_3.jpg', 'assets/facility/cafe_4.jpg'],
-  '비즈니스센터': ['assets/facility/biz_1.jpg', 'assets/facility/biz_2.jpg', 'assets/facility/biz_3.jpg', 'assets/facility/biz_4.jpg'],
-  '공유 사무실': ['assets/facility/share_1.jpg', 'assets/facility/share_2.jpg', 'assets/facility/share_3.jpg', 'assets/facility/share_4.jpg'],
-  '라운지': ['assets/facility/lounge_1.jpg', 'assets/facility/lounge_2.jpg', 'assets/facility/lounge_3.jpg'],
-  '피트니스센터': ['assets/facility/gym_1.jpg', 'assets/facility/gym_2.jpg', 'assets/facility/gym_3.jpg'],
-  '세탁실 · 매점': ['assets/facility/store_1.jpg', 'assets/facility/store_2.jpg', 'assets/facility/laundry_1.jpg', 'assets/facility/laundry_2.jpg'],
-  '주차장': ['1506521781263-d8422e82f27a', '1470224114660-3f6686c562eb']
+  '해무지개홀': [FP('hall_main_1'), FP('hall_main_2'), FP('hall_main_3'), [FP('hall_main_4'), '음향 · 영상 조정실']],
+  '아젤리아홀': [FP('hall_small_1'), FP('hall_small_2'), FP('hall_small_3')],
+  '강의장': [[FP('room1_1'), '1강의장'], [FP('room1_2'), '1강의장'], [FP('room2_1'), '2강의장'], [FP('room2_2'), '2강의장'], [FP('room3_1'), '3강의장'], [FP('room3_2'), '3강의장'], [FP('room4_1'), '4강의장'], [FP('room4_2'), '4강의장']],
+  '화상회의실': [FP('video_a'), FP('video_b'), FP('video_c')],
+  '분임 토의실': [FP('group_a'), FP('group_b')],
+  '2인실': [FP('twin'), [FP('bath_1'), '객실 욕실'], [FP('bath_2'), '객실 욕실']],
+  '4인실': [FP('quad'), [FP('bath_1'), '객실 욕실'], [FP('bath_2'), '객실 욕실']],
+  '숙소 휴게실': [FP('lounge_2')],
+  '한솥밥': [FP('dining_1')],
+  '카페': [FP('cafe')],
+  '소운동장': [FP('field_s_1'), FP('field_s_2'), FP('field_s_3')],
+  '가자마당': [FP('field_l_2')],
+  '함께터': [FP('plaza')],
+  '주차장': [FP('parking_1'), FP('parking_2')]
 };
-const FAC_STATS = [['교육 시설', '13', '실'], ['객실', '60', '실'], ['식당', '150', '석'], ['최대 수용', '200', '명']];
+const FAC_STATS = [['교육 · 회의 공간', '13', '개'], ['객실', '103', '실'], ['대강당', '400', '명'], ['운동장', '2', '개']];
 const STAY_ITEMS = '침대 · 업무용 책상 · Wi-Fi · 냉장고 · 욕실 어메니티';
 const FAC_TABS = [['edu', '교육 시설'], ['stay', '숙박 시설'], ['amenity', '체육 · 편의'], ['dining', '식당']];
 const FAC = {
@@ -916,10 +1444,27 @@ const FAC = {
 };
 const HOURS = [
   { k: '숙박', v: [['체크인', '16:00'], ['체크아웃', '09:00']] },
-  { k: '식당', v: [['조식', '07:00 – 08:30'], ['중식', '12:00 – 13:00'], ['석식', '18:00 – 19:00']] },
-  { k: '체력단련실', v: [['매일', '06:00 – 22:00']] }
+  { k: '식당', v: [['조식', '07:00 – 08:30'], ['중식', '12:00 – 13:00'], ['석식', '18:00 – 19:00']] }
 ];
-const RULES = ['연수원 전 구역은 금연이에요.', '외부인은 사전에 출입 신청을 해야 들어올 수 있어요.', '시설이나 비품을 훼손하면 변상해야 해요.', '23시 이후에는 객실과 복도에서 정숙해 주세요.'];
+const PROCESS = [
+  { t: '이용 문의', d: '희망 일정과 인원, 이용할 공간을 알려 주십시오.' },
+  { t: '견적 안내', d: '대관료 기준으로 견적서를 안내해 드립니다.' },
+  { t: '예약 확정', d: '식사 · 특식 메뉴와 공간 배치를 사전에 협의합니다.' },
+  { t: '이용 및 정산', d: '교육 진행 후 이용 내역에 따라 정산합니다.' }
+];
+const FEES = [
+  ['숙박', [['VIP 1인실', '2실', '100,000원 / 박'], ['2인실', '53실 · 인당', '50,000원 / 박'], ['4인실', '48실 · 인당', '30,000원 / 박']]],
+  ['식사', [['일반식', '', '12,000원'], ['특식', '메뉴에 따라 변경', '40,000원']]],
+  ['교육 · 회의 공간', [['해무지개홀 (대강당)', '400명', '4,000,000원'], ['아젤리아홀 (소강당)', '110명', '1,500,000원'], ['강의장', '4실 · 총 200명', '700,000원'], ['화상회의실 (신축)', '총 45명', '1,500,000원'], ['분임 토의실', '6실 · 총 98명', '200,000원']]],
+  ['운동장', [['소운동장', '50명 이하', '500,000원'], ['가자마당 (대운동장)', '100명 이하', '1,000,000원']]]
+];
+const FEE_NOTES = [
+  '2인실 · 4인실을 1인이 사용할 경우 1박 80,000원이 적용됩니다. 여분 숙소가 없어 배정된 경우에는 기존 인실 기준으로 적용합니다.',
+  '특식은 희망 메뉴를 사전에 전달하시면 메뉴에 맞춰 비용을 책정합니다.',
+  '운동장은 기준 인원 초과 시 1인당 10,000원이 추가됩니다.'
+];
+const DISCOUNTS = [['총금액 1,000만 원 이상', '지인 할인 10%'], ['총금액 1,000만 원 미만', '지인 할인 최대 5%']];
+const RULES = ['연수원 전 구역은 금연입니다.', '외부인은 사전 출입 신청 후 출입할 수 있습니다.', '시설 및 비품 훼손 시 변상 책임이 있습니다.', '23시 이후 객실과 복도에서는 정숙해 주시기 바랍니다.'];
 const MI = d => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='${d}'/></svg>`)}")`;
 const ROUTE_ICONS = {
   '자가용': 'M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z',
@@ -927,17 +1472,18 @@ const ROUTE_ICONS = {
   '셔틀버스': 'M17 5H3c-1.1 0-2 .89-2 2v9h2c0 1.65 1.34 3 3 3s3-1.35 3-3h5.5c0 1.65 1.34 3 3 3s3-1.35 3-3H23v-5l-6-6zM3 11V7h4v4H3zm3 6.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM13 11H9V7h4v4zm5 6.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM15 11V7h1l4 4h-5z'
 };
 const ROUTES = [
-  { k: '자가용', d: '경부고속도로 안성IC에서 공도 방면으로 약 10분이에요. 연수원 주차장을 이용할 수 있어요.' },
-  { k: '대중교통', d: '광역버스(강남역 4401 · 4402 등)로 공도시외버스터미널까지 온 뒤 택시로 약 10분이에요.' },
-  { k: '셔틀버스', d: '교육 시작일 아침 평택역 앞에서 08:00에 출발해요. 교육 신청 시 함께 신청해요.' }
+  { k: '자가용', d: '경부고속도로 안성IC에서 공도 방면 약 10분 소요. 연수원 주차장 이용 가능.' },
+  { k: '대중교통', d: '광역버스(강남역 4401 · 4402 등)로 공도시외버스터미널 하차 후 택시로 약 10분 소요.' },
+  { k: '셔틀버스', d: '교육 시작일 08:00 평택역 앞 출발. 교육 신청 시 함께 신청.' }
 ];
-const CONTACT = [{ k: '담당', v: '연수원 운영팀' }, { k: '전화', v: '031-000-0000' }, { k: '메일', v: 'academy@mico.example' }, { k: '운영 시간', v: '평일 09:00 – 18:00' }];
+const CONTACT = [{ k: '대관 문의', v: '연수원 조범기 PB' }, { k: '메일', v: 'beomgi.jo@mico.kr' }, { k: '주소', v: '경기도 안성시 공도읍 하마정길 45 미코 상상이상 연수원' }, { k: '홈페이지', v: 'sangsang-isang.lovable.app', href: 'https://sangsang-isang.lovable.app/' }];
 const stat = list => list.map(([k, v, u], i) => ({ k, v, u, line: i ? '1px solid #EEF0F3' : '0' }));
 
 class Component extends DCLogic {
   state = { tab: 'way', hist: 'history', fac: 'edu', more: false };
   isV2() { return true; }
-  tabs() { return this.isV2() ? TABS_NEW : TABS_OLD; }
+  guideExtra() { return String(this.props.guideExtra ?? '숨김').startsWith('표시'); }
+  tabs() { if (!this.isV2()) return TABS_OLD; if (this.guideExtra()) return TABS_NEW; const hide = ['sec-hours', 'sec-rules']; return TABS_NEW.map(t => ({ ...t, subs: t.subs.filter(([, id]) => !hide.includes(id)) })); }
   secTab() { return Object.fromEntries(this.tabs().flatMap(t => t.subs.map(([, id]) => [id, t.id]))); }
   quadRef = React.createRef();
   mapRef = el => {
@@ -951,8 +1497,8 @@ class Component extends DCLogic {
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 13, maxZoom: 16, attribution: 'Tiles &copy; Esri' }).addTo(map);
       const pin = L.divIcon({ className: '', iconSize: [28, 38], iconAnchor: [14, 38], popupAnchor: [0, -36],
         html: '<svg width="28" height="38" viewBox="0 0 28 38" aria-hidden="true"><path d="M14 0C6.3 0 0 6.2 0 13.9 0 24.3 14 38 14 38s14-13.7 14-24.1C28 6.2 21.7 0 14 0z" fill="#1C59FE"/><circle cx="14" cy="14" r="5.5" fill="#fff"/></svg>' });
-      L.marker(pos, { icon: pin, title: '미코스쿨상상이상', alt: '미코스쿨상상이상 위치' }).addTo(map)
-        .bindPopup('<b style="font-size:14px">미코스쿨상상이상</b><br>경기도 안성시 공도읍 하마정길 45').openPopup();
+      L.marker(pos, { icon: pin, title: '미코 상상이상 연수원', alt: '미코 상상이상 연수원 위치' }).addTo(map)
+        .bindPopup('<b style="font-size:14px">미코 상상이상 연수원</b><br>경기도 안성시 공도읍 하마정길 45').openPopup();
       map.on('click focus', () => map.scrollWheelZoom.enable());
       map.on('mouseout blur', () => map.scrollWheelZoom.disable());
       this.map = map;
@@ -963,26 +1509,29 @@ class Component extends DCLogic {
   watchReveal() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ease = 'cubic-bezier(.2,.7,.2,1)';
-    if (!this.io) this.io = new IntersectionObserver(es => es.forEach(e => {
+    // 지연은 화면에 함께 들어온 순서로 계산 (목록 안 위치로 계산하면 긴 연혁 목록 아래쪽이 늘 늦게 나타남)
+    if (!this.io) this.io = new IntersectionObserver(es => { let k = 0; es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target; this.io.unobserve(el);
+      const d = (el.__base || 0) + Math.min(k++, el.__li ? 8 : 5) * (el.__li ? 0.1 : 0.15);
+      el.style.transition = `opacity 1s ${ease} ${d}s, transform 1s ${ease} ${d}s`;
       el.style.opacity = el.__o; el.style.transform = el.__tf;
       setTimeout(() => { el.style.transition = el.__t; }, 2600);
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
     const inSticky = (el, root) => { for (let n = el; n && n !== root.parentNode; n = n.parentElement) if (getComputedStyle(n).position === 'sticky') return true; return false; };
     document.querySelectorAll('section[id^="sec-"], [data-screen-label="시설 안내"]').forEach(sec => {
       [...sec.children, ...sec.querySelectorAll('li')].forEach(el => {
         if (el.__rv) return; el.__rv = true;
         if (inSticky(el, sec)) return;
         const li = el.tagName === 'LI';
-        const idx = Math.min([...el.parentNode.children].indexOf(el), li ? 8 : 5);
-        const d = (this.revealBase || 0) + idx * (li ? 0.1 : 0.15);
+        // 목록 안의 목록(연혁 연도 안 항목 등)은 바깥 줄과 함께 나타나게 따로 움직이지 않음
+        if (li && el.parentElement.closest('li') && sec.contains(el.parentElement.closest('li'))) return;
+        el.__li = li; el.__base = this.revealBase || 0;
         el.__o = el.style.opacity; el.__tf = el.style.transform; el.__t = el.style.transition;
         el.style.transition = 'none';
         el.style.opacity = '0';
         el.style.transform = (li ? 'translateY(32px) ' : 'translateY(48px) ') + (el.__tf || '');
         el.getBoundingClientRect();
-        el.style.transition = `opacity 1s ${ease} ${d}s, transform 1s ${ease} ${d}s`;
         setTimeout(() => this.io.observe(el), 60);
       });
     });
@@ -1017,40 +1566,55 @@ class Component extends DCLogic {
     });
     if (tab !== this.state.tab) this.setState({ tab }, scroll); else scroll();
   }
+  deckVals() {
+    const s = this.state, out = {};
+    Object.entries(FIELD_PHOTOS).forEach(([key, list]) => {
+      const n = list.length, order = (s.deck && s.deck[key]) || list.map((_, i) => i), wideMode = !String(this.props.introLayout ?? '와이드').startsWith('좌우'), open = wideMode || s.deckOpen === key;
+      const toTop = idx => { if (order[0] === idx) return; this.setState({ deck: { ...(this.state.deck || {}), [key]: [idx, ...order.filter(x => x !== idx)] } }); };
+      out[key] = {
+        enter: () => this.setState({ deckOpen: key }),
+        leave: () => this.setState({ deckOpen: '', deckOver: '' }),
+        prev: () => toTop(order[n - 1]), next: () => toTop(order[1]),
+        top: list[order[0]][0], no: order[0] + 1, total: n,
+        cards: list.map(([label, file], idx) => {
+          const i = order.indexOf(idx), f = n > 1 ? 0.5 - i / (n - 1) : 0, over = open && s.deckOver === key + ':' + idx;
+          const wide = !String(this.props.introLayout ?? '와이드').startsWith('좌우'), x = open ? f * 2 * (wide ? 290 : 70) : -i * 14, y = open ? Math.pow(2 * f, 2) * (wide ? 20 : 18) - (over ? 18 : 0) - 4 : -i * 10, r = open ? f * 2 * (wide ? 3 : 6) : (i % 2 ? -1 : 1) * i * 2.5;
+          return { label, bg: `url(assets/program/${file}.jpg)`, z: over ? 20 : n - i, cur: i === 0 ? 'true' : 'false',
+            tf: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${r}deg)`,
+            shadow: i === 0 || over ? '0 18px 40px rgba(0,32,96,0.22)' : '0 6px 18px rgba(0,32,96,0.12)',
+            aria: i === 0 ? `${label} (맨 위 사진)` : `${label} 사진을 맨 위로`, pick: () => toTop(idx),
+            enter: () => this.setState({ deckOver: key + ':' + idx }), leave: () => { if (this.state.deckOver === key + ':' + idx) this.setState({ deckOver: '' }); } };
+        })
+      };
+    });
+    return out;
+  }
   facVals() {
     const s = this.state, cat = FAC_CATS.find(c => c[0] === s.facCat) || FAC_CATS[0];
     const items = FAC2[cat[0]], idx = Math.min(s.facIdx || 0, items.length - 1), it = items[idx];
-    const PH = FAC_PHOTOS[it.name] || [];
+    const PHX = (FAC_PHOTOS[it.name] || []).map(x => Array.isArray(x) ? { src: x[0], cap: x[1] } : { src: x, cap: '' }), PH = PHX.map(x => x.src);
     const P = Math.max(PH.length, 1), ph = Math.min(s.photo || 0, P - 1), dash = '–';
-    const UB = (id, w) => id.startsWith('assets/') ? `url(${id})` : `url(https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80)`;
-    const area = a => a ? a + '㎡' : dash;
+    const UB = id => id.startsWith('assets/') ? `url(${id})` : `url(assets/course/${id}.jpg)`;
     const go = n => this.setState({ photo: (n + P) % P });
-    const cell = (v, align, w, ink) => ({ v: v || dash, align: align || 'left', w: w || 400, ink: v ? (ink || '#2A2A2A') : '#8A919C' });
-    const mark = v => cell(v ? '●' : '', 'center', 400, '#1A47D1');
-    const heads = {
-      edu: [['시설', 'left'], ['면적', 'right'], ['수용 인원', 'right'], ['공간 갯수', 'right'], ['프로젝터', 'center'], ['스크린', 'center'], ['마이크', 'center'], ['녹화', 'center']],
-      stay: [['시설', 'left'], ['면적', 'right'], ['수용 인원', 'right'], ['공간 갯수', 'right'], ['비품', 'left']],
-      amen: [['시설', 'left'], ['면적', 'right'], ['수용 인원', 'right'], ['운영 시간', 'left']]
-    };
-    const rowOf = f => cat[0] === 'edu'
-      ? [cell(f.name, 'left', 600), cell(f.area && area(f.area), 'right'), cell(f.cap, 'right'), cell(f.qty, 'right'), mark(f.proj), cell(f.screen, 'center'), mark(f.mic), mark(f.rec)]
-      : cat[0] === 'stay'
-      ? [cell(f.name, 'left', 600), cell(f.area && area(f.area), 'right'), cell(f.cap, 'right'), cell(f.qty, 'right'), cell(f.list.join(' · '))]
-      : [cell(f.name, 'left', 600), cell(f.area && area(f.area), 'right'), cell(f.cap, 'right'), cell(f.hours)];
+    const cell = (v, align, w) => ({ v: v || dash, align: align || 'left', w: w || 400, ink: v ? '#2A2A2A' : '#8A919C' });
+    const feeKey = cat[0] === 'stay' ? '숙박 요금' : '이용 요금';
+    const heads = [['시설', 'left'], ['수용 인원', 'right'], ['공간 수', 'right'], ['특징', 'left'], [feeKey + ' (VAT 별도)', 'right']];
+    const rowOf = f => [cell(f.name, 'left', 600), cell(f.cap, 'right'), cell(f.qty, 'right'), cell(f.type), cell(f.fee, 'right', 600)];
     const all = [];
     FAC_CATS.forEach(([k, label]) => FAC2[k].forEach((f, i, arr) => all.push({ first: i === 0, span: arr.length, group: label, name: f.name,
-      area: area(f.area), areaInk: f.area ? '#2A2A2A' : '#8A919C', qty: f.qty, cap: f.cap || dash, capInk: f.cap ? '#2A2A2A' : '#8A919C',
+      qty: f.qty, cap: f.cap || dash, capInk: f.cap ? '#2A2A2A' : '#8A919C',
       line: i === arr.length - 1 ? '1px solid #D5DAE1' : '1px solid #EEF0F3' })));
     return {
       facCatLabel: cat[1],
       facCats: FAC_CATS.map(([k, label]) => ({ label, on: k === cat[0], pick: () => this.setState({ facCat: k, facIdx: 0, photo: 0 }) })),
       facItems: items.map((f, i) => ({ name: f.name, on: i === idx, off: i !== idx, pick: () => this.setState({ facIdx: i, photo: 0 }) })),
-      fi: { name: it.name, listLabel: cat[2], list: it.list,
-        specs: [['위치', it.floor], ['면적', it.area ? area(it.area) : ''], ['수용 인원', it.cap], ['공간 갯수', it.qty]].map(([k, v]) => ({ k, v: v || dash })) },
+      fi: { name: it.name, sub: it.sub || cat[1], desc: it.desc, listLabel: it.listLabel || cat[2], list: it.list,
+        specs: [['수용 인원', it.cap], ['공간 수', it.qty], ['특징', it.type], [feeKey, it.fee]].map(([k, v]) => ({ k, v: v || dash })) },
       photoNo: ph + 1, photoTotal: P, photoPrev: () => go(ph - 1), photoNext: () => go(ph + 1),
-      photoMulti: PH.length > 1, photoBg: PH[ph] ? UB(PH[ph], 1200) : 'none', photoAlt: `${it.name} 사진 ${ph + 1}`,
-      thumbs: PH.map((id, i) => ({ label: `사진 ${i + 1}`, bg: UB(id, 320), pressed: i === ph ? 'true' : 'false', ring: i === ph ? '#002060' : 'transparent', op: i === ph ? 1 : 0.7, pick: () => go(i) })),
-      cmpHead: heads[cat[0]].map(([label, align]) => ({ label, align })),
+      hasPhoto: PH.length > 0, noPhoto: PH.length === 0, photoCap: PHX[ph] ? PHX[ph].cap : '', hasCap: !!(PHX[ph] && PHX[ph].cap),
+      photoMulti: PH.length > 1, photoBg: PH[ph] ? UB(PH[ph]) : 'none', photoAlt: PH.length ? `${PHX[ph].cap || it.name} 사진 ${ph + 1}` : `${it.name} 사진 준비 중`,
+      thumbs: PH.map((id, i) => ({ label: `${PHX[i].cap ? PHX[i].cap + ' ' : ''}사진 ${i + 1}`, bg: UB(id), pressed: i === ph ? 'true' : 'false', ring: i === ph ? '#002060' : 'transparent', op: i === ph ? 1 : 0.7, pick: () => go(i) })),
+      cmpHead: heads.map(([label, align]) => ({ label, align })),
       cmpRows: items.map((f, i) => ({ bg: i === idx ? '#F4F7FF' : '#FFFFFF', cells: rowOf(f) })),
       allRows: all
     };
@@ -1072,16 +1636,19 @@ class Component extends DCLogic {
       tabItems: TABS.map(t => ({ label: t.label, on: t.id === T.id, off: t.id !== T.id, hasSubs: t.subs.length > 0,
         pick: () => { history.replaceState(null, '', '#' + t.id); this.setState({ tab: t.id }); window.scrollTo(0, 0); },
         subs: t.subs.map(([label, id]) => ({ label, go: () => this.goSec(id) })) })),
-      isWay: T.id === 'way', isGreeting: T.id === 'greeting', isFacility: T.id === 'facility', isGuide: T.id === 'guide', isMap: T.id === 'map',
+      isWay: T.id === 'way', isGreeting: T.id === 'greeting', isFacility: T.id === 'facility', isProgram: T.id === 'program', isGuide: T.id === 'guide', isMap: T.id === 'map',
       ways: WAYS.map(w => ({ ...w, iconBg: `url(${w.icon})` })).map(w => w.navy
         ? { ...w, bg: '#002060', border: '#002060', ink: '#FFFFFF', sub: '#B9CCFF' }
         : { ...w, bg: '#FFFFFF', border: '#E3E7ED', ink: '#2A2A2A', sub: '#1C59FE' }),
       wayQuad: WAYS.map((w, i) => { const right = i % 2 === 1, gray = i === 1 || i === 2;
-        return { ...w, value: w.navy ? '즐겁게 / 치열하게 / 깨끗하게 / 빠르게' : w.value, iconBg: `url(${w.icon})`, bg: gray ? '#EEF0F3' : '#FFFFFF',
+        return { ...w, value: w.navy ? '즐겁게 / 치열하게 / 깨끗하게 / 빠르게' : w.value, iconBg: String(this.props.talentArt ?? '자체').startsWith('기존') ? `url(${w.icon})` : `url(assets/way/sharp_${['strategy', 'vision', 'identity', 'spirit'][i]}.svg)`, bg: gray ? '#EEF0F3' : '#FFFFFF',
           align: right ? 'flex-end' : 'flex-start', ta: right ? 'right' : 'left', dir: right ? 'row-reverse' : 'row',
           padL: right && wide ? '172px' : '44px', padR: !right && wide ? '172px' : '44px' }; }),
       quadRef: this.quadRef, mapRef: this.mapRef, quadWide: wide,
       way3: WAYS.slice(0, 3).map((w, i) => ({ ...w, no: '0' + (i + 1), iconBg: `url(${w.icon})`, enUp: w.en.toUpperCase() })), spirits: ['즐겁게', '치열하게', '깨끗하게', '빠르게'],
+      wayNew: !String(this.props.wayLayout ?? '새').startsWith('기존'), wayOld: String(this.props.wayLayout ?? '새').startsWith('기존'),
+      wayRows: [2, 1, 0].map((j, i) => { const w = WAYS[j], hl = ['Value Creation', 'Top 10', 'Global Engineering Company'][j], at = w.value.indexOf(hl); return { ...w, no: '0' + (i + 1), enUp: w.en.toUpperCase(), pre: at < 0 ? w.value : w.value.slice(0, at), hl: at < 0 ? '' : hl, post: at < 0 ? '' : w.value.slice(at + hl.length) }; }),
+      spiritCells: ['즐겁게', '치열하게', '깨끗하게', '빠르게'].map((label, i) => ({ label, no: '0' + (i + 1) })),
       histTabs: [['history', '연혁'], ['award', '수상기록']].map(([id, label]) => ({ label, on: s.hist === id, off: s.hist !== id, pick: () => this.setState({ hist: id, era: null, more: false }) })),
       eras: eras.map(e => ({ label: eraLabels[e], on: e === era, pick: () => this.setState({ era: e }) })),
       timeline: rows.map(([year, items], i) => ({ year, items, dot: i === 0 ? '#1C59FE' : '#002060', yInk: i === 0 ? '#1C59FE' : '#002060', left: i % 2 === 0, right: i % 2 === 1 })),
@@ -1094,8 +1661,10 @@ class Component extends DCLogic {
       })(),
       moreLabel: s.more ? '접기' : s.hist === 'award' ? '이전 수상 기록 더보기' : '이전 연혁 더보기', moreIcon: s.more ? 'chevron-up' : 'chevron-down',
       toggleMore: () => this.setState(st => ({ more: !st.more })),
-      talents: TALENTS.map((t, i) => ({ ...t, desc: v2 ? t.desc2 : t.desc, slotId: 'talent-' + (i + 1), illustBg: 'url(assets/talent/' + ['communication', 'focus', 'sharing', 'leadership'][i] + '.svg)', alt: `${t.k1} ${t.k2} 사진` })),
-      hrDirs: HR_DIRS.map((d, i) => ({ ...d, iconBg: `url(assets/talent/${['dir_growth', 'dir_global'][i]}.png)` })), hrRules: HR_RULES.map((r, i, a) => { const w = r.title.split(' '); return { ...r, num: r.step.replace('STEP ', ''), kw: w.pop(), lead: w.join(' '), rise: ['56px', '28px', '0'][i] || '0', icon: ['flag', 'award', 'trend-up'][i] || 'check', notLast: i < a.length - 1 }; }),
+      talentIcon: !String(this.props.talentArt ?? '자체').startsWith('기존'),
+      talentIllust: String(this.props.talentArt ?? '자체').startsWith('기존'),
+      talents: TALENTS.map((t, i) => ({ ...t, desc: v2 ? t.desc2 : t.desc, slotId: 'talent-' + (i + 1), iconBg: 'url(assets/talent/sharp_' + ['communication', 'focus', 'sharing', 'leadership'][i] + '.svg)', illustBg: 'url(assets/talent/' + ['communication', 'focus', 'sharing', 'leadership'][i] + '.svg)', alt: `${t.k1} ${t.k2} 사진` })),
+      talentCards: TALENTS.map((t, i) => ({ ...t, icon: 'url(assets/talent/solid/' + ['communication', 'focus', 'sharing', 'leadership'][i] + '.svg)', en: ['COMMUNICATION', 'IMMERSION', 'SHARING', 'LEADERSHIP'][i], shape: 'url(assets/talent/shape/' + ['communication', 'focus', 'sharing', 'leadership'][i] + '.svg)', photo: 'assets/talent/photo/' + ['1758691737278-3af15b37af48', '1758876017801-f5a892ee460a', '1758599668508-d8ec9eca1be3', '1758691736545-5c33b6255dca'][i] + '.jpg', pos: ['30% 40%', '45% 30%', '55% 60%', '35% 30%'][i], photoAlt: ['마주 앉아 대화하는 두 동료', '노트북으로 업무에 집중하는 직원', '숲에서 쓰레기를 줍는 봉사자들', '팀원들 앞에서 발표하는 직원'][i] })), ruleCards: HR_RULES.map((r, i) => { const w = r.title.split(' '); return { ...r, kw: w.pop(), lead: w.join(' '), h: ['320px', '372px', '424px'][i], word: ['TASK', 'REWARD', 'POSITION'][i], wm: ['rgba(28,89,254,0.10)', 'rgba(0,32,96,0.12)', 'rgba(255,255,255,0.08)'][i], bg: ['#E3EBFF', '#B9CCFF', '#002060'][i], ink: ['#1C59FE', '#002060', '#FFFFFF'][i], sub: ['#3D4654', '#26324A', '#DCE6FF'][i] }; }), hrDirs: HR_DIRS.map((d, i) => ({ ...d, iconBg: `url(assets/talent/${['dir_growth', 'dir_global'][i]}.png)` })), hrRules: HR_RULES.map((r, i, a) => { const w = r.title.split(' '); return { ...r, num: r.step.replace('STEP ', ''), kw: w.pop(), lead: w.join(' '), rise: ['56px', '28px', '0'][i] || '0', icon: ['flag', 'award', 'trend-up'][i] || 'check', notLast: i < a.length - 1 }; }),
       ...(() => { const on = !String(this.props.photoTone ?? '보정').startsWith('원본');
         return { toneMain: on ? 'saturate(0.85) contrast(0.95)' : 'none', toneTerrace: on ? 'contrast(1.1) saturate(1.1) brightness(1.03)' : 'none' }; })(),
       dirA: false, dirB: true, dirC: false,
@@ -1109,8 +1678,16 @@ class Component extends DCLogic {
       facTabs: FAC_TABS.map(([id, label]) => ({ label, on: s.fac === id, off: s.fac !== id, pick: () => this.setState({ fac: id }) })),
       facCards: (FAC[s.fac] || FAC.edu).map(c => ({ ...c, bgImg: U(c.img), alt: c.name + ' 사진', rows: c.rows.map(([k, v]) => ({ k, v })) })),
       hours: HOURS.map(h => ({ k: h.k, v: h.v.map(([k, t]) => ({ k, t })) })),
+      process: PROCESS.map((p, i, a) => ({ ...p, ...(() => { const m = String(this.props.stepNum ?? '두 자리 얇게'); return m.startsWith('기존') ? { num: String(i + 1).padStart(2, '0'), numSize: '17px', numWeight: 800, numLs: '0.02em' } : m.startsWith('두 자리') ? { num: String(i + 1).padStart(2, '0'), numSize: '18px', numWeight: 500, numLs: '-0.01em' } : { num: String(i + 1), numSize: '22px', numWeight: 600, numLs: '0' }; })(), step: 'STEP ' + String(i + 1).padStart(2, '0'), notLast: i < a.length - 1, dot: ['#1C59FE', '#1546C8', '#0E3593', '#002060'][i] || '#002060' })),
+      feeRows: FEES.flatMap(([g, rows]) => rows.map(([name, basis, fee], i) => ({ first: i === 0, span: rows.length, group: g, name, basis: basis || '–', basisInk: basis ? '#4A5260' : '#8A919C', fee, line: i === rows.length - 1 ? '1px solid #D5DAE1' : '1px solid #EEF0F3' }))),
+      ...(() => { const sel = s.progSel || 'ai'; return { pAi: sel === 'ai', pLead: sel === 'lead', pWomen: sel === 'women', pNew: sel === 'new', pJob: sel === 'job',
+        progSegs: [['ai', 'AI 역량강화'], ['lead', '팀장 리더십'], ['women', '여성 리더십'], ['new', '신규입사자 입문교육'], ['job', '직무 교육, CoP']].map(([id, label], i) => { const on = id === sel; return { label, on, off: !on, pick: () => this.setState({ progSel: id }) }; }) }; })(),
+      jobSegs: [['hr', 'HR 직무교육'], ['ceramic', '세라믹 직무교육'], ['cop', 'CoP']].map(([id, label]) => ({ label, on: (s.jobSel || 'hr') === id, pick: () => this.setState({ jobSel: id }) })),
+      pd: (() => { const sel = s.progSel || 'ai', key = sel === 'job' ? (s.jobSel || 'hr') : sel, d = PROG_DETAIL[key] || PROG_DETAIL.ai; return { timeLabel: d.timeLabel || '시간', meta: d.meta.map(([k, v]) => ({ k, v })), goals: d.goals.map((t, i) => ({ t, n: i + 1 })), effect: d.effect, cur: d.cur.map(([k, t, h], i, a) => ({ k, t, h, line: i === a.length - 1 ? '0' : '1px solid #EEF0F3' })) }; })(),
+      dk: this.deckVals(), introWide: !String(this.props.introLayout ?? '와이드').startsWith('좌우'), introSplit: String(this.props.introLayout ?? '와이드').startsWith('좌우'),
+      showGuideExtra: this.guideExtra(), feeNotes: FEE_NOTES, discounts: DISCOUNTS.map(([k, v]) => ({ k, v })),
       rules: RULES.map((t, i) => ({ t, n: i + 1, line: i ? '1px solid #EEF0F3' : '0' })),
-      routes: ROUTES.map(r => ({ ...r, mask: MI(ROUTE_ICONS[r.k] || '') })), contact: CONTACT
+      routes: ROUTES.map(r => ({ ...r, mask: MI(ROUTE_ICONS[r.k] || '') })), contact: CONTACT.map(c => ({ ...c, isLink: !!c.href, isText: !c.href }))
     };
   }
 }
