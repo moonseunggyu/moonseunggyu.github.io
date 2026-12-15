@@ -534,11 +534,13 @@ a:hover { color: #1438A6; }
                 <sc-for list="{{ bgTypes }}" as="t" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:12px;height:12px;border-radius:3px;background:{{ t.color }}"></span>{{ t.name }}</span></sc-for>
               </span>
             </div>
-            <div role="group" aria-label="배지 종류로 보기" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px">
+            <div role="tablist" aria-label="배지 종류로 보기" ref="{{ bgTabsRef }}" style="position:relative;display:flex;flex-wrap:wrap;column-gap:32px;border-bottom:1px solid #E3E7ED;margin-bottom:24px">
               <sc-for list="{{ bgChips }}" as="c" hint-placeholder-count="7">
-                <x-import component-from-global-scope="Sangsang.Tag" selected="{{ c.on }}" onClick="{{ c.pick }}" hint-size="96px,40px">{{ c.label }}</x-import>
+                <button type="button" role="tab" aria-selected="{{ c.pressed }}" onClick="{{ c.pick }}" style="height:56px;padding:0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:transparent;font:inherit;font-size:18px;font-weight:{{ c.weight }};color:{{ c.color }};white-space:nowrap;cursor:pointer;transition:color .3s ease" style-hover="color:#2A2A2A">{{ c.label }}</button>
               </sc-for>
+              <span aria-hidden="true" data-ink="" style="position:absolute;left:0;top:0;width:0;height:2px;background:#2A2A2A;pointer-events:none"></span>
             </div>
+            <div ref="{{ bgStageRef }}">
             <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
               <sc-for list="{{ bgCards }}" as="k" hint-placeholder-count="8">
                 <li style="display:flex">
@@ -555,6 +557,7 @@ a:hover { color: #1438A6; }
             <sc-if value="{{ bgMulti }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;justify-content:center;padding-top:28px"><x-import component-from-global-scope="Sangsang.Pagination" page="{{ bgPageNo }}" total="{{ bgPageTotal }}" onChange="{{ bgOnPage }}" hint-size="240px,40px"></x-import></div>
             </sc-if>
+            </div>
           </section>
         </div>
       </sc-if>
@@ -1114,6 +1117,8 @@ const extSub = e => e.kind === 'lang' ? [e.f.grade && '등급 ' + e.f.grade, e.f
 const LANG_OPTS = ['TOEIC', 'TOEIC Speaking', 'TOEFL iBT', 'IELTS', 'OPIc 영어', 'OPIc 일본어', 'OPIc 중국어', 'JLPT', 'JPT', 'HSK', 'TSC', 'FLEX 베트남어'];
 const CERT_OPTS = ['산업안전기사', '산업안전산업기사', '품질경영기사', '전기기사', '반도체설계기사', '정보처리기사', '위험물산업기사', '화공기사', '일반기계기사', '가스기사', '6시그마 BB', '6시그마 GB'];
 
+// 배지 종류 탭 전환: 밑줄 이동과 목록 밀기가 같은 속도·곡선으로 움직임
+const BG_SWIPE_MS = 560, BG_SWIPE_EASE = 'cubic-bezier(.65,0,.35,1)';
 class Component extends DCLogic {
   state = { tab: 'classroom', filter: null, applies: APPLIES, certTab: 'cert', certId: null, exts: EXTS, extView: 'list', extId: null, form: null, tried: false };
   goExt(view, extra) { this.setState({ extView: view, ...extra }); window.scrollTo(0, 0); }
@@ -1138,6 +1143,74 @@ class Component extends DCLogic {
     });
     this.goExt('list', { form: null });
     this.showToast(status === 'pending' ? '승인 요청이 완료되었습니다' : '임시 저장되었습니다');
+  }
+  // 배지 종류 탭: 밑줄이 선택한 탭으로 미끄러지고, 아래 목록은 화면 넘기듯 통째로 밀려 바뀜
+  // (오른쪽 탭으로 가면 지금 목록이 왼쪽으로 밀려 나가고 새 목록이 오른쪽에서 들어옴)
+  bgTabsRef = el => {
+    if (this.bgRo) { this.bgRo.disconnect(); this.bgRo = null; }
+    this.bgTabs = el; this.bgInkOn = null;
+    if (!el) return;
+    this.bgRo = new ResizeObserver(() => this.placeBgInk(false));
+    this.bgRo.observe(el);
+    this.placeBgInk(false);
+    if (document.fonts) document.fonts.ready.then(() => { if (this.bgTabs === el) this.placeBgInk(false); });
+  };
+  bgStageRef = el => { this.bgStage = el; };
+  placeBgInk(animate) {
+    const box = this.bgTabs, ink = box && box.querySelector('[data-ink]'), on = box && box.querySelector('[aria-selected="true"]');
+    if (!ink || !on) return;
+    const still = !animate || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ink.style.transition = still ? 'none' : `transform ${BG_SWIPE_MS}ms ${BG_SWIPE_EASE}, width ${BG_SWIPE_MS}ms ${BG_SWIPE_EASE}`;
+    ink.style.width = on.offsetWidth + 'px';
+    ink.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop + on.offsetHeight - 2}px)`;
+    this.bgInkOn = on;
+  }
+  componentDidUpdate() {
+    if (this.bgTabs) {
+      const on = this.bgTabs.querySelector('[aria-selected="true"]');
+      if (on !== this.bgInkOn) this.placeBgInk(this.bgInkOn != null);
+    }
+    this.runBgSwipe();
+  }
+  // 탭을 누르는 순간 지금 목록을 복사해 두고, 새 목록이 그려지면 둘을 나란히 붙여 함께 밀어냄
+  snapBgStage(dir) {
+    this.endBgSwipe();
+    const st = this.bgStage;
+    if (!st || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.bgSwipe = { dir, node: st.cloneNode(true), h: st.offsetHeight };
+  }
+  runBgSwipe() {
+    const sw = this.bgSwipe, st = this.bgStage;
+    this.bgSwipe = null;
+    if (!sw || !st) return;
+    const box = st.parentElement;
+    box.style.position = 'relative';
+    box.style.overflow = 'hidden'; // 흰 박스 밖으로 나간 부분은 보이지 않게
+    st.style.overflow = 'hidden';
+    const D = box.offsetWidth, h = st.offsetHeight, out = sw.node;
+    out.setAttribute('aria-hidden', 'true');
+    out.inert = true;
+    Object.assign(out.style, { position: 'absolute', left: st.offsetLeft + 'px', top: st.offsetTop + 'px', width: st.offsetWidth + 'px', pointerEvents: 'none' });
+    box.appendChild(out);
+    const opt = { duration: BG_SWIPE_MS, easing: BG_SWIPE_EASE };
+    const anims = [
+      out.animate([{ transform: 'none' }, { transform: `translateX(${-sw.dir * D}px)` }], opt),
+      // 목록 길이가 달라도 박스 높이가 툭 바뀌지 않게 높이도 함께 바꿈
+      st.animate([{ transform: `translateX(${sw.dir * D}px)`, height: sw.h + 'px' }, { transform: 'none', height: h + 'px' }], opt)
+    ];
+    // 끝나면 정리. 끝 신호가 늦게 오는 경우(백그라운드 탭 등)를 위해 시간으로도 한 번 더 정리
+    const timer = setTimeout(() => this.endBgSwipe(), BG_SWIPE_MS + 200);
+    this.bgAnim = { box, st, out, anims, timer };
+    anims[1].onfinish = () => this.endBgSwipe();
+  }
+  endBgSwipe() {
+    const a = this.bgAnim;
+    if (!a) return;
+    this.bgAnim = null;
+    clearTimeout(a.timer);
+    a.anims.forEach(x => x.cancel());
+    a.out.remove();
+    a.box.style.position = a.box.style.overflow = a.st.style.overflow = '';
   }
   certBox = el => {
     if (this.ro) { this.ro.disconnect(); this.ro = null; }
@@ -1236,7 +1309,7 @@ class Component extends DCLogic {
     this.onKey = e => { if (e.key === 'Escape') this.setState({ confirmId: null, certId: null, delOpen: false, noteId: null, delNoteIds: null, pwOpen: false, reasonId: null }); };
     window.addEventListener('keydown', this.onKey);
   }
-  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); window.removeEventListener('keydown', this.onKey); clearTimeout(this.t); if (this.ro) this.ro.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); window.removeEventListener('keydown', this.onKey); clearTimeout(this.t); if (this.ro) this.ro.disconnect(); if (this.bgRo) this.bgRo.disconnect(); this.endBgSwipe(); }
   doCancel() {
     const id = this.state.confirmId;
     this.setState(s => ({ applies: s.applies.filter(x => x.id !== id), confirmId: null }));
@@ -1256,7 +1329,12 @@ class Component extends DCLogic {
       bgNoneCount: notOwned.length,
       bgNone: notOwned.map(b => ({ name: b.name, bg: bgImg(b, { lock: true, compact: true }), aria: lbl(b, 0, 0), open: open(b.id) })),
       bgTypes: BG_TYPES,
-      bgChips: [{ id: '', label: '전체' }, ...owned.map(b => ({ id: String(b.id), label: b.name }))].map(c => ({ label: c.label, on: filter === c.id, pick: () => this.setState({ bgFilter: c.id, bgPage: 1 }) })),
+      bgChips: [{ id: '', label: '전체' }, ...owned.map(b => ({ id: String(b.id), label: b.name }))].map((c, i, all) => { const on = filter === c.id; return { label: c.label, on, pressed: on ? 'true' : 'false', weight: on ? 700 : 500, color: on ? '#2A2A2A' : '#666E7A', pick: () => {
+        if (on) return;
+        this.snapBgStage(i > all.findIndex(x => x.id === filter) ? 1 : -1);
+        this.setState({ bgFilter: c.id, bgPage: 1 });
+      } }; }),
+      bgTabsRef: this.bgTabsRef, bgStageRef: this.bgStageRef,
       bgCards: list.slice((page - 1) * per, page * per).map(s => { const b = BG_BADGES[s.badge], t = BG_TYPES[s.type]; return { name: s.name, badge: b.name, type: t.key, date: s.date, bg: bgImg(b, { face: t.color, compact: true }), aria: `${s.name}, ${b.name} 배지, ${t.name}, ${s.date} 획득`, open: open(b.id) }; }),
       bgMulti: pages > 1, bgPageNo: page, bgPageTotal: pages, bgOnPage: p => this.setState({ bgPage: p }),
       bgOpen: st.bgDetail != null, bgClose: () => this.setState({ bgDetail: null })

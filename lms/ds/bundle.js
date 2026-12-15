@@ -28,6 +28,7 @@
     'chevron-right': [['path', { d: 'M9 6l6 6-6 6' }]],
     'chevron-left': [['path', { d: 'M15 6l-6 6 6 6' }]],
     'chevron-down': [['path', { d: 'M6 9l6 6 6-6' }]],
+    'chevron-up': [['path', { d: 'M6 15l6-6 6 6' }]],
     check: [['path', { d: 'M5 12.5l4.5 4.5L19 7.5' }]],
     x: [['path', { d: 'M6 6l12 12M18 6L6 18' }]],
     upload: [['path', { d: 'M12 15V4M7.5 8.5L12 4l4.5 4.5' }], ['path', { d: 'M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4' }]],
