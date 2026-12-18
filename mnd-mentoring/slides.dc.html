@@ -215,7 +215,7 @@ class Component extends DCLogic {
       { name: "신O윤", title: "정답을 훔치던 아이에게 틀릴 용기를 가르치다", board: "Reader", done: true },
       { name: "여O후", title: "서로를 바꾼 화면 속 만남", board: "Reader", done: true },
       { name: "방O선", title: "학생들과 함께 걸어온 소중한 배움의 여정", board: "Reader", done: true },
-      { name: "강O현", title: "별표 치며 같이 푼 시간들", board: "Slides", done: true },
+      { name: "강O현", title: "별표 치며 같이 푼 시간들", board: "Reader", done: true },
       { name: "이O성", title: "같은 시간, 다섯 개의 속도", board: "Reader", done: true },
       { name: "이O은", title: "화면 너머로 이어진 배움과 성장", board: "Slides", done: true },
       { name: "조O동", title: "한 문제를 푸는 세 가지 방법", board: "Reader", done: true },
@@ -230,7 +230,7 @@ class Component extends DCLogic {
   }
   constructor(props) {
     super(props);
-    this.state = { cur: 0, w: 5 };
+    this.state = { cur: 0, w: 7 };
   }
   setupGnb() {
     const hdr = document.querySelector('header.gnb');
@@ -257,18 +257,6 @@ class Component extends DCLogic {
   }
   renderVals() {
     const works = [
-      {
-        g: 5, tier: '우수상', name: '강O현', title: '별표 치며\n같이 푼 시간들', tagline: '고1 수학, 매주 토요일 12시 화상 멘토링', stroke: '#36BDB4', strokeOp: 0.6,
-        slides: [
-          { src: "./assets/bba46c47443f57ad1b0090c69db324e5.jpg", alt: "슬라이드 1, 별표 치며 같이 푼 시간들. 2026 국방부 온라인 멘토링 참여 후기 멘토 부문, 고1 수학, 매주 토요일 12시 실시간 화상 멘토링" },
-          { src: "./assets/816e1add036e9ea4a9e47d5448c507c7.jpg", alt: "슬라이드 2, 숙제도 아닌데 먼저 풀어온 날. 숙제가 아닌 81쪽까지 풀어 보고 질문한 멘티와 주고받은 메시지, 6월 13일 수업 풀이와 추가 고난도 문제 풀이 PDF" },
-          { src: "./assets/781f39253b0935db846318d42e58ff63.jpg", alt: "슬라이드 3, 중간고사보다 41점 오른 기말. 점수가 오른 이유 네 가지, 숙제 아닌 문제도 먼저 풀어보기, 틀린 문제 다시 풀기, 시험 기간에도 숙제 다 해오기, 오답 풀이 PDF 15쪽 보내기" },
-          { src: "./assets/3f97b686a1cc673107932fdb5336d30e.jpg", alt: "슬라이드 4, 모르는 걸 짚어낼 줄 알게 된 변화. 7월에는 다 못 풀 것 같다고 미안해하다가 8월에는 막히는 부분만 콕 집어 질문하게 된 메시지 비교" },
-          { src: "./assets/f7ebf933f63e86540969fa10d6575be0.jpg", alt: "슬라이드 5, 수업 때마다 손글씨로 남긴 풀이들. 손글씨 풀이와 복습 PDF 13개, 약 60쪽 중 수업 중 풀이, 기말고사 직전 오답 정리, 학기말 복습 풀이, 숙제 피드백 예시" },
-          { src: "./assets/f235986f93f92a7c7d5ba2c02c9712e2.jpg", alt: "슬라이드 6, 마지막 수업 날. 다음에도 같이 하자던 마지막 날의 메시지" },
-          { src: "./assets/492cc638c5aadaeda4c3487364dc217b.jpg", alt: "슬라이드 7, 가르치면서 오히려 내가 배운 것. 공식만 외우던 나와 먼저 왜냐고 묻던 학생, 답을 빨리 알려주기보다 기다려 주는 게 먼저라는 깨달음" }
-        ]
-      },
       {
         g: 7, tier: '장려상', name: '이O은', title: '화면 너머로 이어진\n배움과 성장', tagline: '수학 멘티 3명, 초등 6학년과 중학교 1학년', stroke: '#F7A998', strokeOp: 0.7,
         slides: [

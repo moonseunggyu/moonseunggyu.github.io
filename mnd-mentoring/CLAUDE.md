@@ -1,9 +1,9 @@
 # mnd-mentoring — 2026 국방부 온라인 멘토링 참여 수기 공모전 결과
 - lms/CLAUDE.md(상상이상 LMS 규칙)는 이 폴더에 적용하지 않는다. 이 폴더는 디자인 툴 원본(폰트 Noto Sans KR · Gaegu, 색, 레이아웃)을 그대로 따른다.
 - 주소: https://moonseunggyu.github.io/mnd-mentoring/ → index.html이 main.dc.html로 이동.
-- 화면 3개: main.dc.html(메인, 공모 개요 · 수상 멘토 16명 · 마무리 · 푸터), reader.dc.html(글로 된 수기 12편), slides.dc.html(PPT 형식 수기 4편: 강O현 · 이O은 · 주O현 · 손O영).
+- 화면 3개: main.dc.html(메인, 공모 개요 · 수상 멘토 16명 · 마무리 · 푸터), reader.dc.html(글로 된 수기 13편), slides.dc.html(PPT 형식 수기 3편: 이O은 · 주O현 · 손O영).
 - 멘토 번호: 메인의 "수기 보러가기"는 `reader.dc.html#w0` ~ `slides.dc.html#w15`처럼 `#w번호`로 간다. 번호는 스크립트 `all()` 목록 순서(0 조O연 … 15 손O영)이고, reader·slides는 주소의 `#w번호`로 보여 줄 수기를 고른다.
-- 반영 이력: 601 처음 반영, 602 전체 반영(멘토별 수기), 603은 김O지 멘토(#w1) 함께한 기록 사진 3장 추가만 있어 reader의 그 recs 목록과 이미지 3개만 옮김.
+- 반영 이력: 601 처음 반영, 602 전체 반영(멘토별 수기), 603은 김O지 멘토(#w1) 함께한 기록 사진 3장 추가만 있어 reader의 그 recs 목록과 이미지 3개만 옮김. 604는 강O현 멘토(#w5)를 slides에서 reader(글 + 함께한 기록 사진 4장)로 옮기고 여러 수기 문구를 고친 것이라 전체 다시 반영(쓰지 않게 된 슬라이드 이미지 3개 삭제).
 - 디자인 툴 zip(601.zip, 602.zip 등)은 맨 위 `zip file/`에 두고 커밋하지 않는다. 반영할 때:
   - 파일명은 영어 소문자로 바꾸고(Main.dc.html → main.dc.html, Reader → reader, Slides → slides), 페이지끼리 걸린 링크(href, 스크립트 안 문자열 포함)도 같이 바꾼다.
   - `<head>`의 `<meta charset>` 바로 아래에 `<meta name="viewport" content="width=device-width, initial-scale=1">`를 넣는다.
