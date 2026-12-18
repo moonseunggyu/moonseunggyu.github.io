@@ -21,8 +21,6 @@ a{text-decoration:none}
 .nav{cursor:pointer;transition:transform .2s}
 .nav:hover{transform:scale(1.08)}
 .rec img{-webkit-user-drag:none;user-select:none}
-.th{cursor:pointer}
-.th img{pointer-events:none}
 html{scroll-behavior:smooth}
 .toc-a{display:block;margin:0 0 16px;font-weight:700;font-size:14px;line-height:1.6;word-break:keep-all;color:#8A949A;cursor:pointer;transition:color .2s}
 .toc-a:hover,.toc-a:focus-visible,.toc-a.on{color:#07334D}
@@ -34,12 +32,14 @@ html{scroll-behavior:smooth}
 .rv-hide{opacity:0;transform:translateY(28px)}
 .rv-show{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.hero-a{animation:none}.rv-hide,.rv-show{opacity:1;transform:none;transition:none}}
-.gnb{transition:transform .45s cubic-bezier(.22,.8,.3,1),box-shadow .45s ease}
+.gnb{transition:transform .45s cubic-bezier(.22,.8,.3,1),border-color .25s ease}
 .gnb.gnb-hide{transform:translateY(-100%)}
 .gnb.gnb-hide:focus-within{transform:none}
 .toc-nav{transition:top .45s cubic-bezier(.22,.8,.3,1)}
 html.gnb-off .toc-nav{top:40px!important}
 @media (prefers-reduced-motion:reduce){.gnb,.toc-nav{transition:none}}
+.gnb{border-bottom:1px solid transparent}
+.gnb.on{border-bottom-color:rgba(7,51,77,.12)}
 </style>
 </helmet>
 <div style="position:relative;overflow-x:clip;min-height:2000px;background:#FAFAF7;font-family:'Noto Sans KR',system-ui,sans-serif;color:#252B30">
@@ -54,7 +54,7 @@ html.gnb-off .toc-nav{top:40px!important}
 <header class="gnb" style="position:sticky;top:0;z-index:50;background:rgba(250,250,247,.94)">
 <div style="max-width: 1320px; margin: 0 auto; padding: 14px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; padding-top: 16px; padding-bottom: 16px">
 <a href="main.dc.html" style="display:flex;align-items:center;gap:14px;color:{{deep}}">
-<img src="./assets/602f2ecd9d6208d8328df65dbe3427de.png" alt="EBS 로고" width="46" height="46" style="flex:none;display:block;width:46px;height:46px;object-fit:contain;-webkit-user-drag:none">
+<img src="./assets/6c6de3c9fda0e70b2826c69e370c75d5.png" alt="EBS 로고" width="119" height="38" style="flex: none; display: block; width: 125px; height: 40px; -webkit-user-drag: none">
 <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:900;font-size:19px;line-height:1.3;letter-spacing:-0.03em;color:{{deep}}">2026 멘토링 수기 공모전 결과</span><span style="font-weight:500;font-size:14px;line-height:1.3;color:#5A646B">EBS 국방부 온라인 멘토링</span></span>
 </a>
 <nav aria-label="주요 메뉴" style="display:flex;align-items:center;gap:40px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:24px;font-weight:700">
@@ -64,9 +64,9 @@ html.gnb-off .toc-nav{top:40px!important}
 </div>
 </header>
 
-<div style="max-width:1200px;margin:0 auto;padding:40px 48px 120px;box-sizing:border-box">
+<div id="top" style="max-width:1200px;margin:0 auto;padding:40px 48px 120px;box-sizing:border-box">
 
-<a class="lnk" href="main.dc.html" style="display:inline-flex;align-items:center;gap:10px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:{{deep}}">
+<a class="lnk" href="main.dc.html#mentors" style="display:inline-flex;align-items:center;gap:10px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:{{deep}}">
 <svg aria-hidden="true" width="36" height="20" viewBox="0 0 40 22" style="overflow:visible"><g fill="none" stroke="{{deep}}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M37 12.5 C29 9.6 16 13.2 4.5 10.6"></path><path d="M13 3.6 C10 6.4 6.4 8.6 2.6 10.9"></path><path d="M3.4 11.6 C6.2 13.4 9.6 16.2 12.2 19.4"></path></g></svg>
 수상 멘토 목록
 </a>
@@ -74,12 +74,12 @@ html.gnb-off .toc-nav{top:40px!important}
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px 64px;margin-top:64px">
 <div class="hero-a" style="flex:1 1 560px;min-width:0">
 <div style="position:relative;display:inline-block;padding:4px 18px 0 6px">
-<svg aria-hidden="true" viewBox="0 0 240 60" preserveAspectRatio="none" style="position:absolute;left:0;top:8px;width:100%;height:70%"><g filter="url(#roughS)" fill="none" stroke="#F5D05B" stroke-linecap="round" opacity=".9"><path d="M14 30 C70 20 160 38 226 28" stroke-width="40"></path></g></svg>
-<span style="position:relative;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:34px;line-height:1.2;color:{{deep}}">최우수상</span>
+<svg aria-hidden="true" viewBox="0 0 240 60" preserveAspectRatio="none" style="position:absolute;left:0;top:8px;width:100%;height:70%"><g filter="url(#roughS)" fill="none" stroke="{{work.stroke}}" stroke-linecap="round" opacity="{{work.strokeOp}}"><path d="M14 30 C70 20 160 38 226 28" stroke-width="40"></path></g></svg>
+<span style="position:relative;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:34px;line-height:1.2;color:{{deep}}">{{work.tier}}</span>
 </div>
-<p style="margin:28px 0 0;font-weight:900;font-size:36px;line-height:1.2;letter-spacing:-0.03em;color:{{deep}}">조O연<span style="margin-left:10px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:{{accentText}}">멘토</span></p>
-<h1 style="margin:14px 0 0;font-weight:900;font-size:44px;line-height:1.35;letter-spacing:-0.04em;word-break:keep-all;color:{{deep}}">116번의 결강 없는 약속,<br>다섯 빛깔의 내일을 밝히다</h1>
-<p style="margin:28px 0 0;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:#5A646B">멘티 5명, 수업 116회, 영어와 수학</p>
+<p style="margin:28px 0 0;font-weight:900;font-size:36px;line-height:1.2;letter-spacing:-0.03em;color:{{deep}}">{{work.name}}<span style="margin-left:10px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:{{accentText}}">멘토</span></p>
+<h1 style="margin:14px 0 0;font-weight:900;font-size:44px;line-height:1.35;letter-spacing:-0.04em;word-break:keep-all;white-space:pre-line;color:{{deep}}">{{work.title}}</h1>
+<p style="margin:28px 0 0;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:#5A646B">{{work.tagline}}</p>
 </div>
 <div style="flex:0 1 300px;display:flex;justify-content:center">
 <div style="position:relative;width:100%;max-width:280px">
@@ -110,19 +110,20 @@ html.gnb-off .toc-nav{top:40px!important}
 
 <article style="flex:1 1 560px;max-width:680px;min-width:0">
 <sc-for list="{{blocks}}" as="b" hint-placeholder-count="6">
-<p id="{{b.id}}" class="rv" style="scroll-margin-top:110px;margin:{{b.mt}}px 0 0;font-family:{{b.family}};font-weight:{{b.weight}};font-size:{{b.size}}px;line-height:{{b.lh}};letter-spacing:{{b.ls}}em;word-break:keep-all;color:{{b.color}}">{{b.text}}</p>
+<p id="{{b.id}}" class="rv" style="scroll-margin-top:110px;margin:{{b.mt}}px 0 0;padding-left:{{b.pl}}px;font-family:{{b.family}};font-weight:{{b.weight}};font-size:{{b.size}}px;line-height:{{b.lh}};letter-spacing:{{b.ls}}em;word-break:keep-all;color:{{b.color}}">{{b.text}}</p>
 </sc-for>
 
 </article>
 
 </div>
 
-<section id="record" class="rec rv" aria-label="함께한 기록" style="scroll-margin-top:110px;margin-top:140px">
-<div style="position:relative;max-width:1040px;margin:0 auto">
+<sc-if value="{{hasRecs}}" hint-placeholder-val="{{ true }}">
+<section id="record" class="rec rv" aria-label="함께한 기록" style="scroll-margin-top:110px;margin-top:140px;max-width:1040px;margin-left:auto;margin-right:auto">
 <span style="font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:38px;line-height:1.2;color:{{deep}}">함께한 기록</span>
 <p style="margin:10px 0 0;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:24px;color:#5A646B">수업 속에서 남긴 자료</p>
 <div style="position:relative;margin-top:56px">
-<div class="stage" style="position:relative;aspect-ratio:16 / 9;overflow:hidden;border-radius:14px;background:#FFFFFF;box-shadow:0 18px 48px rgba(7,51,77,.16)">
+<div style="position:relative">
+<div class="stage" style="aspect-ratio:16 / 9;overflow:hidden;border-radius:14px;background:#FFFFFF;box-shadow:0 18px 48px rgba(7,51,77,.16)">
 <img src="{{rec.src}}" alt="{{rec.alt}}" draggable="false" style="display:block;width:100%;height:100%;object-fit:contain">
 </div>
 <button type="button" class="nav" onClick="{{prev}}" aria-label="이전 사진" style="position:absolute;left:-84px;top:50%;margin-top:-34px;width:68px;height:68px;padding:0;border:0;background:none">
@@ -134,34 +135,46 @@ html.gnb-off .toc-nav{top:40px!important}
 <svg aria-hidden="true" viewBox="0 0 40 40" style="position:absolute;left:14px;top:14px;width:40px;height:40px;overflow:visible"><g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20.6 C15 19 24 21 31.5 20"></path><path d="M22.5 11.5 C25.4 14.6 28.6 17.6 31.6 20.2"></path><path d="M31.2 20.8 C28.2 22.8 25.2 25.8 22.6 29"></path></g></svg>
 </button>
 </div>
-<p style="margin:32px 0 0;text-align:center;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:32px;color:{{deep}}">{{rec.count}}</p>
-<p style="margin:6px 0 0;text-align:center;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:24px;color:#5A646B">{{rec.cap}}</p>
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px 22px;margin-top:40px">
-<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="3">
-<button type="button" class="th" onClick="{{t.pick}}" aria-label="{{t.label}}" style="position:relative;width:150px;padding:0 0 14px;border:0;background:none;opacity:{{t.op}}">
+<p style="margin:28px 0 0;text-align:center;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:{{deep}}">{{rec.cap}}</p>
+<p style="margin:12px 0 0;text-align:center;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:32px;color:{{deep}}">{{rec.count}}</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px 22px;margin:32px auto 0;max-width:700px">
+<sc-for list="{{recThumbs}}" as="th" hint-placeholder-count="3">
+<button type="button" onClick="{{th.pick}}" aria-label="{{th.label}}" style="position:relative;width:150px;padding:0 0 14px;border:0;background:none;cursor:pointer;opacity:{{th.op}}">
 <div style="aspect-ratio:16 / 9;overflow:hidden;border-radius:6px;background:#fff;box-shadow:0 6px 14px rgba(7,51,77,.12)">
-<img src="{{t.src}}" alt="" style="display:block;width:100%;height:100%;object-fit:cover">
+<img src="{{th.src}}" alt="" draggable="false" style="display:block;width:100%;height:100%;object-fit:contain;pointer-events:none">
 </div>
-<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none" style="position:absolute;left:0;bottom:-2px;width:100%;height:14px;overflow:visible;display:{{t.mark}}"><g filter="url(#roughS)" fill="none" stroke="#F5D05B" stroke-linecap="round"><path d="M6 7 C50 4 100 10 144 6" stroke-width="7"></path></g></svg>
+<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none" style="position:absolute;left:0;bottom:-2px;width:100%;height:14px;overflow:visible;display:{{th.mark}}"><g filter="url(#roughS)" fill="none" stroke="#F5D05B" stroke-linecap="round"><path d="M6 7 C50 4 100 10 144 6" stroke-width="7"></path></g></svg>
 </button>
 </sc-for>
 </div>
 </div>
 </section>
+</sc-if>
 
 <nav class="rv" aria-label="수기 이동" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:32px 40px;margin-top:140px;max-width:1040px;margin-left:auto;margin-right:auto">
-<div></div>
-<a class="lnk" href="main.dc.html" style="display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:{{deep}}">
+<div style="min-width:0;text-align:left">
+<sc-if value="{{hasPrev}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0 0 6px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:24px;color:{{accentText}}">이전 수기</p>
+<a class="lnk" href="{{prevW.href}}" onClick="{{goPrev}}" style="display:inline-flex;align-items:center;gap:14px;margin:0;padding:0;border:0;font-family:inherit;text-align:inherit;cursor:pointer;font-weight:900;font-size:24px;line-height:1.4;letter-spacing:-0.02em;color:{{deep}}">
+<svg aria-hidden="true" width="40" height="22" viewBox="0 0 40 22" style="flex:none;overflow:visible;transform:scaleX(-1)"><g fill="none" stroke="{{deep}}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5 C11 9.6 24 13.2 35.5 10.6"></path><path d="M27 3.6 C30 6.4 33.6 8.6 37.4 10.9"></path><path d="M36.6 11.6 C33.8 13.4 30.4 16.2 27.8 19.4"></path></g></svg>
+<span>{{prevW.name}} 멘토</span>
+</a>
+<p style="margin:10px 0 0;max-width:340px;font-weight:500;font-size:15px;line-height:1.75;word-break:keep-all;color:#5A646B">{{prevW.flat}}</p>
+</sc-if>
+</div>
+<a class="lnk" href="main.dc.html#mentors" style="display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:26px;color:{{deep}}">
 <svg aria-hidden="true" width="28" height="28" viewBox="0 0 40 40" style="flex:none;overflow:visible"><g fill="none" stroke="{{deep}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5 L6 9.7"></path><path d="M14 9.6 C20 8.4 28 10.6 35 9.2"></path><path d="M5.5 20.5 L6 20.6"></path><path d="M14 20.4 C21 21.6 28 19.2 35 20.6"></path><path d="M5.5 31 L6 31.2"></path><path d="M14 31.2 C20 30 27 32.2 35 30.8"></path></g></svg>
 목록
 </a>
 <div style="min-width:0;text-align:right">
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
 <p style="margin:0 0 6px;font-family:'Gaegu','Noto Sans KR',sans-serif;font-weight:700;font-size:24px;color:{{accentText}}">다음 수기</p>
-<a class="lnk" href="reader.dc.html" style="display:inline-flex;align-items:center;gap:14px;font-weight:900;font-size:24px;line-height:1.4;letter-spacing:-0.02em;color:{{deep}}">
-김O지 멘토
+<a class="lnk" href="{{nextW.href}}" onClick="{{goNext}}" style="display:inline-flex;align-items:center;gap:14px;margin:0;padding:0;border:0;font-family:inherit;text-align:inherit;cursor:pointer;font-weight:900;font-size:24px;line-height:1.4;letter-spacing:-0.02em;color:{{deep}}">
+<span>{{nextW.name}} 멘토</span>
 <svg aria-hidden="true" width="40" height="22" viewBox="0 0 40 22" style="flex:none;overflow:visible"><g fill="none" stroke="{{deep}}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5 C11 9.6 24 13.2 35.5 10.6"></path><path d="M27 3.6 C30 6.4 33.6 8.6 37.4 10.9"></path><path d="M36.6 11.6 C33.8 13.4 30.4 16.2 27.8 19.4"></path></g></svg>
 </a>
-<p style="margin:10px 0 0;max-width:340px;font-weight:500;font-size:15px;line-height:1.75;word-break:keep-all;color:#5A646B;margin-left:auto">마지막 수업이 오지 않았으면 좋겠다고 생각했다</p>
+<p style="margin:10px 0 0;max-width:340px;font-weight:500;font-size:15px;line-height:1.75;word-break:keep-all;color:#5A646B;margin-left:auto">{{nextW.flat}}</p>
+</sc-if>
 </div>
 </nav>
 </div>
@@ -171,8 +184,28 @@ html.gnb-off .toc-nav{top:40px!important}
 class Component extends DCLogic {
   componentDidMount() {
     this.setupGnb();
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href$="#mentors"]') : null;
+      if (a) { try { window.localStorage.setItem('mainGo', 'mentors'); } catch (_) {} }
+    }, true);
+    const A = this.all();
+    const pick = () => {
+      let v = null;
+      { const m = /^#w(\d+)$/.exec(window.location.hash || ""); if (m) v = m[1]; }
+      if (v === null) { try { v = window.localStorage.getItem("mentorW"); } catch (_) {} }
+      if (v === null) return;
+      const n = parseInt(v, 10);
+      if (isNaN(n) || !A[n] || A[n].board !== 'Reader' || !A[n].done) return;
+      try { window.localStorage.removeItem('mentorW'); } catch (_) {}
+      this.setState({ w: n, rec: 0 });
+      setTimeout(() => { const t = document.getElementById('top'); if (t) t.scrollIntoView({ block: 'start' }); }, 30);
+    };
+    pick();
+    window.addEventListener('storage', (e) => { if (e.key === 'mentorW' && e.newValue !== null) pick(); });
+    window.addEventListener("hashchange", pick);
     const upd = () => {
-      const ids = ['sec0', 'sec1', 'sec2', 'record'];
+      const ids = Array.from(document.querySelectorAll('[id^="sec"]')).map((el) => el.id);
+      if (document.getElementById('record')) ids.push('record');
       let a = 0;
       ids.forEach((id, i) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 160) a = i; });
       document.querySelectorAll('.toc-a').forEach((el, i) => el.classList.toggle('on', i === a));
@@ -208,9 +241,29 @@ class Component extends DCLogic {
       setTimeout(scan, 400);
     } catch (e) {}
   }
+  all() {
+    return [
+      { name: "조O연", title: "116번의 결강 없는 약속, 다섯 빛깔의 내일을 밝히다", board: "Reader", done: true },
+      { name: "김O지", title: "마지막 수업이 오지 않았으면 좋겠다고 생각했다", board: "Reader", done: true },
+      { name: "신O윤", title: "정답을 훔치던 아이에게 틀릴 용기를 가르치다", board: "Reader", done: true },
+      { name: "여O후", title: "서로를 바꾼 화면 속 만남", board: "Reader", done: true },
+      { name: "방O선", title: "학생들과 함께 걸어온 소중한 배움의 여정", board: "Reader", done: true },
+      { name: "강O현", title: "별표 치며 같이 푼 시간들", board: "Slides", done: true },
+      { name: "이O성", title: "같은 시간, 다섯 개의 속도", board: "Reader", done: true },
+      { name: "이O은", title: "화면 너머로 이어진 배움과 성장", board: "Slides", done: true },
+      { name: "조O동", title: "한 문제를 푸는 세 가지 방법", board: "Reader", done: true },
+      { name: "최O성", title: "가르치고 싶은 마음이, 가르치는 기쁨이 되기까지", board: "Reader", done: true },
+      { name: "주O현", title: "네 개의 속도, 하나의 성장", board: "Slides", done: true },
+      { name: "허O영", title: "수학을 가르치며, 학생과 함께 성장한 경험", board: "Reader", done: true },
+      { name: "이O현", title: "“이것이 가치 있는 일인가?”라는 질문에 아이들이 건넨 가장 완벽한 대답", board: "Reader", done: true },
+      { name: "배O연", title: "가르치러 들어갔다가 열정을 배우다", board: "Reader", done: true },
+      { name: "이O주", title: "서툴렀던 나를 선생님으로 만들어 준 아이들", board: "Reader", done: true },
+      { name: "손O영", title: "국방부 ONLINE ENGLISH MENTORING", board: "Slides", done: true }
+    ];
+  }
   constructor(props) {
     super(props);
-    this.state = { rec: 0 };
+    this.state = { rec: 0, w: 0 };
   }
   setupGnb() {
     const hdr = document.querySelector('header.gnb');
@@ -221,6 +274,7 @@ class Component extends DCLogic {
     const apply = () => {
       ticking = false;
       const y = Math.max(0, window.scrollY);
+      hdr.classList.toggle('on', y > 2);
       const d = y - last;
       if (y <= hdr.offsetHeight) { show(true); last = y; return; }
       if (d > 8) { show(false); last = y; }
@@ -228,6 +282,7 @@ class Component extends DCLogic {
     };
     this.onGnbScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
     window.addEventListener('scroll', this.onGnbScroll, { passive: true });
+    apply();
   }
   componentWillUnmount() {
     if (this.onGnbScroll) window.removeEventListener('scroll', this.onGnbScroll);
@@ -237,46 +292,385 @@ class Component extends DCLogic {
     const deep = this.props.deep ?? '#07334D';
     const BODY = "'Noto Sans KR',sans-serif";
     const HAND = "'Gaegu','Noto Sans KR',sans-serif";
-    const H = (text, first, id) => ({ id: id || '', text, family: BODY, weight: 900, size: 24, lh: 1.5, ls: -0.03, color: deep, mt: first ? 0 : 88 });
-    const P = (text) => ({ id: '', text, family: BODY, weight: 500, size: 17, lh: 1.95, ls: 0, color: '#2F383E', mt: 28 });
-    const Q = (text) => ({ id: '', text, family: HAND, weight: 700, size: 36, lh: 1.4, ls: 0, color: '#067F7C', mt: 44 });
-    const blocks = [
-      H('5명의 멘티와 함께 써 내려간 맞춤형 성장과 동행의 기록', true, 'sec0'),
-      P('화면 너머로 마주한 다섯 개의 반짝이는 눈빛을 처음 만났던 날을 기억합니다. 2026년 국방부 온라인 멘토링의 멘토로서 처음 배정받은 네 명의 멘티, 그리고 추후 인연이 닿아 추가로 함께하게 된 한 명의 멘티까지 총 다섯 명의 학생과 호흡을 맞추며 보낸 시간은 제 대학 생활 중 가장 뜨겁고 값진 성취의 기록이 되었습니다.'),
-      P('멘토링을 시작하며 제가 가장 먼저 세운 원칙은 ‘단 한 번의 결강 없는 성실함’과 ‘질문이 환영받는 수업 분위기’였습니다. 오리엔테이션 첫날, 저는 다섯 명의 멘티 모두에게 똑같은 약속을 건넸습니다.'),
-      Q('“선생님은 질문하는 학생을 가장 좋아해.”'),
-      P('온라인이라는 비대면 환경의 한계를 넘어, 아이들이 화면 앞을 수동적으로 지키는 관객이 아니라 스스로 배움을 쟁취하는 주인공이 되길 바랐기 때문입니다. 그렇게 시작된 저희의 여정은 다섯 명의 멘티 회차를 모두 합쳐 총 116회차 동안 단 한 번의 결강도 없는 100% 완강이라는 기적 같은 숫자로 남았습니다.'),
-      H('“선생님, 잠깐만요!” 질문의 용기로 수학의 벽을 허문 ○○ 멘티', false, 'sec1'),
-      P('다섯 명의 멘티 중 네 명에게는 영어를, 유일하게 한 명에게는 수학을 가르쳤습니다. 그래서인지 수학을 함께 공부했던 고등학교 2학년 ○○ 멘티는 유독 깊은 여운으로 남아 있습니다. 처음 만났을 때 ○○ 학생은 수학에 대한 막연한 두려움이 컸습니다.'),
-      P('저는 ○○ 학생에게 정답을 빠르게 도출하는 요령 대신, 문제의 조건을 해석하고 식을 세우는 사고의 흐름을 함께 밟아가는 훈련을 제안했습니다. 처음에는 머뭇거리던 ○○ 학생은 오리엔테이션 때의 약속을 떠올리며 조금씩 용기를 내기 시작했습니다. 개념을 온전히 자기 것으로 만들겠다는 그 치열하고도 성실한 질문들은 ○○ 학생을 빠르게 변화시켰습니다.'),
-      P('매주 내준 숙제를 단 한 번도 거르지 않고 해오던 ○○ 학생은 어느 순간부터 제 도움 없이도 스스로 풀이의 실마리를 찾아내기 시작했습니다. 학교 수학 수업 시간에 선생님의 설명이 귀에 쏙쏙 들어오기 시작했다는 고백은 멘토로서 느낄 수 있는 가장 큰 보람이었습니다.'),
-      H('가르침을 넘어 함께 성장한 116회의 기적', false, 'sec2'),
-      P('다섯 명의 멘티는 나이도, 학업 수준도, 꿈꾸는 미래도 모두 달랐습니다. 한 명 한 명에게 가장 적합한 교재와 교수법을 고민하고, 매주 워크북과 오답을 점검하며 진로 상담까지 준비하는 과정은 결코 가볍지 않은 책임감을 요구했습니다. 하지만 수업을 거듭할수록 변화하는 아이들의 눈빛은 그 모든 수고를 잊게 만드는 가장 강력한 원동력이었습니다.'),
-      P('116회차 동안 단 한 번의 결강 없이 이어진 우리의 약속은 아이들에게는 ‘나도 할 수 있다’는 자기효능감을, 저에게는 한 사람의 성장을 돕는 교육자이자 동반자로서의 깊은 보람과 소통의 지혜를 선물해 주었습니다.')
-    ];
-    const toc = [
+    const H = (text, first, id) => ({ id: id || '', text, family: BODY, weight: 900, size: 24, lh: 1.5, ls: -0.03, color: deep, mt: first ? 0 : 88, pl: 0 });
+    const P = (text, id, first) => ({ id: id || '', text, family: BODY, weight: 500, size: 17, lh: 1.95, ls: 0, color: '#2F383E', mt: first ? 0 : 28, pl: 0 });
+    const M = (text) => ({ id: '', text, family: BODY, weight: 500, size: 17, lh: 1.95, ls: 0, color: '#067F7C', mt: 32, pl: 28 });
+    const N = (text) => ({ id: '', text, family: BODY, weight: 500, size: 15, lh: 1.7, ls: 0, color: '#5A646B', mt: 12, pl: 28 });
+    const Q = (text) => ({ id: '', text, family: HAND, weight: 700, size: 36, lh: 1.4, ls: 0, color: '#067F7C', mt: 44, pl: 0 });
+    const works = [
+      {
+        g: 0, tier: '최우수상', name: '조O연', title: '116번의 결강 없는 약속,\n다섯 빛깔의 내일을 밝히다', tagline: '멘티 5명, 수업 116회, 영어와 수학', stroke: '#F5D05B', strokeOp: 0.9,
+        blocks: [
+      H("5명의 멘티와 함께 써 내려간 맞춤형 성장과 동행의 기록", true, 'sec0'),
+      P("화면 너머로 마주한 다섯 개의 반짝이는 눈빛을 처음 만났던 날을 기억합니다. 2026년 국방부 온라인 멘토링의 멘토로서 처음 배정받은 네 명의 멘티, 그리고 추후 인연이 닿아 추가로 함께하게 된 한 명의 멘티까지 총 다섯 명의 학생과 호흡을 맞추며 보낸 시간은 제 대학 생활 중 가장 뜨겁고 값진 성취의 기록이 되었습니다."),
+      P("멘토링을 시작하며 제가 가장 먼저 세운 원칙은 ‘단 한 번의 결강 없는 성실함’과 ‘질문이 환영받는 수업 분위기’였습니다. 오리엔테이션 첫날, 저는 다섯 명의 멘티 모두에게 똑같은 약속을 건넸습니다."),
+      Q("“선생님은 질문하는 학생을 가장 좋아해. 선생님이 열심히 설명하고 있는 도중이라도 이해가 안 되면 언제든 말을 끊고 질문해도 괜찮아.”"),
+      P("온라인이라는 비대면 환경의 한계를 넘어, 아이들이 화면 앞을 수동적으로 지키는 관객이 아니라 스스로 배움을 쟁취하는 주인공이 되길 바랐기 때문입니다. 그렇게 시작된 저희의 여정은 다섯 명의 멘티 회차를 모두 합쳐 총 116회차 동안 단 한 번의 결강도 없는 100% 완강이라는 기적 같은 숫자로 남았습니다."),
+      H("“선생님, 잠깐만요!” 질문의 용기로 수학의 벽을 허문 ○○ 멘티", false, 'sec1'),
+      P("다섯 명의 멘티 중 네 명에게는 영어를, 유일하게 한 명에게는 수학을 가르쳤습니다. 그래서인지 수학을 함께 공부했던 고등학교 2학년 여학생 ○○ 멘티는 유독 깊은 여운으로 남아 있습니다. 처음 만났을 때 ○○ 학생은 수학에 대한 막연한 두려움이 컸습니다. 제가 옆에서 풀이 과정을 하나씩 짚어주지 않으면 스스로 문제에 손조차 대지 못할 정도로 어려워했기 때문입니다."),
+      P("저는 ○○ 학생에게 정답을 빠르게 도출하는 요령 대신, 문제의 조건을 해석하고 식을 세우는 사고의 흐름을 함께 밟아가는 훈련을 제안했습니다. 처음에는 머뭇거리던 ○○ 학생은 오리엔테이션 때의 약속을 떠올리며 조금씩 용기를 내기 시작했습니다. 제가 설명을 이어가던 중에도 “선생님, 이 부분에서 왜 이 공식이 쓰이는지 다시 한 번만 설명해 주세요!”라며 당당히 질문을 던졌습니다. 개념을 온전히 자기 것으로 만들겠다는 그 치열하고도 성실한 질문들은 ○○ 학생을 빠르게 변화시켰습니다."),
+      P("매주 내준 숙제를 단 한 번도 거르지 않고 해오던 ○○ 학생은 어느 순간부터 제 도움 없이도 스스로 풀이의 실마리를 찾아내기 시작했습니다. 자신의 힘으로 어려운 문제를 풀어냈을 때 화면 너머로 터져 나오던 그 뿌듯한 미소를 잊을 수 없습니다. 학교 수학 수업 시간에 선생님의 설명이 귀에 쏙쏙 들어오기 시작했다는 ○○ 학생의 고백은 멘토로서 느낄 수 있는 가장 큰 보람이었습니다."),
+      P("더불어 곧 고등학교 3학년 예비 수험생이 되는 ○○ 학생을 위해, 교과 진도 외에도 정기적인 ‘진로와 입시 멘토링’ 시간을 가졌습니다. 입시 제도에 대한 정보가 부족해 막막해하던 ○○ 학생과 함께 현재 내신 성적으로 지원 가능한 대학 라인을 점검하고, 학생부종합전형에 유리하도록 학교생활기록부의 세부능력 및 특기사항을 어떻게 채워나가야 할지 구체적인 방향을 설계했습니다. 수학이라는 과목의 성장을 넘어 자신의 미래를 주도적으로 그려나가는 ○○ 학생의 모습을 보며, 진정한 멘토링의 의미를 다시금 깨달았습니다."),
+      H("초등 6학년 삼총사 멘티, 1~3단계 맞춤형 문법으로 영어를 읽다", false, 'sec2'),
+      P("영어 멘토링을 진행한 초등학교 6학년 세 명의 멘티는 나이는 같았지만 영어를 바라보는 눈높이와 기초 체력이 모두 달랐습니다. 본격적인 수업에 앞서 1:1 레벨 테스트를 진행한 결과, 공교롭게도 세 학생이 동일한 영문법 시리즈 교재의 1권, 2권, 3권을 각각 한 권씩 맡게 되었습니다. 같은 학년이라도 획일화된 진도가 아닌, 철저히 개인의 수준에 맞춘 ‘1:1 맞춤형 커리큘럼’이 시작된 것입니다."),
+      P("처음 세 학생 모두 영단어는 어느 정도 알고 있었지만, 문법적 개념이 잡혀 있지 않아 문장이 조금만 길어져도 뜻을 감으로 추측하곤 했습니다. 저는 아이들에게 문법은 암기 과목이 아니라 ‘영어 문장의 설계도를 읽는 눈’이라고 강조했습니다. 단어 암기만큼이나 문장 구조를 파악하는 힘이 뒷받침되어야 중학교와 고등학교에 올라가서도 흔들리지 않는 독해 실력을 갖출 수 있기 때문입니다. 이를 위해 품사의 기초부터 8품사의 역할, 주어와 동사를 찾아 문장의 뼈대를 세우는 훈련을 체계적으로 진행했습니다. 배운 개념이 휘발되지 않도록 매 수업 후 워크북 과제를 통해 배운 내용을 스스로 복습하게 했고, 다음 수업 시작 전에는 이전 회차의 핵심 개념을 질문하며 누적 복습을 유도했습니다."),
+      P("또한, 문법 교재 위주의 수업이 자칫 정적인 문제 풀이로만 흐르지 않도록 수업 시간마다 영어 문장을 직접 소리 내어 읽고 해석하는 훈련을 병행했습니다. 머지않아 중학교에 진학하면 읽기(Reading), 쓰기(Writing), 듣기(Listening) 세 영역에 걸친 수행평가를 치러야 하기에, 문법 지식을 실제 문장 독해와 구사력으로 연결하는 중학 대비 훈련에 집중한 것입니다. 시간이 흐를수록 제가 문장 속 문법 요소를 짚어 질문할 때마다 아이들의 대답 속도는 빨라졌고, 낯선 영어 문장을 마주해도 스스로 구조를 쪼개어 의미를 파악하는 단단한 기초를 완성할 수 있었습니다."),
+      H("체대 입시생 ○○ 멘티를 위한 전략적 독해, ‘포기’에서 ‘할 수 있다’로", false, 'sec3'),
+      P("멘토링 중반부에 추가로 매칭되어 인연을 맺게 된 고등학생 ○○ 멘티는 체육대학 입시를 준비하고 있었습니다. 운동과 실기 준비를 병행하느라 학업과는 다소 거리가 멀어져 있던 ○○ 학생은 처음 만났을 때 ○○와 마찬가지로 멘토의 도움 없이는 영어 문제 하나를 온전히 풀어내기 힘들어했습니다."),
+      P("하지만 고교학점제와 대입 전형 속에서 모의고사 영어 등급은 체대 진학을 위해서도 반드시 확보해야 할 중요한 열쇠였습니다. 저는 ○○ 학생에게 모든 단어를 완벽하게 외워 1등급을 노리는 무리한 공부법 대신, 수험생의 현실적인 목표에 맞춘 ‘전략적 맞춤형 학습법’을 제시했습니다."),
+      P("우선, 긴 영어 문장을 앞에서부터 의미 단위로 끊어 읽는 ‘직독직해 구문 훈련’을 통해 문장을 해석하는 막연한 두려움을 없앴습니다. 나아가 방대한 모의고사 지문 전체를 해석하려다 시간 부족으로 무너지는 것을 막기 위해, 문제 유형별 핵심 단서를 포착하는 스키밍(Skimming) 전략을 집중적으로 훈련했습니다."),
+      P("예를 들어, 심경 및 분위기 파악 유형의 경우 지문 전체를 해석하기보다 주인공의 감정을 드러내는 긍정(+)과 부정(-) 이미지의 형용사와 부사를 위주로 표시하며, 지문의 상반부와 하반부의 정서적 흐름이 어떻게 전환되는지 시각적으로 구분하여 정답을 도출하도록 지도했습니다. 주장 및 요지 파악 유형의 경우는 필자의 의도가 집약된 문장을 찾기 위해 should, must, have to, need to와 같은 당위성 조동사나 명령문, 역접 연결어(however, but) 뒤에 오는 핵심 문장을 우선적으로 공략하는 훈련을 반복했습니다."),
+      P("“맞출 수 있는 문제를 절대 놓치지 않는 전략만 세워도 안정적인 4등급, 나아가 3등급까지 충분히 도약할 수 있다”는 저의 격려와 구체적인 문제 풀이 팁은 ○○ 학생에게 큰 전환점이 되었습니다. 막막하기만 했던 모의고사 시험지 위에서 스스로 정답의 근거를 찾아 밑줄을 긋기 시작하면서, ○○ 학생은 영어 공부에 흥미를 붙였고 수업 시간마다 활기찬 에너지로 참여하는 변화를 보여주었습니다."),
+      H("가르침을 넘어 함께 성장한 116회의 기적", false, 'sec4'),
+      P("다섯 명의 멘티는 나이도, 학업 수준도, 꿈꾸는 미래도 모두 달랐습니다. 한 명 한 명에게 가장 적합한 교재와 교수법을 고민하고, 매주 워크북과 오답을 점검하며 진로 상담까지 준비하는 과정은 결코 가볍지 않은 책임감을 요구했습니다. 하지만 수업을 거듭할수록 변화하는 아이들의 눈빛은 그 모든 수고를 잊게 만드는 가장 강력한 원동력이었습니다."),
+      P("처음에는 풀이 앞에서 주저하던 ○○ 학생이 당당히 질문을 던지며 수학의 즐거움을 깨달았을 때, 문법의 기초가 없던 세 학생이 영어 문장의 구조를 스스로 분석해 냈을 때, 그리고 학업에 자신감이 없던 ○○ 학생이 전략적 독해법으로 모의고사 문제를 풀어내며 웃음 지었을 때, 저는 멘토링이 단순히 지식을 전달하는 활동이 아님을 온몸으로 느꼈습니다."),
+      P("116회차 동안 단 한 번의 결강 없이 이어진 우리의 약속은 아이들에게는 ‘나도 할 수 있다’는 자기효능감을, 저에게는 한 사람의 성장을 돕는 교육자이자 동반자로서의 깊은 보람과 소통의 지혜를 선물해 주었습니다. 2026년 국방부 온라인 멘토링을 통해 만난 다섯 명의 소중한 멘티들과 함께 쌓아 올린 이 배움과 나눔의 시간은, 앞으로 제가 어떤 길을 걷든 타인의 내일을 밝히는 따뜻한 등불이 되어줄 것입니다.")
+        ],
+        toc: [
       { label: '5명의 멘티와 함께 써 내려간 맞춤형 성장과 동행의 기록', href: '#sec0' },
       { label: '질문의 용기로 수학의 벽을 허문 멘티', href: '#sec1' },
-      { label: '가르침을 넘어 함께 성장한 116회의 기적', href: '#sec2' },
+      { label: '초등 6학년 삼총사, 1~3단계 맞춤형 문법으로 영어를 읽다', href: '#sec2' },
+      { label: '체대 입시생을 위한 전략적 독해, ‘포기’에서 ‘할 수 있다’로', href: '#sec3' },
+      { label: '가르침을 넘어 함께 성장한 116회의 기적', href: '#sec4' },
       { label: '함께한 기록', href: '#record' }
+        ],
+        recs: [
+      { src: './assets/b8acf0023257bda04191245e63063f6a.jpg', alt: '영상학과 입시 전략과 약점 과목 방어 계획을 정리한 진로 멘토링 활동지', cap: '진로 멘토링 활동지' },
+      { src: './assets/def654cf7b04c638cd3a3d251f939321.jpg', alt: '삼각함수 문제를 풀이한 수학 수업 판서 화면', cap: '화면을 공유해 e북에 필기 첨삭한 수학 수업' },
+      { src: './assets/fd58b82e6e0485309834570c0635e9de.jpg', alt: '의문사 문장을 고쳐 쓴 영어 수업 교재 화면', cap: '화면을 공유해 e북에 필기 첨삭한 영어 수업' }
+        ]
+      },
+      {
+        g: 1, tier: '우수상', name: '김O지', title: '마지막 수업이 오지 않았으면\n좋겠다고 생각했다', tagline: '초등 4~5학년 멘티 5명과 함께한 국어, 수학, 영어', stroke: '#36BDB4', strokeOp: 0.6,
+        blocks: [
+          P("처음에는 가장 친해지기 어려울 것 같았던 멘티가 있었다.", 'sec0', true),
+          P("첫 수업에서 그 멘티는 대화도 잘 이어가지 않았고, 수업에도 별로 흥미가 없어 보였다. 어떻게 다가가야 할지, 어떻게 하면 조금 더 편안하게 수업에 참여할 수 있을지 걱정이 앞섰다. 멘토링에서 가장 중요하게 생각했던 것이 멘티와의 친밀감 형성이었기에 첫 만남부터 고민이 많았다."),
+          P("그래서 나는 먼저 멘티에게 관심을 가지기로 했다. 공부에 관한 이야기만 하기보다는 멘티가 좋아하는 관심사를 물어보고, 학교에서 있었던 일이나 일상적인 이야기를 나누며 대화를 이어갔다. 처음에는 짧은 대답으로 끝나던 대화도 꾸준히 관심을 표현하자 조금씩 길어지기 시작했다. 어느 순간부터는 멘티가 먼저 말을 걸어왔고, 매주 30분씩 진행되는 수업이 끝나는 것을 아쉬워하기도 했다. 처음에는 가장 가까워지기 어려울 것 같았던 멘티가 나중에는 가장 많이 친해진 멘티가 된 것이다. 그 변화를 지켜보면서 누군가와 가까워지기 위해서는 먼저 마음을 열고 상대방에게 관심을 표현하는 노력이 필요하다는 것을 느꼈다."),
+          P("이렇게 2026년 국방부 온라인 멘토링은 다섯 명의 초등학교 4학년과 5학년 멘티와 함께 시작되었다. 나는 국어, 수학, 영어를 지도했다. 멘티마다 이해하는 속도와 방식이 달랐기 때문에 각자의 눈높이에 맞춰 설명하는 것이 중요했다. 내가 알고 있는 내용을 전달하는 데 그치지 않고, 어떻게 설명해야 더 쉽게 이해할 수 있을지 고민했다."),
+          P("한 번의 수업을 위해 몇 시간씩 자료를 준비하고, 문제를 다시 풀어보며 설명하는 방법을 연구하기도 했다. 멘티가 어려워하는 부분을 미리 파악하고, 이해하기 쉬운 방식으로 설명하기 위해 수업 전부터 많은 시간을 들였다. 준비한 내용을 멘티가 잘 이해하고 문제를 스스로 풀어내는 모습을 볼 때면 정말 뿌듯했다. 내가 들인 시간과 노력이 멘티의 배움으로 이어진다는 사실이 기뻤다."),
+          P("다섯 명의 멘티를 지도하면서 학교생활을 병행하는 일은 쉽지 않았다. 수업 준비와 학교 과제를 함께 해내야 했고, 체력적으로 지치는 날도 많았다. 그래도 멘티들과 약속한 수업 시간을 지키고 싶었다. 자투리 시간이나 이동 시간에도 수업을 준비했고, 멘토링 일정을 중심으로 내 스케줄을 조정하기도 했다. 다섯 명의 멘티와 한 약속을 지키기 위해 시간을 계획하고 꾸준히 실천하는 과정에서 책임감도 커졌다."),
+          P("시간이 지나면서 멘티들과의 관계도 많이 달라졌다."),
+          P("어느 날은 수업을 시작하기도 전에 멘티들이 먼저 전자칠판을 켜고 ‘선생님 사랑해요♡’라는 글과 하트를 적어 놓은 채 나를 기다리고 있었다. 화면에 적힌 짧은 문장을 보는데 얼마나 기분이 좋았는지 모른다. 수업을 시작하기 전부터 나를 기다리고 반겨주는 멘티들이 있다는 사실이 참 고마웠다. 처음에는 어색했던 수업 시간이 어느새 서로의 안부를 묻고 일상을 나누며 웃는 시간이 되어 있었다. 멘티들이 나를 편하게 생각하고 먼저 다가와 주는 모습에 그동안의 노력이 보답받는 기분이었다."),
+          P("그렇게 시간이 흘러 어느덧 마지막 수업을 앞두게 되었다."),
+          P("멘토링을 진행하는 동안에는 학교생활과 수업 준비를 병행하느라 힘든 순간도 많았다. 하지만 마지막 수업이 다가오자 그런 어려움은 잘 떠오르지 않았다. 오히려 멘티들과 함께했던 순간들이 하나씩 생각났고, 마지막 수업이 오지 않았으면 좋겠다는 생각까지 들었다."),
+          P("마지막 인사를 나누던 순간, 한 멘티가 내게 물었다."),
+          Q("“선생님, 다음번 멘토링에서도 선생님이랑 할 수 있어요?”"),
+          P("그 말을 듣는 순간 마음이 울컥했다. 다음에도 나와 함께하고 싶다는 멘티의 말이 정말 고마웠다. 처음에는 대화조차 어려웠던 멘티와도 이제는 헤어짐을 아쉬워할 만큼 가까워졌다는 사실이 감격스러웠다. 그동안 멘티들에게 더 좋은 수업을 해주기 위해 고민하고 노력했던 시간들이 떠올랐다. 멘티들에게도 나와 함께한 시간이 좋은 기억으로 남았다는 생각에 큰 보람을 느꼈다."),
+          P("멘토링이 끝난 뒤에도 종종 연락을 주는 멘티가 있다. 어느 날 그 멘티는 나와 함께 풀었던 문제집의 남은 부분도 지금 열심히 풀고 있다며, 공부를 열심히 하고 있다고 이야기해 주었다. 그 말을 듣고 정말 뿌듯했다. 함께 공부했던 시간이 끝난 뒤에도 멘티가 스스로 공부를 이어가고 있다는 사실이 기뻤다. 내가 준비했던 수업이 멘티의 공부 습관과 일상에 좋은 영향을 주었다는 생각도 들었다."),
+          P("이번 멘토링을 통해 나는 보람과 책임감을 얻었다. 멘티들의 눈높이에 맞춰 수업을 준비하고, 각자의 이해 속도에 맞춰 설명하는 과정에서 가르치는 일에는 많은 고민과 노력이 필요하다는 것을 배웠다. 또한 대학 생활과 다섯 명의 멘티를 위한 수업을 병행하면서도 약속한 수업을 책임지고 진행하는 과정은 나를 더욱 책임감 있는 사람으로 성장시켰다."),
+          P("무엇보다 멘토링을 통해 오래 기억하고 싶은 것은 멘티들과 나눈 시간이다. 처음에는 마음을 열지 않던 멘티가 먼저 말을 걸어오고, 수업이 끝나는 것을 아쉬워하고, 다음에도 함께하고 싶다고 말해 주기까지의 과정이 아직도 기억에 남는다. 멘티들에게 관심을 가지고 다가갔던 시간이 좋은 관계로 이어졌다는 사실이 참 감사하다."),
+          P("다섯 명의 멘티와 함께했던 시간은 끝났지만, 그때의 기억은 오래 간직하고 싶다. 누군가를 가르치기 위해 준비하고 노력했던 시간, 서로에게 조금씩 마음을 열었던 시간, 그리고 마지막 인사를 아쉬워했던 순간까지. 이번 국방부 온라인 멘토링은 나에게 좋은 멘토가 되기 위해서는 책임감과 진심이 필요하다는 것을 알려준 소중한 경험으로 남았다.")
+        ],
+        toc: [
+          { label: '수기', href: '#sec0' },
+          { label: '함께한 기록', href: '#record' }
+        ],
+        recs: [
+          { src: './assets/5328007c09b2963ff5ab24cb50231a96.jpg', alt: '화상 수업 화면에 멘토와 멘티 두 명이 손으로 브이를 하는 모습. 얼굴은 오렌지와 레몬 그림으로, 이름은 검은색으로 가림', cap: '화상으로 만난 수업 시간' },
+          { src: './assets/1b451f390d53c59d3927357af943b666.jpg', alt: '태블릿에 화상 수업 화면과 필기 화면을 함께 띄워 둔 모습. 멘티 얼굴은 오렌지 그림으로 가림', cap: '태블릿으로 필기하며 진행한 수업' },
+          { src: './assets/d10fca76a44826362fc04201586811c6.jpg', alt: '전자칠판에 멘티가 빨간 하트와 함께 남긴 손글씨 인사', cap: '전자칠판에 멘티가 남긴 하트와 인사' },
+          { src: './assets/09e6aea348935e24d6066ed3607a3e9d.jpg', alt: '마지막 수업 날 전자칠판에 멘티가 남긴 글, 벌써 마지막 날이라 다음에 또 만나고 싶다는 내용', cap: '마지막 수업 날 멘티가 남긴 글' },
+          { src: './assets/a7ee35694667a69b21015cbb0d6ab626.jpg', alt: '수업이 끝난 뒤 멘티가 선생님이 보고 싶다고 보낸 문자 메시지 화면. 멘티 이름은 가림', cap: '수업이 끝난 뒤 멘티가 보낸 문자' }
+        ]
+      },
+      {
+        g: 2, tier: '우수상', name: '신O윤', title: '정답을 훔치던 아이에게\n틀릴 용기를 가르치다', tagline: '초등 5학년 수학 멘티, 24회차 수업', stroke: '#36BDB4', strokeOp: 0.6,
+        blocks: [
+          H("어른들의 부정행위, 그리고 12살 아이의 고백", true, 'sec0'),
+          P("최근 세무사 시험이나 LEET 등 국가 최고 난이도의 시험에서 ‘AI’ 부정행위가 적발되며 사회의 뜨거운 감자입니다. 어른들마저 정직한 과정을 건너뛰고 요행으로 결과만을 훔치려는 이 현상을 보며, 저는 올 여름에 국방부 멘토링에서 만났던 초등학교 5학년 ○○가 자연스레 떠올랐습니다."),
+          P("○○와의 첫 만남은 무척 유쾌했습니다. 간단한 오리엔테이션과 아이스브레이킹 시간 내내 ○○는 자신이 좋아하는 것과 그날 있었던 일들을 재잘재잘 이야기하는 밝고 외향적인 아이였습니다. 아이스브레이킹을 통해 친해지고, 2~3회차 커리큘럼 ‘AI 단추 문제 풀이’를 통해 아이가 약분과 통분 개념에 약하다는 것을 파악했습니다. 이후 4회차부터 본격적으로 수학 진도를 나갔을 때 아이의 영특함은 빛을 발했습니다. 단추 문제 풀이에서 어려워했던 약분과 통분 개념을 스펀지처럼 흡수했고, 풀이 속도가 어찌나 빠른지 단숨에 단원을 마무리하고 다각형의 둘레와 넓이 개념까지 진도를 나갈 수 있었습니다."),
+          P("12회차 무렵, 저는 확신했습니다. “이 아이는 머리가 참 좋고, 수학을 잘하는구나.” 오히려 문제가 너무 쉬워 빠르게 풀다가 잔실수가 발생할 정도였기에 “어떤 문제든 차근차근 정확하게 풀어야 한다”고 거듭 당부하며 수업을 이끌어갔습니다. 하지만 13, 14회차 수업에서 이상 징후가 나타나기 시작했습니다. 아이가 문제를 푸는 속도가 비정상적으로 빨라진 것입니다. 짧은 시간 만에 정답을 외치지만, 직접 풀었다면 바로 튀어나와야 할 중간 계산식이나 사용된 핵심 개념을 전혀 설명하지 못했습니다. 화면 너머로 느껴지는 이질감에 대화를 시도했고, 끝내 아이의 입에서 나온 대답은 제 머리를 하얗게 만들었습니다."),
+          Q("“선생님, 부모님께는 제발 비밀로 해주세요. 사실 AI한테 물어봤어요.”"),
+          H("완벽함의 이면에 숨겨진 불안과 그림자", false, 'sec1'),
+          P("화상 수업방에는 핸드폰으로 들어와서 얼굴을 비추는 카메라로 사용하고, 태블릿으로 전자책을 보며 수업했기 때문에 몰래 전자책 화면을 캡쳐해서 AI에게 정답을 물어본 것이었습니다. 이전에도 AI를 활용해 문제를 풀었냐 물었지만 이번이 처음이라는 아이의 말에, 저는 단호하지만 차분하게 타일렀습니다. “우리 수업은 문제의 정답을 맞히는 게 중요한 게 아니라, 문제를 푸는 과정을 연습하는 시간이야.” 아이도 고개를 끄덕였고, 상황은 일단락되는 듯했습니다."),
+          P("그러나 진정한 위기는 바로 다음 수업인 15, 16회차에서 터졌습니다. 6단원 단원 평가를 진행하는데, 아이가 또다시 답만 덩그러니 구한 채 풀이 과정을 엉터리로 설명했습니다. 오랜 추궁 끝에 밝혀진 진실은 더욱 충격적이었습니다. 이번에는 AI가 아니라, 제가 앞서 다른 문제를 설명하며 적어두었던 답과 풀이를 그대로 베껴 자신의 것인 양 거짓말로 포장한 것이었습니다. 활발한 성격으로 수업 내내 장난을 치며 적극적으로 참여하는 친구였고, 그날도 거짓말을 하고 있을 것이라고는 상상치도 못할 정도로 평소와 똑같이 장난을 치고, 농담을 하며 수업에 참여했습니다. 문제는 잘 풀지만 장난기가 많은 아이. 그날 ○○의 엇나간 태도는 결국 방문 밖에서 수업을 지켜보시던 부모님께 발각되고 말았습니다. 수업이 끝난 늦은 저녁, 제 휴대전화로 장문의 문자가 도착했습니다."),
+          M("“선생님.. 오늘 ○○가 보인 태도에 대하여.. 사과드립니다. 수업을 종료 후 아이에게 잘못된 태도에 대하여 이야기를 하였고.. 신중히 행동하기로 단도리 하였습니다. 다시 한번 죄송합니다.”"),
+          N("(실제로 멘티의 부모님께서 보내주신 문자 내용입니다.)"),
+          P("문자를 읽으며 제 마음은 한없이 무거워졌습니다. 부모님께 크게 혼났을 아이를 생각하니, 수업 중 제게 혼나면서도 “제발 부모님께는 말하지 말아 달라”고 거듭 이야기하던 ○○가 떠올랐습니다. 아이는 대체 왜 그렇게 부모님을, 그리고 혼나는 것을 무서워했을까요. 저는 ○○가 평소 풀던 난도 높은 응용 문제집들이 생각났습니다. 그 정도의 문제집을 풀고 있다면 주변에서 “공부 잘한다, 똑똑하다”는 칭찬들을 들어왔을 겁니다. 그러한 칭찬들에 12살 아이는 “나는 완벽해야 한다”, “나는 틀리면 안 되는 사람이다”라는 압박감을 느끼고 결국 AI의 힘을 빌리거나 풀이를 베껴서라도 정답을 맞추려고 한 것은 아닐까 하는 생각에 도달했습니다. 그리고 부모님께서 ‘군인’이시니 엄한 집안 분위기에 혼나는 것 또한 무서워진 것이 아니었을까…"),
+          H("학부모의 마음을 두드린 멘토의 고백", false, 'sec2'),
+          P("오랜 고민 끝에, 저는 멘토로서 선을 넘는 것일지도 모르지만, 멘티의 부모님께 긴 문자를 하나 드렸습니다. 부모님께는 말하지 말아달라고 했던 ○○의 말도 생각났고, ○○의 장난스러웠던 태도는 ○○가 적극적으로 참여하길 바라며 장난스러운 분위기로 수업을 진행했던 제 문제라고 생각됐기 때문입니다."),
+          M("“문자 주셔서 감사합니다. 부모님께서 사과하실 일 아니십니다. ○○가 활발한 아이여서 저도 일부러 장난스럽게 농담을 하며 수업을 진행했던 점이 영향이 간 것 같아 깊이 사과드립니다. 조심스럽습니다만, ○○가 틀리는 것에 신경을 많이 쓰는 것 같습니다. 원래도 공부를 잘하던 아이 같아 보여서, ‘완벽해야 한다, 틀리면 안 된다’고 생각하는 것 같습니다. 부모님께서 ‘틀려도 괜찮다’, ‘틀리면서 배우는 것이다’와 같이 ○○가 보다 너그럽게 실수를 다룰 수 있게 지도해주셨으면 좋겠습니다. 실은 저도 어릴 적에 완벽함에 갇혀있었고, 학원에서 공부할 때 풀이를 몰래 훔쳐서 외우는 등의 행동을 보였습니다. 부모님께 혼나기도 했지만, 제가 크게 실패했을 때 괜찮다고 다독여주신 이후 좋아진 것이 컸습니다. 이번 행동이 혼날 일은 맞지만, 저도 수업에서 많이 혼냈으니 부모님께서는 아이를 다독여주셨으면 좋겠습니다.”"),
+          N("(실제 문자를 짧게 요약한 내용입니다.)"),
+          P("행여나 불쾌해하시지 않을까 조마조마했던 제 걱정은, 얼마 지나지 않아 도착한 부모님의 답장으로 눈 녹듯 사라졌습니다. 형식적인 화상 연결을 넘어, 멘토와 멘티, 그리고 학부모가 진정한 의미로 마음을 열고 연대하게 된 결정적인 순간이었습니다."),
+          M("“외동이다 보니 항상 예의에 대해 좀 엄하게 아이를 다그치다 보니 혼나는 것에 두려움이 컸나 봅니다. ○○가 틀리는 것과 지는 것에 대해 받아들이는 것을 어려워하여 (중략) 멘토님의 말씀처럼 집에서도 좀 더 틀린 것에도 무던해지는 아이가 될 수 있도록 돕겠습니다. 늦은 시간 소중한 이야기 감사했습니다.”"),
+          H("정답을 맞히는 수업에서, ‘틀리는 것을 연습’하는 수업으로", false, 'sec3'),
+          P("다음 수업 전, 저는 굳은 결심을 담아 수업 안내 문자를 보냈습니다."),
+          M("“이번 수업부터는 차근차근 문제를 하나씩 같이 풀어보며, 문제를 생각하는 과정을 익히고, 틀려도 괜찮다는 것을 천천히 인지시켜 주려고 합니다.”"),
+          P("수업 방식은 완전히 달라졌습니다. 저는 문제를 틀렸을 때 결코 실망한 기색을 보이지 않았습니다. 오히려 “아깝다! 이 과정까지 생각한 건 정말 잘했어!”라고 칭찬하며, “○○아, 틀려도 괜찮아. 우리는 일부러 틀리는 걸 연습하는 거야. 지금 마음껏 틀려봐야 나중에 진짜 정답에 가까워질 수 있어”라고 쉼 없이 다독였습니다. 아이가 스스로 정답에 도달할 수 있도록 징검다리 같은 힌트만을 주며 기다렸습니다."),
+          P("문제를 푸는 모든 과정을 천천히 단계적으로 함께 풀어나가니 남아있던 수업 8회차를 모두 마친 ○○는 많이 변해 있었습니다. ○○는 이전보다 확연하게 문제를 틀려도 위축되거나 숨지 않았습니다. 오히려 “아쉽다! 쌤, 제가 다시 풀거에요! 힌트 주지 마요!”라며 적극적으로 나서는, 본연의 맑고 당찬 아이로 돌아왔습니다. 화면 너머로 태블릿을 뚫고 들어갈 것처럼 문제를 다시 풀어보는 모습을 보며 제 가슴 한구석은 벅찬 감동으로 채워졌습니다."),
+          H("서로의 내일을 바꾼 경험과 앞으로의 내일", false, 'sec4'),
+          P("모든 과정이 아름답게 마무리되었지만, 멘토링 초반에 ○○의 AI 활용을 미연에 방지하지 못했던 점은 AI와 데이터를 공부하는 전공자로서 여전히 뼈아픈 아쉬움으로 남습니다. 비대면 화상 환경이라는 구조적 한계 속에서, 앞으로의 멘토링은 멘토 개인의 직감에만 의존할 것이 아니라 체계적인 안전망을 갖추어야 함을 깨달았습니다. 현장에서 부딪히며 얻은 대안은 두 가지입니다. 첫째, 멘티가 직접 선생님이 되어 사용한 개념과 풀이의 논리를 말로 설명하게 하는 거꾸로 교실(Flipped Learning) 기반의 구두 설명법입니다. 둘째, 문제 풀이 시간만큼은 멘티의 전자기기 화면 전체 공유를 의무화하여 웹 브라우저나 외부 챗봇으로의 이탈을 차단하는 것입니다."),
+          P("이러한 실무적인 깨달음 못지않게, 이번 24회차의 경험은 제 내면에도 깊은 궤적을 남겼습니다. 멘토링을 시작하기 전, 저는 이것이 단지 지식을 전달하는 일방향적인 봉사라고만 생각했습니다. 내향적이거나 억지로 참여하는 멘티를 만나면 어쩌나 걱정하기도 했습니다. 하지만 매 회차 화면 너머로 저를 기다려주던 12살 ○○는, 오히려 제게 ‘한 아이의 내면을 들여다보고 고민해야 하는 교육자의 태도’를 가르쳐 주었습니다."),
+          P("멘토링이 끝난 다음 날, 저희는 초반에 참여했던 “국방부 멘토링 로그-인생네컷” 이벤트에서 당당히 ‘케미상’을 수상했습니다. 수상 소식을 전해드리자 ○○ 부모님께서는 따뜻한 안부 문자를 보내주셨습니다."),
+          M("“멋진 콤비였네요. 24회차 동안 산만한 저희 아들 가르쳐 주시느라 고생 많으셨어요. ○○도 도움이 많이 되었던 시간이라고 하더라구요. ○○를 이쁘게 봐주셔서 감사합니다.”"),
+          P("돌이켜보면 지난 24번의 만남은 지식을 일방향적으로 전달하는 시간이 아니라, 서로가 가진 문제 해결 방식을 성찰하고 교정해 나가는 상호 성장의 과정이었습니다. 저는 완벽해야 한다는 압박감에 갇혀 AI로 정답을 훔치던 12살 아이에게, 결과보다 과정이 중요함을 인지시키며 ‘틀릴 용기’를 가르쳤습니다. 반대로 아이는 논리와 데이터로만 상황을 통제하려던 제게, 표면적인 문제 행동 이면에 숨겨진 불안감을 들여다보고 학부모와 소통할 수 있는 ‘교육자로서의 용기’를 주었습니다."),
+          P("“멋진 콤비였네요”라는 ○○ 부모님의 문자는 이 멘토링의 본질을 가장 잘 설명해 주는 한 마디였습니다. 우리는 일방적으로 가르치고 배우는 수직적인 멘토멘티가 아니라, 함께 대안을 찾아낸 훌륭한 파트너였습니다. 오답을 두려워하던 아이가 실수를 학습의 자연스러운 단계로 받아들이게 된 것, 그리고 제가 비대면 화상 환경이라는 구조적 제약을 넘어 한 아이의 학습 태도를 변화시킨 것은 단기적인 성적 향상 이상의 의미를 지닌다고 생각합니다. 단지 얄팍한 지식을 나누는 것을 넘어, 서로의 부족한 점을 채워주며 내일을 더 나은 방향으로 바꾸어 놓은 이 24번의 치열했던 성장의 기록을, 저는 앞으로 마주할 수많은 도전 속에서도 오래도록 잊지 못할 것입니다.")
+        ],
+        toc: [
+          { label: "어른들의 부정행위, 그리고 12살 아이의 고백", href: '#sec0' },
+          { label: "완벽함의 이면에 숨겨진 불안과 그림자", href: '#sec1' },
+          { label: "학부모의 마음을 두드린 멘토의 고백", href: '#sec2' },
+          { label: "정답을 맞히는 수업에서, ‘틀리는 것을 연습’하는 수업으로", href: '#sec3' },
+          { label: "서로의 내일을 바꾼 경험과 앞으로의 내일", href: '#sec4' }
+        ],
+        recs: []
+      },
+      {
+        g: 3, tier: '우수상', name: '여O후', title: '서로를 바꾼 화면 속 만남', tagline: '초등 4학년부터 중학교 2학년까지 멘티 7명과 함께한 5개월', stroke: '#36BDB4', strokeOp: 0.6,
+        blocks: [
+          P("EBS 국방부 온라인 멘토링에 합격하고 멘토링 교육을 받을 때 나는 솔직히 걱정이 많았다. 작년에 EBS 강원 멘토링에서 멘티 학생들과 수업을 진행하며 다양한 경험과 보람을 얻었다. 그러나 이번에는 나라를 지키기 위해 헌신하시는 군인분들의 자녀, 그것도 초등학교 4학년부터 중학교 2학년까지 서로 다른 시기를 지나는 학생들에게 내가 무슨 도움이 될 수 있을지 확신이 없었다. 하지만 5월부터 9월까지 약 5개월간 멘티 학생들과 함께한 멘토링을 마친 지금 이 소중한 시간이 누구보다 나 자신을 변화시켰다고 말할 수 있다.", 'sec0', true),
+          P("온라인으로 만난 멘티 학생과의 첫 만남은 어색했고 솔직히 학생이 멘토링을 잘 따라올 수 있을지 의문도 들었다. 군인이라는 직업의 특성상 부모님께서 발령받은 곳으로 자주 이동해야 하고 그로 인해 전학이 잦아 공부에 몰두할 수 있는 환경을 갖추기 어렵다고 생각했기 때문이다. 그래서 온라인 멘토링으로 교육 격차를 해소하려는 이 사업의 취지에 공감했다. 그런 환경 속에서도 학생들은 처음 보는 외부인과 함께 공부하는 낯섦과 공부하기 싫은 마음을 스스로 다잡았다. 용기를 내어 멘토와 함께 공부해 보겠다는 의지로 화면 앞에 앉아 주었다. 그 모습이 무엇보다 존경스럽고 고마웠다. 나는 멘티 학생들을 위해 온라인 멘토링 OT에서 얻은 정보를 바탕으로 학교 생활에 대한 정보나 조언, AI제작 시험지를 통해 얻은 학생의 학력 향상을 위한 조언을 준비해 갔다. 하지만 직접 멘티 학생과 대화를 나누어 보니 학생들에게 진정으로 필요한 것은 자신의 이야기를 들어 줄 사람이라는 것을 곧 알게 되었다. 그래서 준비해 간 자료보다는 멘티 학생들의 진솔한 이야기에 집중하기로 했다."),
+          P("여러 멘티 학생 중 가장 기억에 남는 이야기는 멘티 ○○ 학생의 공부와 학창 생활에 대한 고민이다. 그날 ○○ 학생은 “최근에 이사를 와서 전에 다니던 학교 친구들과 헤어졌어요. 새로운 학교에는 적응이 잘 안 되고 공부에도 집중이 안 돼요. 어떻게 하면 좋을까요?”라고 말했다. 그 말을 듣는 순간 온라인 멘토링이 단순한 학습 정보 전달에 그치지 않고 멘티 학생의 미래에 큰 영향을 줄 수 있다는 사실을 깨달았다. 나는 먼저 환경에 휩쓸리지 않으려면 꾸준히 공부할 수 있는 루틴을 만들어 외부 상황에 흔들리지 않는 것이 중요하다고 답했다. 학교 생활에서는 새로운 친구들을 진심으로 배려해 주고 전학생인 만큼 먼저 다가가려는 노력이 필요하다고 덧붙였다. 내 답변이 학생에게 도움이 되지 못하면 어쩌나 하는 걱정도 가슴 한켠에 있었지만 화면 속 ○○ 학생의 표정이 밝아지는 것을 보니 안심이 되었다."),
+          P("시간이 흐르면서 ○○ 학생은 달라졌다. 매주 1시간씩 진행한 온라인 멘토링에서 우리는 EBS 교재로 함께 공부했다. 수업 도중 10분 정도는 ○○ 학생이 학교 생활에 대한 여러 가지 이야기를 들려주며 조언을 구하곤 했다. 초반에는 내가 조언한 대로 친구들에게 먼저 다가가는 일을 어려워했지만 꾸준한 조언과 응원으로 용기를 낼 수 있도록 도왔다. 그 결과 멘토링 중후반부에는 쉬는 시간마다 이야기를 나누는 친구들이 많이 생겼다는 반가운 소식을 전해 주어 정말 기뻤다. 멘토링 마지막 날에는 친구들과 함께 영화관에 가서 정말 즐거웠다는 말을 들었다. 내 조언이 ○○ 학생의 학교 생활에 큰 도움이 된 것 같아 뿌듯했다."),
+          P("온라인이라는 환경은 때로 아쉬움도 남겼다. 웹사이트가 갑자기 오작동해 줌이나 네이버 웨일 같은 다른 온라인 회의 서비스를 이용해야 하는 불편도 있었다. 또한 인터넷 연결이 좋지 않아 질문과 대답 사이의 간격이 길어지면서 현장감을 충분히 전하지 못한 점도 아쉬웠다. 그러나 그 거리를 좁히기 위해 더 오래 기다리고 더 자주 피드백을 주었다. 그렇게 쌓인 시간은 물리적 거리보다 훨씬 가까운 신뢰가 되었다."),
+          P("멘토링은 내가 일방적으로 주기만 하는 시간이 아니었다. ○○ 학생을 비롯한 7명의 멘티를 만나며 나는 멘토의 역할이 아는 지식을 전달하는 데 그치지 않는다는 것을 알게 되었다. 멘티의 이야기와 고민에 귀를 기울이고 나의 인생 노하우를 나눠 주며 응원하는 것이 멘토의 진짜 역할이었다. 누군가에게 도움이 되고자 시작한 일이 결국 나를 가장 많이 성장시켰다. 서로를 바꾼다는 말은 이제 내가 직접 경험한 사실이다."),
+          P("멘토링은 끝났지만 서로의 이야기는 끝나지 않았다. 언젠가 나와 함께한 멘티들이 각자 꿈꾸는 모습으로 성장하기를 응원한다. 그리고 나 역시 이번 경험을 바탕으로 다른 사람에게 긍정적인 영향을 주는 사람이 되도록 계속 노력하고 싶다. 화면 너머에서 만난 소중한 인연에 진심으로 감사한다.")
+        ],
+        toc: [
+          { label: '수기', href: '#sec0' }
+        ],
+        recs: []
+      },
+      {
+        g: 4, tier: '우수상', name: '방O선', title: '학생들과 함께 걸어온\n소중한 배움의 여정', tagline: '국어를 가르친 3년째 군자녀 멘토링', stroke: '#36BDB4', strokeOp: 0.6,
+        blocks: [
+          P("올해로 EBS 군자녀 멘토링을 맡은 지 3년이 되어간다. 본격적인 이야기에 앞서 나에 대한 소개부터 하려고 한다. 나는 교사를 꿈꾸며 원하던 학교의 사범대학교에 가기 위해 세 번의 수능을 치렀다. 아쉽게도 원하던 학교에는 가지 못했지만, 위축되지 않으려고 많이 노력했다. 이 경험을 잘 녹여 학생들에게 분명한 가치를 전하고 싶었기 때문이다. 항상 노력한 만큼 결과가 나오지는 않지만, 그럼에도 최선을 다해 보라고 말해 주고 싶었다. 내 지식과 경험, 그리고 이야기를 전할 수 있는 활동이 무엇일까 고민하던 차에 학과 단체 채팅방에 ‘EBS 군자녀 멘토링’ 공고가 올라왔다. 보자마자 지원했고, 면접을 거쳐 운 좋게 최종합격했다.", 'sec0', true),
+          P("나는 영어교육과에서 윤리교육과 복수전공을 하며 윤리교사를 꿈꾸고 있지만, 멘토링에서는 국어과목을 맡아서 가르쳤다. 내가 가장 열과 성을 쏟은 과목이자, 숱하게 배신당하면서도 끝내 노력만큼의 결과를 돌려준 과목이 국어였기 때문이다. 정말 많은 시간 동안 입시판에 몸을 담근 사람으로서 학생들이 어째서 국어를 어려워하고, 성적이 잘 오르지 않는지 잘 안다. 영어 같은 경우는 사실 학생 스스로도 문제를 파악할 수 있다. 당장 읽히지 않으면 영어단어를 모른다는 것이고, 영어단어는 아는데 해석이 안 된다는 것은 글의 구조를 파악하지 못하고 있는 것이다. 그렇다면 원인을 스스로 진단하고 고쳐 나갈 수 있다. 그러나 국어는 다르다. 한글을 읽을 수 있고, 글도 읽히긴 읽히는데, 문제는 풀리지 않고 풀어도 다 틀린다. 그러니 무엇이 문제인지 스스로 파악하기가 어렵다. 나는 바로 이 지점을 도와주고 싶었다. 글을 읽을 때 어떤 시야로 글을 읽어나가야 하는지, 문제와 선지를 어떤 순서로 풀어야 하는지를 알려주고 싶었다. 나는 국어교육과가 아니었기 때문에 이 몸에 새겨진 감각이 사라지기 전에 최대한 많은 것을 전해주고 싶었다. 그렇게 시작한 멘토링이 올해로 벌써 3년째이다. 영어교육과에 진학하고 영어학을 전공하다 보니 과목을 영어로 바꿀까 고민한 적도 있다. 하지만 수능 국어를 풀어 볼 때마다 아직 나의 방법이 유효하구나 싶은 생각에 끝까지 국어를 맡았다."),
+          P("첫 해의 군자녀 멘토링은 지금에 비하면 다소 혼란스럽기는 했다. 수업 프로그램(줌이나 구글미트)을 직접 정해 시작 사진과 끝 사진을 촬영하고, 매번 보고서 사이트에 접속해 보고서를 작성해야 했다. 매번 사이트 주소를 학생들에게 보내 주고 사진을 찍어야 하는 점이 조금 부담이었다. 반면 올해는 독자적인 멘토링 사이트가 생겨서, 수업이 끝나면 바로 보고서를 작성할 수 있고 필요한 공지사항도 그 사이트에 바로바로 올라온다. 덕분에 혼선이 크게 줄고 훨씬 편하게 멘토링을 이어 갈 수 있었다."),
+          P("이제부터 나의 멘토링 방식을 이야기해 보려 한다. 나는 항상 OT에 ‘제발 질문 많이 해주세요’라고 부탁하는 편인데, 첫 해는 열정적인 학생들이 많아 적극적으로 질문해 주었고 다른 과목까지 물어본 덕분에 ‘소통왕’이라는 상도 수상했던 기억이 난다. 지금은 진행하지 않지만 첫 해는 운영 측에서 다양한 상을 만들어 수여했다."),
+          P("내가 3년 동안 변치 않고 해 온 것은 설문조사이다. OT, 12회차, 전 회차 종료 후, 이렇게 총 3번을 진행한다. 학생들에게 대면으로 물어보면 바로 답하지 못하는 경우가 많고 낯을 가리는 학생이 많아 조금 더 편하게 답해주었으면 하는 마음에 설문조사를 애용하게 되었다. OT 후 설문조사에서는 어떤 선생님이 편한지, 수업은 어떤 식으로 해 주었으면 좋겠는지, 당부하고 싶은 점이 있는지 묻는다. 12회차에는 수업에 잘 따라오고 있는지, 수업 방식에 건의가 있는지, 선생님이 고쳤으면 하는 점은 무엇인지 묻는다. 마지막 설문에서는 선생님의 가르침이 도움이 되었는지, 선생님의 장점과 단점은 무엇인지 등을 묻는다. 이 설문조사 결과를 바탕으로 학생 개개인이 선호하는 선생님의 태도와 수업 방식에 맞추어 수업을 각자 다르게 진행했다. 그러자 학생들이 나를 더 편하게 대하고, 질문도 적극적으로 하게 되었다. 무엇보다 3년 내내 설문 답변에 빠지지 않고 나온 말이 ‘선생님이 친절하고 나한테 잘 맞춰주어서 편하고 재밌었다.’였다. 실제 교육 현장처럼 다수의 학생들을 한꺼번에 만나는 것도 아니고, 3~4명 정도의 소수 학생이라면 충분히 개개인의 성향에 맞춘 수업을 구성할 수 있다는 자신이 있었다. 그래서 모든 학생들에게 똑같은 커리큘럼을 적용하지 않았다."),
+          P("올해 맡은 학생들을 예로 들어 보겠다. 먼저 ○○ 학생은 평소 학교 수업조차 따라가기 힘들어했다. 그래서 교과서 수업부터 문학 개념어 수업, 그리고 기초 문법 수업 총 세 가지로 구성하여 수업을 꾸렸다. 내 말 한 마디 한 마디를 이해하고 따라오는 데에도 어려움이 있어서 최대한 천천히 말하고, 수업 진도를 빼려 하기보다 복습 위주로 수업하려 애썼다. 그 결과 본의 아니게 문학 개념어 교재만 총 30번 가까이 읽어보게 되었고, 학생이 장난삼아 ‘노이로제 걸릴 것 같다’라고 말할 정도로 복습을 시켰다. 그러던 어느 날 학생이 ‘하루도 학교 수업이 이해된 적이 없었는데, 선생님이랑 수업하고 나서 처음으로 학교 수업이 이해가 가서 재밌게 듣고 왔어요.’라고 말해주었다. 그 뒤로는 몰라보게 내 수업을 잘 따라왔고, 나와 하는 수업이 재밌다는 말도 먼저 해주었다."),
+          P("다음으로 ○○ 학생은 나와 같은 교사를 꿈꾸는 학생이었다. 나 역시 고등학교 3년 내내 교사를 꿈꾼 학생이었기에, 민감한 사항은 모두 가린 내 생활기록부를 보여주었다. 세특과 진로 활동은 어떻게 쓰면 되는지를 세세하게 알려주고 생활기록부가 전체적으로 어떻게 구성되는지도 설명해주었다. 또한 요즘 교육 트렌드를 고려해보았을 때 어떤 인재상을 선호하는지도 알려주었다. 이 학생은 시험 평균 80점 정도의 중상위권으로 내 수업을 따라오는 데 큰 문제가 없어, 기본 커리큘럼을 구성하고 진행했다. OT, 진로 멘토링, 생활기록부 살펴보기, 문학 개념어, 뉴런 교재 수업, 모의고사 풀이 수업을 순차적으로 진행했고 벅차거나 어려워서 따라오지 못하는 경우는 없었다."),
+          P("마지막으로 ○○ 학생의 경우 학교에서 전교 1등을 하고 있고, 의대를 지망하는 학생이었다. 속으로 ‘올 게 왔구나!’ 싶었다. 항상 학생들에게 고등학교 1학년 모의고사를 풀게 할 때마다 너무 어려운 건 아닐지 조심스러운 마음이 있었는데, 이 학생은 평소에도 선행 학습을 해온 학생이라 부담 없이 어려운 코스로 커리큘럼을 구성할 수 있었다. OT, 진로 멘토링, 생활기록부 살펴보기, 문학 개념어, 중세 문법, 필수 문학 작품, 모의고사 풀이 순으로 진행했다. 어려운 내용을 가르칠 때마다 ‘어려운 걸 배우는 게 너무 좋고, 선생님 수업이 저랑 너무 잘 맞아서 좋아요.’ 라고 말해 주는 기특한 학생이었다. 필수 문학 작품은 실제로 내가 수험생활을 하면서 가장 어렵다고 느낀 작품들만 골라 배우는 수업이었고 모의고사도 고등학교 1학년 모의고사였는데, 아무 문제 없이 정말 잘 따라와주어 기뻤다."),
+          P("이처럼 학생의 수준에 따라 각기 다른 커리큘럼과 수업 방법을 적용했는데, 결론적으로 모두 잘 따라와 주었다. 각자 성장한 모습이 눈에 보여 뿌듯했다. 특히 마지막에 소개한 ○○ 학생은 모든 회차를 마치고 마무리 인사를 나눌 때 ‘정말 이게 마지막 수업인가요? 너무 짧아요. 제가 만났던 국어 선생님 중에 O선쌤보다 잘 맞는 선생님이 없었어요. 너무너무 아쉬워요.’라고 말해주었다. 나는 기특한 마음에 ‘언제든지 연락줘. 무료로 얼마든지 과외해줄게.’라고 기쁘게 화답했던 기억이 난다. 뿐만 아니라 이 학생은 나와의 수업 후에 ‘중학교 시험이 너무 쉽게 느껴진다’라고 말하며 수업 중에 100점 맞은 국어 시험지를 자랑한 적이 있어서, 내 수업이 정말 의미가 있었구나 싶었다."),
+          P("이제 내가 어떤 방식으로 가르치며 학생들의 성적을 올렸는지 간략히 소개하려 한다. 첫 번째로는 문학 개념어 수업이다. 학생들이 학교 수업이든 모의고사든 문학 작품을 이해하기 위해서는 다양한 개념어를 알아야 한다고 생각했다. 고등학교에 올라갔는데 선생님이 ‘얘들아, 이건 의인법이야. 이건 비유야. 이건 활유법이야.’라고 설명해도 그게 무슨 뜻인지 모르면 도무지 이해할 수 없다. 혼자 공부할 때도 마찬가지이다. 책에 여러 가지 문학 개념어가 적혀있어도 뜻을 모르면 문학작품을 입체적으로 이해하기 어렵다. 이를 위해 3년 동안 가르친 모든 학생들에게 공통으로 문학 개념어 수업을 했다. 교재는 내가 직접 제작했다. 아주 기초적인 문학 용어부터 시작해서 고등학교 수준의 문학 작품을 이해하는 데 필요한 모든 개념어를 정리해두었다. 고등학교에 올라가서도 이런저런 책 대신 이 교재 한 권으로 단권화하길 바라는 마음에 열과 성을 다해 제작했다. 설문조사에서도 대다수의 학생이 가장 도움이 된 수업으로 문학 개념어 수업과 모의고사 풀이 수업을 꼽았다."),
+          P("다음으로는 필수 문학 작품 수업이다. 이 수업에서는 최대한 어려운 문학 작품만 골라 학생이 실전에서 이렇게 어려운 시를 맞닥뜨렸을 경우 어떻게 접근하고 문제를 풀어야 하는지 설명하려 했다. 배경지식을 쌓을 수 있도록 아주 상세히 설명해주었고, 고등학교 필수 작품인 사미인곡도 아주 자세히 수록했다. 이 수업의 교재 역시 내가 직접 제작했다."),
+          P("마지막으로는 내가 가장 공들여 준비한 모의고사 수업이다. 나는 문학과 비문학을 서로 다른 방법으로 가르치면 학생들이 혼란스러워한다는 걸 누구보다 잘 안다. 그동안 수많은 국어 문제를 풀면서 내가 깨달은 바는 결국 하나다. ‘글을 잘 읽자.’ 글을 유기적으로 읽고, 항상 뒷 내용을 예상하면서 읽고, 문제를 예상하면서 읽는 것이 전부다. 간단하다. 하지만 나는 이걸 깨닫는 데까지 수없이 많은 노력과 시간이 필요했다. 그렇기 때문에 내가 가르치는 학생들에게는 이걸 최대한 일찍 전해주고 싶었다. 나는 복잡한 방법론을 추구하지 않는다. 정말 내가 글을 읽어 나가는 시야를 공유하고 싶었다. 그래서 중학교 3학년 수준의 학생들도 충분히 따라올 수 있으리라 생각했고, 실제로 3년 동안 내가 가르친 학생들의 대다수가 국어 성적이 올랐다."),
+          P("이 원칙을 문학 문제에 적용한 풀이 방식은 이렇다. ① 작가와 제목 확인 ② 발문 확인 ③ 의미를 파악하기 전 선지에서 묻는 말의 참과 거짓 판단 ④ 의도를 비틀어둔 선지는 보기나 본문에서 근거를 확인해서 판단 ⑤ 그래도 모르겠으면 선지 옆에 o, x, △를 표시해두고, 발문이 틀린 것을 찾으라는 경우 x를 정답으로 처리한 뒤 추후 복습. 또 문학작품과 문제를 왔다 갔다 하지 말고, 작품을 읽어 내려갈 때부터 개념어를 확인하며(여기서는 역설이 쓰였구나. 여기는 의인법이야.) 시간을 최대한 단축한다. 이 방법을 모의고사 수업까지 적용하며 학생들이 반복해서 몸에 익히도록 했다."),
+          P("결론적으로 어느새 3년 동안 군자녀 멘토링을 이어 오고 있다. 아무것도 모르던 대학교 1학년이 이제는 임용고시를 앞둔 대학교 3학년이 되었다. 첫 해는 나도 학생들도 서툴렀다. 두 번째 해에는 공부에 관심이 많은 학생들이 많아 나도 욕심을 부려 어려운 내용까지 수업했다. 세 번째 해에는 학생들의 학습 편차가 가장 컸지만 다들 큰 무리 없이 잘 따라와 주었다. 해가 거듭될수록 학교에서 배운 다양한 교육 방법을 적용할 수 있었고 단순한 지식 전달자가 아닌 동반자로서 유쾌하게 수업을 진행할 수 있어 뿌듯했다. 선생님이 딱딱한 지식 전달자가 되면 학생들이 부담을 느끼거나 수업에 흥미를 잃을 것이라 생각해서, 최대한 유쾌하고 친절한 선생님이 되려고 노력했다. 나는 평균 학점 4.19로 학교 공부에 힘을 쏟고 있고 복수전공까지 하고 있어서, 따로 아르바이트를 할 시간과 여력은 없었다. 그러나 이 EBS 활동 덕분에 편하게 학업과 멘토링을 병행할 수 있었다. 무엇보다 군자녀 멘토링 활동이 나에게 꼭 필요했던 이유는 가르치는 경험 때문이다. 이런 경험을 쌓으려면 학원이나 과외밖에 방법이 없는데, 그럴 여유까지는 없었다. 덕분에 매년 감사함을 느끼며 활동하고 있다. 첫 해에는 담당자분과 카카오톡으로 뉴런 교재는 어땠는지, 어떤 부분이 불편하고 좋은지 적극적으로 의견을 나누었던 기억이 난다. 그 뒤로 정말 여러모로 편리하게 개선되어, 올해가 가장 편하게 멘토링 활동을 진행한 해였던 것 같다. 내년에도 무사히 EBS 군자녀 멘토링을 할 수 있으면 좋겠다."),
+          P("마지막으로, 지금까지 별 탈 없이 잘 따라와 준 10명의 학생들에게 고맙다는 말을 전하고 싶다. 부디 앞으로의 고등학교 생활에서도 좋은 성적을 거두고, 우리나라를 빛낼 인재가 되길 기대한다.")
+        ],
+        toc: [
+          { label: '수기', href: '#sec0' },
+          { label: '함께한 기록', href: '#record' }
+        ],
+        recs: [
+          { src: './assets/58e01a783ed428eb051d09bcb367457a.jpg', alt: '서울대 의예과 입시 전형과 다중미니면접 대비 전략을 정리한 진로 멘토링 교안', cap: '진로 멘토링 교안 예시: 의예과 입시' },
+          { src: './assets/2bcecaeaddf718c09d5c67716d8d9149.jpg', alt: '교육대학교와 졸업 후 진로를 정리한 진로 멘토링 교안', cap: '진로 멘토링 교안 예시: 교육대학교' },
+          { src: './assets/64f992e37ecb9f5e29311c83282f593d.jpg', alt: '문장 성분을 표로 정리하고 예문으로 연습하는 문법 교재 교안', cap: '문법 교재 교안 예시' },
+          { src: './assets/0c7e4046b4b05f36f634953f0c705636.jpg', alt: '봄, 여름, 가을, 겨울 계절별 시어를 정리한 문학 개념어 교안', cap: '문학 개념어 교안 예시: 계절별 시어' },
+          { src: './assets/8697d4ca31a9928c620a588abdcbe4c7.jpg', alt: '말을 건네는 방식의 판단 기준을 정리한 문학 개념어 교안', cap: '문학 개념어 교안 예시: 말을 건네는 방식' },
+          { src: './assets/d6fe50d2ebd7c6b73197663bc80d74fd.jpg', alt: '사미인곡 본문에 손글씨로 풀이를 적은 필수 문학 작품 교안', cap: '필수 문학 작품 교안 예시' },
+          { src: './assets/4eedc41604e069c8898ca315fa6b6f43.jpg', alt: '수업이 좋았던 점과 아쉬운 점, 마지막 한마디를 적은 학생 설문조사 응답', cap: '학생 설문조사 응답' },
+          { src: './assets/f8e7fce2c1bc281096c9a7c379db50c1.jpg', alt: '가장 도움이 되었던 수업을 묻는 설문조사 결과 막대그래프', cap: '학생 설문조사 결과' },
+          { src: './assets/045c3ea08a6a34bb65c60c199b4303ba.jpg', alt: '마지막 수업 뒤 학생이 멘토에게 보낸 감사 메시지 카카오톡 화면. 학생 이름은 가림', cap: '학생이 보낸 마지막 인사' }
+        ]
+      },
+      {
+        g: 6, tier: '장려상', name: '이O성', title: '같은 시간,\n다섯 개의 속도', tagline: '중학생 4명과 고등학생 1명, 각 24회의 수업', stroke: '#F7A998', strokeOp: 0.7,
+        blocks: [
+          P("멘토링을 시작하기 전, 나는 가르친다는 일이 내가 아는 것을 정확하게 건네는 일이라고 생각했다. 설명은 명료해야 하고, 순서는 틀림이 없어야 하며, 시간은 허투루 쓰지 않아야 한다고 믿었다. 틀린 생각은 아니었다. 다만 절반만 맞는 생각이었다. 올해 5월부터 8월까지 다섯 명의 멘티와 각각 스물네 번의 수업을 마친 지금, 나는 나머지 절반을 안다. 가르친다는 것은 건네기 전에 먼저, 상대가 지금 어디에 서 있는지를 알아보는 일이라는 것이다.", '', true),
+          P("화면 속에서 만난 다섯 아이는 같은 시간을 앉아 있었지만 저마다 다른 속도로 걷고 있었다. 중학교 1학년 세 학생, 중학교 2학년 한 학생, 고등학교 2학년 한 학생. 이 글은 그 다섯 개의 속도를 곁에서 지켜본 기록이고, 그 곁에서 함께 조금씩 달라진 한 멘토의 기록이다."),
+          H("하나. 가장 보람 있었던 순간, 끊지 않고 들어 준 시간", false, 'sec0'),
+          P("이 멘토링에서 가장 보람 있었던 순간을 하나만 꼽으라면 나는 중학교 2학년 학생과 보낸 시간을 말하겠다. 이 학생은 하고 싶은 말이 많은 학생이었다. 궁금한 것도, 들려주고 싶은 이야기도 많아서 수업은 종종 곁길로 흘렀다. 수업 시간을 아껴 쓰고 싶은 마음이 앞서는 멘토에게 그것은 작지 않은 시험이었다. 말을 잘라야 하는지, 들어야 하는지를 매 회차 고민했다."),
+          P("보고서의 특이사항 칸에 나는 그 성향을 이렇게 적었다. 말이 많고 자신의 의견을 적극적으로 내려는 성향이 학생의 강점이자 때로는 수업의 흐름을 흐트러뜨리는 요인이라고. 두 가지가 모두 사실이었기에 어느 한쪽만 적을 수가 없었다. 그리고 나는 고치려 하기보다 쓰기로 했다. 하고 싶은 이야기를 충분히 들어 준 뒤에 자연스럽게 학습 주제로 돌아오는 방식을 택했다. 들어 주는 시간이 길어질수록 아이의 얼굴이 풀리는 것이 화면 너머로도 느껴졌고, 한 번 풀린 아이는 공부 이야기도 귀를 열고 들었다."),
+          P("보람은 그 뒤에 왔다. 후반 회차로 갈수록 이 학생은 대화나 관심사에 깊이 빠져들다가도 스스로 학습 내용으로 돌아오려는 시도를 하기 시작했다. 내가 이끌어 데려온 것이 아니라 아이가 제 발로 돌아온 것이다. 그 순간을 마주했을 때 나는 스물네 번의 기다림이 헛되지 않았다는 것을 알았다. 누군가를 바꾸려 하지 않고, 바뀔 자리를 지켜 주는 일이 이렇게 큰 보람으로 돌아온다는 것을 그때 처음 실감했다."),
+          H("둘. 변화와 성장을 곁에서 지켜본 이야기들", false, 'sec1'),
+          P("변화는 늘 눈에 띄게 오지 않는다. 다섯 아이의 성장은 서로 다른 모양이었고, 그래서 더 오래 기억에 남는다."),
+          P("중학교 2학년 학생의 변화는 말하는 방식에서 나타났다. 초반의 이 학생은 생각이 떠오르는 대로 말하는 학생이었다. 그런데 내가 질문으로 생각을 구조화하도록 도운 뒤로, 후반부에는 자신의 의견을 조리 있게 정리해서 표현하는 능력이 눈에 띄게 향상되었다. 무엇을 생각하는지, 왜 그렇게 생각하는지를 순서대로 말하는 연습은 국어나 영어 공부에만 쓰이지 않는다. 앞으로 학교에서 친구들 앞에서, 언젠가는 사회에서 자기 생각을 전할 때 두고두고 쓰일 힘이다. 표현력과 논리적 사고력이 함께 자란 것이 이 멘토링이 이 학생에게 남긴 가장 큰 선물이라고 나는 생각한다."),
+          P("중학교 1학년 학생 중 한 명의 성장은 조용했다. 스물네 번의 수업 동안 무단결석도, 지각도 한 번 없었다. 수업 중에는 흐트러지는 일이 없었고 숙제도 빠짐없이 해 왔다. 처음에는 보고서에 적을 만한 사건이 없어서 고민했다. 그러나 곧 깨달았다. 아무 일도 일어나지 않는 것처럼 보이는 수업을 스물네 번 똑같이 지켜 내는 것이 얼마나 어려운 일인지를. 나는 매 회차 정해진 학습 분량을 함께 확인했고, 배운 내용을 숙제로 다시 짚어 보게 했다. 처음에는 내가 챙기던 복습이었지만, 어느 순간부터는 그 학생이 스스로 복습하는 습관이 되어 있었다. 누가 시켜서 하는 공부가 제 것이 되는 과정을 가까이서 본 것이다."),
+          P("같은 중학교 1학년의 다른 학생은 수업의 공기를 바꾸는 학생이었다. 유머가 있고 반응이 빨랐으며, 설명을 들으면 곧바로 응용할 줄 알았다. 나는 개념을 설명한 뒤 곧장 응용 문제로 넘어가는 방식을 택했다. 초반에 이해력이 좋았던 이 학생은 회차가 거듭될수록 후반에는 심화된 내용까지 무리 없이 소화하게 되었다. 학습의 폭이 넓어질수록 아이의 얼굴에 성취감이 번지는 것을 보는 일은 멘토로서 가장 기분 좋은 경험 중 하나였다."),
+          P("중학교 1학년의 또 다른 학생은 서글서글하게 잘 웃고 이야기를 끝까지 들어 주는 학생이었다. 나는 시험 대신 대화로 이해했는지를 확인했다. 아이가 편안한 마음으로 모르는 것을 모른다고 말할 수 있는 분위기에서, 설명한 내용이 제대로 닿았는지를 자연스럽게 점검할 수 있었다. 이 학생은 수업을 성실하게 듣고 따라왔고, 무엇을 맡겨도 해낼 것 같다는 믿음을 주는 아이로 스물네 번을 마쳤다."),
+          P("고등학교 2학년 학생은 차분하고 안정된 학생이었다. 지문을 읽는 목소리가 또박또박했고, 읽는 것이 정확하니 이해도 흔들림이 없었다. 나는 그 차분함을 고치려 하지 않았다. 지문 독해와 내용 이해에 수업의 무게를 두어 학생의 강점을 더 단단하게 하는 쪽으로 갔다. 약속한 시간을 철저히 지키고 예의 바른 태도를 한결같이 유지한 이 학생 덕분에, 수업은 처음부터 끝까지 안정된 리듬을 잃지 않았다. 학습 이해도가 고르게 올라간 것은 그 리듬이 만든 결과였다."),
+          H("셋. 멘토링이 내게 가르쳐 준 것", false, 'sec2'),
+          P("다섯 아이를 지나며 내가 얻은 것은 새로운 방법이 아니라 태도였다. 첫째, 하나의 방법이 다섯 명에게 통하는 일은 없다는 것이다. 개념 설명 뒤에 곧장 응용으로 가는 방식은 반응이 빠른 학생에게 맞았지만 말이 많던 학생에게는 이야기를 먼저 들어 주는 방식이 맞았고, 꾸준하던 학생에게는 매 회차의 점검과 복습이 맞았다. 가르치는 사람이 먼저 오래 보아야 한다는 말은 그래서 진실이다."),
+          P("둘째, 칭찬은 크고 화려할 필요가 없다는 것이다. 아이가 한 일을 정확하게 알아보는 것에서 칭찬은 시작된다. 지각하지 않았다는 것, 또박또박 읽었다는 것, 이야기를 끝까지 들어 주었다는 것. 그 작은 사실들을 정확히 말해 줄 때 아이는 자신이 보이고 있다고 느낀다. 매 보고서의 마지막에는 학생에게 전하는 응원 한마디를 쓰는 칸이 있었다. 형식적으로 채울 수도 있는 칸이었지만 나는 그 몇 줄에 가장 오래 시간을 들였다. 아이마다 다른 문장이 나와야 했기 때문이다. 그 칸을 채우려면 한 사람을 정말로 보고 있어야 했고, 덕분에 나는 스물네 번의 수업 내내 눈을 뜨고 있을 수 있었다."),
+          P("셋째, 기다림은 아무것도 하지 않는 일이 아니라는 것이다. 기다림은 아이가 스스로 움직일 자리를 비워 두는 가장 적극적인 일이다. 말이 많던 학생이 스스로 돌아오기까지, 꾸준하던 학생의 복습이 습관이 되기까지, 반응이 빠르던 학생의 이해가 심화로 이어지기까지 필요했던 것은 더 많은 설명이 아니라 더 긴 시간이었다. 서두르지 않는 법을 나는 아이들에게서 배웠다."),
+          P("넷째, 가르치는 사람도 매 회차 같은 자리에 머물러 있을 수 없다는 것이다. 스물네 번의 수업을 하는 동안 나는 설명하는 사람에서 질문하는 사람으로, 이끄는 사람에서 기다리는 사람으로 조금씩 옮겨 갔다. 처음에는 불편했던 침묵이 어느새 수업에서 가장 중요한 시간이 되어 있었다. 아이가 생각하는 동안의 침묵, 대답을 고르는 동안의 침묵 속에서 진짜 배움이 일어난다는 것을 알게 되었다."),
+          Q("멘토링이 바꾼 것은 아이들의 내일만이 아니었다. 아이들을 기다리는 동안, 나의 오늘이 먼저 조금씩 바뀌었다."),
+          H("맺으며", false, 'sec3'),
+          P("이번 공모전의 제목은 서로의 내일을 바꾼다고 말한다. 나는 그 말이 맞다고 생각한다. 다만 순서는 내가 예상했던 것과 달랐다. 내가 아이들에게 건넨 시간만큼, 아니 그보다 더 많은 것을 아이들이 내게 건네주었다. 들어 주는 법, 기다리는 법, 평범함의 무게를 알아보는 눈을 나는 다섯 아이에게서 얻었다."),
+          P("멘토링이 끝난 지금도 나는 이따금 화면 속에서 마주 앉았던 다섯 아이의 얼굴을 떠올린다. 아이들이 앞으로 어떤 길을 걷게 될지 나는 모른다. 다만 스물네 번의 수업에서 나눈 시간이 아이들이 걷는 길 어딘가에서 작은 힘이 되기를 바란다. 그리고 이런 시간을 가능하게 해 준 멘토링 사업과, 곁에서 애써 주신 모든 분께 깊이 감사드린다.")
+        ],
+        toc: [
+          { label: '하나. 가장 보람 있었던 순간, 끊지 않고 들어 준 시간', href: '#sec0' },
+          { label: '둘. 변화와 성장을 곁에서 지켜본 이야기들', href: '#sec1' },
+          { label: '셋. 멘토링이 내게 가르쳐 준 것', href: '#sec2' },
+          { label: '맺으며', href: '#sec3' }
+        ],
+        recs: []
+      },
+      {
+        g: 8, tier: '장려상', name: '조O동', title: '한 문제를 푸는\n세 가지 방법', tagline: '초등학생 세 명과 함께한 수학, 국어 멘토링', stroke: '#F7A998', strokeOp: 0.7,
+        blocks: [
+          P("올해 5월부터 8월까지 국방부 온라인 교육멘토링에서 초등학생 세 명을 만났습니다. 두 학생과는 수학을, 한 학생과는 국어를 공부했습니다. 모두 화면 너머로 만나는 수업이었습니다. 첫 수업을 앞두고 저는 자기소개 발표 자료를 만들며 어떻게 하면 아이들과 가까워지고 아이들에게 의미 있는 시간을 선물할 수 있을지 고민했습니다. 넉 달이 지나고 돌아보니 제가 가장 많이 배운 것은 아이마다 다른 문을 찾는 법이었습니다.", '', true),
+          H("캠 앞에 든 물건 두 개", false, 'sec0'),
+          P("수학을 함께한 한 학생은 멘토링 초반에 어머님과 함께 수업에 들어왔습니다. 학부모님 앞에서 설명하려니 저도 처음에는 긴장이 됐습니다. 멘토링 중반부터 이 학생은 자기 방에서 혼자 수업에 들어오기 시작했습니다. 옆에서 챙겨 주는 사람이 없어도 스스로 접속해 끝까지 수업을 듣는 모습이 대견했습니다. 특히 계산 문제 앞에서는 누구보다 집중했습니다."),
+          P("하지만 수업이 늘 순탄하지만은 않았습니다. 학교에서 아직 배우지 않은 '합동' 개념을 설명하던 날 학생의 시선이 자꾸 화면 밖으로 향했습니다. 말로 하는 설명이 닿지 않는다는 걸 알았습니다. 그래서 책상 위 물건 두 개를 캠 앞에 들고 겹쳐 보였습니다. 모양과 크기가 같으면 완전히 포개진다는 것을 눈으로 보여 주자 학생이 다시 화면을 보았습니다. 그날 저는 온라인 수업에서는 제 캠 화면이 칠판이자 학생의 관심을 끌어오는 도구라는 것을 배웠습니다. 후반에는 개념 설명이나 오답 풀이에서 집중이 흐트러지는 날도 있었지만 처음 함께 정한 '교재 한 권 끝내기'라는 목표는 끝까지 지켰습니다."),
+          H("정답 다음의 질문", false, 'sec1'),
+          P("또 다른 수학 멘티는 처음부터 개념이 단단했습니다. 암산이 빠르고 공책에 풀이를 꼼꼼히 적었습니다. 이 학생에게는 정답을 맞히는 것보다 다른 길이 있다는 걸 보여 주고 싶었습니다. 한 문제를 풀고 나면 \"다른 방법으로도 풀 수 있을까?\"라고 물었습니다. 미지수를 쓰는 중학교 방식도 살짝 맛보게 했습니다. 어려워서 지루해할까 걱정했는데 이 학생은 흥미롭다는 듯 풀이 과정을 공책에 옮겨 적었습니다. 늘 웃는 얼굴로 들어오는 친구라 그 수업 시간이 기다려졌습니다. 이미 잘하는 아이에게는 정답을 확인해 주는 것보다 다음 단계를 보여 주는 것이 가르치는 일이라는 걸 이 학생과의 수업에서 배웠습니다."),
+          H("무표정 뒤에 있던 이야기", false, 'sec2'),
+          P("국어를 함께한 학생은 처음에 무표정했고 조금 차갑게 느껴졌습니다. 교재의 개념을 그대로 설명하면 반응이 없었습니다. 그래서 단어 하나를 설명할 때도 학생이 겪었을 법한 일상 장면을 예로 들었습니다. 그러자 학생이 다른 예시를 들며 되묻기 시작했습니다. 어느새 수업을 시작하면 지난주에 있었던 일을 먼저 꺼냈고 학교생활과 고민은 물론 관심 있는 과학 이야기까지 나눴습니다. 국어 시간이니 교재 개념도 중요했지만 사람과 대화하는 습관을 만드는 것도 국어 공부라고 생각했습니다. 세 친구 중 저와 가장 많은 대화를 나눈 것도 이 학생이었습니다."),
+          P("그런데 멘토링 후반에 이 학생이 수업에 들어오지 않는 날이 늘었습니다. 수업 일정을 다시 안내하고 여러 번 연락을 드렸지만 답을 듣지 못했고 결국 마지막 인사를 나누지 못한 채 멘토링이 끝났습니다. 가장 많이 이야기를 나눈 친구와 인사 없이 헤어진 일은 지금도 마음에 남아 있습니다. 이 일로 멘토가 할 수 있는 일과 할 수 없는 일이 있다는 것을 알게 됐습니다. 제가 할 수 있는 것은 약속한 시간에 준비해서 기다리고 전하고 싶은 말을 미루지 않는 것이었습니다. 그래서 지금은 매 수업이 마지막일 수도 있다고 생각하고 칭찬과 응원은 그날 바로 전하려고 합니다."),
+          H("아이들에게 하던 말이 저에게 필요했습니다", false, 'sec3'),
+          P("보고서를 다시 읽어 보니 세 친구에 대해 쓴 문장에 같은 말이 반복됩니다. 한 문제를 한 가지가 아닌 여러 방법으로 풀 수 있다는 말입니다. 아이들에게 하던 이 말이 사실 저에게 필요한 말이었습니다. 같은 화면과 같은 수업 시간이었지만 세 친구에게 통한 방법은 모두 달랐습니다. 수학을 함께한 첫 번째 학생에게는 캠 앞에 든 물건이 통했습니다. 또 다른 수학 멘티에게는 정답 다음의 질문이었고, 국어를 함께한 학생에게는 대화였습니다. 넉 달 동안 저는 준비한 설명이 통하지 않을 때 다른 방법을 찾는 법을 익혔습니다."),
+          P("완료보고서 마지막 칸에는 아이들 모두에게 \"멘토 형과 함께한 시간이 좋은 추억으로 남았으면 좋겠다\"고 적었습니다. 그런데 돌아보면 그 시간이 가장 크게 남은 사람은 저였는지도 모릅니다. 아이들의 작은 변화를 지켜보며 누군가를 가르친다는 일이 무엇인지 배웠고 그 과정에서 저도 함께 자랐습니다. 이번 멘토링은 아이들만큼이나 저에게도 굉장히 의미 있는 시간이자 성장한 시간이었습니다.")
+        ],
+        toc: [
+          { label: "캠 앞에 든 물건 두 개", href: '#sec0' },
+          { label: "정답 다음의 질문", href: '#sec1' },
+          { label: "무표정 뒤에 있던 이야기", href: '#sec2' },
+          { label: "아이들에게 하던 말이 저에게 필요했습니다", href: '#sec3' }
+        ],
+        recs: []
+      },
+      {
+        g: 9, tier: '장려상', name: '최O성', title: '가르치고 싶은 마음이,\n가르치는 기쁨이 되기까지', tagline: '중학생 네 명과 함께한 국어, 영어 멘토링', stroke: '#F7A998', strokeOp: 0.7,
+        blocks: [
+          { ...Q("“수업이 재미있어요.”"), id: 'sec0', mt: 0 },
+          { ...P("멘토링을 하며 들었던 말 가운데 가장 기뻤던 말이다. 내가 준비한 수업을 학생이 즐겁게 받아들였다는 사실이 뿌듯했고, 다음 수업도 잘 준비하고 싶다는 마음이 들었다. 짧은 한마디였지만, 내게는 가르치는 기쁨을 구체적으로 느끼게 해 준 말이었다."), mt: 44 },
+          P("지난 5월부터 8월까지 국방부 온라인 교육멘토링을 통해 네 명의 중학생을 만났다. 세 명과는 국어를, 한 명과는 영어를 공부했다. 교직이수를 준비했을 만큼 교육에 관심과 애정이 있었던 나에게, 학생들과 직접 만나 배움을 함께할 수 있는 소중한 기회였다."),
+          P("네 학생은 저마다 다른 방식으로 수업에 참여했다. 적극적으로 자신의 생각을 표현하는 학생도 있었고, 조심스럽게 반응하는 학생도 있었다. 표현하는 방식에는 차이가 있었지만, 모두 배우는 과목에 흥미를 가지고 있다는 점이 반가웠다. 그 관심을 수업 안에서 잘 이어 주고 싶었다."),
+          P("수업 전에는 늘 짧게 근황을 나누었다. 나는 그 시간이 즐거웠다. 국어와 영어를 함께 공부하는 사이이면서, 서로의 일상을 조금씩 알아 가는 사이가 된다는 느낌이 좋았다. 학생의 이야기를 듣고 내 이야기도 건네다 보면, 화면을 통해 만나는 수업에도 친근함이 쌓였다. 멘토링을 떠올리면 수업 내용과 함께 그 짧은 대화들이 기억나는 이유다."),
+          P("물론 마음만으로 수업이 잘 이루어지는 것은 아니었다. 화상통화로 설명하다 보면 학생이 어느 부분을 어려워하는지 정확히 파악하기 어려웠다. 같은 공간에 있다면 풀이 과정을 곁에서 보거나 교재의 한 부분을 바로 짚어 줄 수 있을 텐데, 화면을 사이에 두고는 설명이 충분히 전달되었는지 판단하기 어려운 순간이 있었다. 내가 아는 내용을 말로 풀어내는 것과, 학생이 이해할 수 있도록 전달하는 것 사이에는 거리가 있었다."),
+          P("그 거리를 줄이기 위해 따로 그림 자료를 준비하는 등 설명 방법을 고민했다. 말로만 전달했을 때 막막할 수 있는 내용을 눈으로도 확인할 수 있도록 돕고 싶었다. 온라인이라는 환경 안에서 무엇을 더 준비할 수 있을지 생각하는 과정은 내게도 공부가 되었다. 수업 준비의 기준에 ‘무엇을 설명할 것인가’와 함께 ‘어떻게 보여 주면 이해하기 쉬울까’라는 질문이 더해졌다."),
+          P("그렇게 준비한 수업에서 학생이 재미있다고 말해 주었을 때, 그 말이 더욱 기뻤다. 준비하면서 했던 고민과 노력이 학생에게 닿았다는 느낌이 들었다. 원래 가지고 있던 과목에 대한 관심을 이어 가고, 조금 더 즐겁게 공부하는 데 내가 보탬이 될 수 있다는 사실이 뿌듯했다."),
+          P("이번 멘토링을 통해 교육에 대한 나의 관심도 한층 구체적으로 바뀌었다. 이전에는 학생을 가르치는 일을 해 보고 싶었다면, 이제는 실제 수업에서 무엇이 어렵고 어떤 순간이 기쁜지 이야기할 수 있게 되었다. 이해하고 있는지 알기 어려워 고민했던 순간, 더 잘 설명하고 싶어 자료를 준비했던 시간, 수업이 재미있다는 말을 듣고 기뻤던 마음이 내 경험으로 남았다."),
+          P("학생들은 내게 설명을 들었지만, 나 역시 학생들의 반응을 통해 배웠다. 수업을 준비할 이유와 더 잘 전달하고 싶은 마음, 그리고 누군가의 배움에 함께하는 즐거움을 얻었다."),
+          P("앞으로도 교육에 대한 관심을 이어 가는 동안 이 경험을 자주 떠올릴 것 같다. 화면 너머에서 수업을 재미있어하던 학생들과, 그 말을 듣고 다음 수업을 준비하던 나의 모습을. 네 학생과 함께한 시간은 가르치는 일에 품고 있던 애정을 실제 경험으로 채워 준 소중한 시간이었다.")
+        ],
+        toc: [
+          { label: '수기', href: '#sec0' }
+        ],
+        recs: []
+      },
+      {
+        g: 11, tier: '장려상', name: '허O영', title: '수학을 가르치며,\n학생과 함께 성장한 경험', tagline: '초등학교 3, 4학년 세 명과 함께한 수학 멘토링 72회', stroke: '#F7A998', strokeOp: 0.7,
+        blocks: [
+          P("올해까지 3년동안 수학교육과에 재학하며 학생들을 가르치는 교사가 되겠다는 목표를 가지고 있었지만, 실제 학생들을 만나 수업을 진행하는 경험은 교과서와 강의실에서 배우는 것과는 또 다른 의미이다. 처음 멘토링을 하게 된 계기는 내년에 교생실습 나가기전에 학생들을 만나서 가르치는 경험을 길러보고자 도전하게 되었다. 멘토링 활동에서는 초등학교 4학년 학생 2명과 3학년 학생 1명, 총 3명의 학생을 대상으로 수학 과목을 지도하였다. 학생 한 명당 24회차씩, 총 72회차에 걸쳐 멘토링을 진행하며 단순히 수학 지식을 전달하는 것을 넘어 학생 개개인의 실력과 학습량에 따라 지식을 받아들이는 시간이 다르기에 학생마다 다르게 가르쳐야한다는 것을 직접 배우고 느끼게 된 활동이였다고 생각한다.", 'sec0', true),
+          P("처음에는 학생들에게 수학 개념을 정확하고 쉽게 설명하는 것이 가장 중요하다고 생각했다. 하지만 실제로 멘토링을 진행하면서 같은 수학 내용이라도 학생마다 이해하는 속도와 방식이 다르다는 것을 느꼈다. 특히 초등학교 3학년 학생과 4학년 학생은 학습 수준과 사고방식에서 차이가 컸기 때문에 동일한 설명 방식을 적용하기 어려웠다. 3학년 학생에게는 기초적인 개념을 반복해서 설명하고 구체적인 예시를 활용하는 것이 중요했으며, 4학년 학생들에게는 단순히 문제를 푸는 방법을 알려주는 것보다 문제를 해결하는 과정과 원리를 이해하도록 돕는 것이 필요했다. 또한 같은 4학년이라고 해도 학생마다 배우는 재미와 다음 회차까지의 숙제에 대한 태도가 달랐기 때문에 시작은 같았지만 학생들이 받아드리는 속도가 다르다는 것을 알게 되었다. 이를 통해 좋은 수업은 교사가 알고 있는 내용을 많이 전달하는 수업이 아니라, 학생이 이해할 수 있는 방식으로 내용을 재구성하는 수업이라는 사실을 깨달았다."),
+          P("멘토링을 진행하면서 가장 보람을 느꼈던 순간은 학생들이 처음에는 어려워했던 문제를 스스로 해결하거나, 이전보다 자신감 있게 수학 문제에 도전하는 모습을 보았을 때였다. 때로는 같은 내용을 여러 번 설명해도 학생이 쉽게 이해하지 못하는 경우가 있었고, 준비한 방식대로 수업이 진행되지 않아 고민하기도 했으며 시간조절을 잘못하여 학생에게 많은 양의 과제를 줄 수 밖에 없는 상황에는 속상하기도 하였다. 하지만 이러한 경험을 통해 학생의 입장에서 생각하고, 설명 방법을 바꾸거나 새로운 예시를 제시하는 등 끊임없이 고민하는 태도가 중요하다는 것을 배웠다. 학생의 작은 변화와 성취를 함께 기뻐하면서 가르치는 사람에게도 기다림과 격려가 필요하다는 사실을 알게 되었다. 학생 개개인의 속도가 다르기에."),
+          P("이번 활동은 학생들을 위한 시간이기도 하였지만 나 자신을 돌아보는 계기가 되기도 했다. 이전에는 수학을 잘 이해하고 있는 것과 다른 사람에게 수학을 잘 가르치는 것이 크게 다르지 않다고 생각했다. 그러나 멘토링을 통해 내가 알고 있는 내용을 학생의 수준에 맞게 설명하는 일은 또 다른 능력이 필요하다는 것을 느꼈다. 특히 학생이 이해하지 못했을 때 학생의 부족함으로 생각하기보다 나의 설명 방식에 부족한 점은 없었는지 먼저 돌아보게 되었다. 예를 들어 도형을 설명할 때 학생이 이해하지 못하는 경우 실생활에서 직접 찾아보게 하였으며, 길이 단위를 설명할 때 mm,cm,m,km의 단위를 이해하지 못하는 경우에도 손톱의 길이, 학생의 키, 운동장의 길이 등의 실생활을 활용한 수업을 구성해본 활동을 통해 예비교사로서 교사에 한발 더 가까워지게 된 계기가 되었다고 생각한다. 이는 앞으로 교사가 되었을 때에도 반드시 갖추어야 할 태도이다."),
+          P("총 72회차의 멘토링은 학생들에게 수학을 가르치는 시간이면서 동시에 예비 교사인 내가 배워가는 시간이었다. 세 명의 학생과 함께한 경험은 학생마다 서로 다른 배움의 속도와 방식이 존재한다는 사실을 깨닫게 해주었고, 학생 한 명 한 명을 이해하려는 노력이 좋은 교사의 출발점이라는 것을 알려주었다. 앞으로도 학생의 눈높이에서 생각하고, 어려움을 함께 고민하며, 작은 성장에도 진심으로 기뻐할 수 있는 교사가 되고 싶다. 이번 멘토링에서 쌓은 72번의 경험을 소중히 간직하며, 학생과 함께 성장하는 교사가 되기 위해 끊임없이 노력할 것이다.")
+        ],
+        toc: [
+          { label: '수기', href: '#sec0' }
+        ],
+        recs: []
+      },
+      {
+        g: 12, tier: '장려상', name: '이O현', title: '“이것이 가치 있는 일인가?”라는 질문에\n아이들이 건넨 가장 완벽한 대답', tagline: '초등학교 3학년 네 명과 함께한 국어, 영어 멘토링', stroke: '#F7A998', strokeOp: 0.7,
+        blocks: [
+          H("“이것이 가치 있는 일인가?”라는 질문에서 시작된 만남", true, 'sec0'),
+          P("한창 더 열심히 살아야겠다는 생각을 하던 차에, 교육 기회가 부족한 아이들과 함께하는 ‘국방부 온라인 교육멘토링’을 알게 되었습니다. 평소 아이들을 워낙 좋아하기도 하고, 이왕이면 의미 있는 활동을 하고 싶어서 망설임 없이 지원했어요."),
+          P("저는 무슨 일을 하든 “이것이 가치 있는 일인가?”라는 질문을 꼭 던지는데요. 저로 인해 다른 존재가 조금이라도 더 나은 방향으로 변화할 때 엄청난 보람을 느끼고, 그 과정을 통해 저 역시 함께 성장한다고 느끼는 것 같아요. 멘토링도 이런 가치 있는 경험이 될 것 같아 시작했습니다."),
+          P("아직 어린 초등학교 3학년 아이들과 함께하는 멘토링이다 보니, 딱딱한 지식 전달보다는 공부 자체에 흥미를 느끼게 해주는 것을 최우선으로 했습니다. 국어 3명, 영어 1명, 총 네 명의 아이들을 맡았는데 볼 때마다 성격도 성향도 다 달라서 참 신기했어요. ‘기질과 환경 중 어떤 게 성격 형성에 더 큰 영향을 줄까?’ 하고 혼자 궁금해할 때도 많았답니다."),
+          H("‘문법’이라는 낯선 세계를 처음 열어주는 막중한 책임감", false, 'sec1'),
+          P("그중에서도 영어 수업을 맡은 아이는 부모님께서 영문법을 희망하셔서, 제가 ‘문법’이라는 개념을 처음 알려주는 사람이 되었는데요. 아직 국어에서도 문법을 안 배운 상태라 문법이라는 것 자체를 처음 알려주게 된 건데, 순간 막중한 책임감이 느껴지더라고요."),
+          P("처음 문법 진도를 나갔을 때 아이가 영단어도, 개념도 너무 어려워해서 그때부터 방향을 바꿨어요. 단어부터 차근차근 살펴보고, 배운 개념을 계속 복습하면서 아이 속도에 맞춰 진행했답니다. 아이가 잘 모른다는 이유로 자신감을 잃을까 봐 매시간 ‘칭찬 폭탄’을 쏟아붓기도 했어요."),
+          P("사실 저도 초등학교 3학년 때 학원에서 처음 문법을 배우면서 낯선 개념들에 잔뜩 의기소침했던 기억이 있었거든요. 이 아이는 저처럼 주눅 들지 않았으면 하는 마음에 더 세심하게 챙기게 되었어요."),
+          H("“수업 안 끝났으면 좋겠어요” 아이들이 건넨 뜻밖의 선물", false, 'sec2'),
+          P("멘토링은 진행하면 할수록 제가 아이들 덕분에 힘을 얻어가는 즐거운 시간이었어요. 처음에는 대답도 잘 안 하고 의욕이 없어 보이던 아이가 있었는데, 한 번은 수업이 끝날 무렵 이런 말을 하더라고요."),
+          { ...M("멘티: “선생님, 수업 안 끝났으면 좋겠어요.”"), mt: 32 },
+          { ...M("멘토: “왜요?”"), mt: 10 },
+          { ...M("멘티: “재밌어서요~”"), mt: 10 },
+          P("그 말을 듣고 정말 큰 감동을 받았어요. 비록 그날 안 끝났으면 좋겠다고 모든 질문에 “모르겠어요”라고 대답하긴 했지만, 너무 귀여워서 봐주기로 했답니다."),
+          P("어느 날은 빨간 옷을 입었다며 왕 모자까지 쓰고 화면 앞에 나타나 자랑을 하더라고요. 제가 “우와, 진짜 왕 됐네! 너무 멋있다!” 하고 한껏 칭찬해 주니 세상 신나하던 모습이 아직도 눈에 선해요. 이 아이는 역사를 너무너무 좋아해서 수업 중간마다 저한테 역사 퀴즈를 내곤 했는데, 덕분에 저까지 덩달아 역사 공부를 하게 되었어요."),
+          P("멘토링이 끝나고 부모님께 받은 문자에서도 너무 귀여운 포인트가 있었는데요."),
+          { ...M("“우리 ○○이가 선생님을 얼마나 좋아했는지 몰라요… 결강 있을 땐 울며… 나 선생님 좋은데… 이러면서”"), mt: 32 },
+          P("이렇게 보내주셔서 귀여움을 참을 수 없었답니다. 며칠 뒤에도 강아지를 좋아하는 저에게 강아지 사진을 보내줘야 한다고 했다면서 반려견 사진을 보내주셔서 더욱 감동을 받았어요."),
+          H("제가 찾은 가장 빛나는 ‘거물’", false, 'sec3'),
+          P("또 다른 아이와 어휘 공부를 하던 날에는 마음이 뭉클해지는 순간도 있었어요. ‘거물’이라는 단어를 알려주던 때였죠."),
+          { ...M("멘토: “어떤 분야에서 아주 큰 영향을 주는 사람을 ‘거물’이라고 해요~”"), mt: 32 },
+          { ...M("멘티: “저 거물 찾았어요.”"), mt: 10 },
+          { ...M("멘토: “누군데요?”"), mt: 10 },
+          { ...M("멘티: “선생님이요.”"), mt: 10 },
+          P("아이의 순수한 한마디에 또 한 번 벅찬 감동을 느꼈습니다."),
+          { ...P("작은 도움을 주고 싶어서 시작한 멘토링인데, 돌아보면 제가 아이들에게서 받은 게 훨씬 더 많았네요. 아이들의 해맑은 에너지와 작은 변화들이 모여 제 하루까지 가득 채워 준 가치 있는 시간이었습니다."), mt: 56 }
+        ],
+        toc: [
+          { label: "“이것이 가치 있는 일인가?”라는 질문에서 시작된 만남", href: '#sec0' },
+          { label: "‘문법’이라는 낯선 세계를 처음 열어주는 막중한 책임감", href: '#sec1' },
+          { label: "“수업 안 끝났으면 좋겠어요” 아이들이 건넨 뜻밖의 선물", href: '#sec2' },
+          { label: "제가 찾은 가장 빛나는 ‘거물’", href: '#sec3' },
+          { label: '함께한 기록', href: '#record' }
+        ],
+        recs: [
+          { src: './assets/f94fedfa86b0ae4b69a6a46eea4c90b2.jpg', alt: '멘토가 노트북 카메라 화면을 켜 둔 모습. 얼굴은 오렌지 그림으로 가림', cap: '화상 멘토링을 준비하던 화면' },
+          { src: './assets/adf0a1ade9316c50e9c99efd0ffff4f1.jpg', alt: '멘티가 선생님이 빨리 보고 싶다고 보내자 멘토가 선생님도 빨리 보고 싶다고 답한 메시지. 멘티의 대화명은 가림', cap: '멘티와 주고받은 메시지' },
+          { src: './assets/cd9d86fa1b305ef9fac9ecdb289df1d2.jpg', alt: '화상 수업 화면에 멘토와 학생이 나란히 보이는 모습. 얼굴은 레몬과 오렌지 그림으로, 이름은 검은색으로 가림', cap: '화상으로 만난 수업 시간' }
+        ]
+      },
+      {
+        g: 13, tier: '장려상', name: '배O연', title: '가르치러 들어갔다가\n열정을 배우다', tagline: '화면 너머 함께 자라난 우리의 내일', stroke: '#F7A998', strokeOp: 0.7,
+        blocks: [
+          P("처음 국방부 온라인 교육멘토링을 시작할 때만 해도, 나의 목표는 특별할 것이 없었다. 초등학교 6학년 국어 어휘 수업을 맡은 만큼, 멘티 학생이 중학교에 진학하기 전 어휘력의 중요성을 스스로 느낄 수 있도록 하는 것이 목표였다. 또 초등학생과 수업을 하는 만큼 수업 내용뿐만 아니라, 라포 형성도 중요하게 여겼다. 운이 좋게도 나의 방향성을 잘 실현할 수 있는 ○○ 학생을 멘티로 만난 것은 행운이었던 것 같다. 화면 너머로 만난 ○○ 학생은 내가 기대했던 것보다 훨씬 더 에너지가 넘치고, 하고 싶은 이야기가 많은 똑부러진 친구였다.", 'sec0', true),
+          P("○○ 학생은 이미 학교 성적도 우수하고 학습 의욕이 넘치는 똑똑한 학생이었다. 또 수업이 끝난 후까지, ○○ 학생의 입은 쉴 새가 없었다."),
+          { ...M("“선생님, 이거 보세요! 제가 제일 아끼는 비행기 모형이에요!”"), mt: 32 },
+          { ...M("“선생님, 저 어제 축구할 때 새 축구화 신었는데 진짜 잘 차져요!”"), mt: 10 },
+          P("미래의 파일럿을 꿈꾸며, 축구를 아주 좋아하는 ○○ 학생은 자기가 아끼는 축구공과 축구화, 비행기 장난감을 웹캠 가까이 들이밀며 눈을 반짝였다. 처음에는 ‘진도를 빨리 나가야 하는데 잡담이 너무 길어지면 어쩌지?’ 라는 조바심이 들기도 했다. 하지만 곧 깨달았다. 이 시간은 단순한 딴짓이 아니라, ○○ 학생이 나에게 마음을 열고 “선생님, 저랑 친해져요!” 하고 건네는 말이라는 것이 느껴졌다. 나는 조바심을 내려놓고 ○○ 학생의 이야기에 귀를 기울이기 시작했다. 장래희망인 파일럿과 좋아하는 축구를 주제로 대화를 나누며 충분히 웃고 공감하자, 긍정적인 변화가 함께 따라왔다. 유대감이 쌓일수록 수업 시간의 몰입도가 훨씬 높아졌고, 더 즐거운 수업을 진행할 수 있었다."),
+          { ...M("“선생님, 저 어제 ‘말해보카’ 앱에서 또 순위 갱신했어요!”"), mt: 32 },
+          P("○○ 학생은 공부 마저도 하나의 즐거운 자랑거리로 만들었다. 성적이 올랐다고 뿌듯해하며, 스스로 더 어려운 어휘를 배우고 싶어 했다. 나는 ○○ 학생의 높은 수준과 호기심을 채워주기 위해 기본 교재를 넘어 고난도 심화 어휘장을 함께 활용하기 시작했다. 단순히 낱말의 사전적 뜻을 외우는 것에 그치지 않았다. 한자어의 속뜻을 파헤치고, 유의어와 반의어를 스스로 추론해 보게 하며 하나의 단어에 대해 깊이 있는 분석을 진행했다. 또 새로운 단어를 ○○ 학생의 일상이나 꿈과 관련 지어 설명하곤 했더니, 더 쉽게 이해하고 더 나아가 능동적으로 놓칠 뻔한 부분까지 찾아내는 등의 모습을 보여주었다. 가끔은 수업 시간에 배운 어려운 한자어를 활용해 직접 예문을 만들어내며 나를 놀라게 했다."),
+          P("이 멘토링의 시간은 내게 가르치러 들어갔다가, 배우고 나온 시간이었다. 돌이켜보면, 이번 멘토링에서 가장 많이 성장한 사람은 ○○ 학생이 아니라 바로 나였던 것 같다. 아마 이 학생은 앞으로도 통통 튀는 에너지와 열정으로 학업을 훌륭하게 성취할 것이다. 그런데 오히려 내가 내 학업에는 정작 미흡한 점이 많고 성실하지 못했던 것 같다. 이런 내게 ○○ 학생이 보여준 순수한 학습 의지와 맑은 눈빛은 마음을 움직였다. 학습 외의 시간에도 때때로 문자로 자신의 공부 시간을 공유한다든가 특별한 일이 있으면 소식을 전하는 모습은 내가 수업이든, 나의 학업이든 대충 준비할 수 없게 했다. 이 친구의 학습 의지와 기대에 부응할 수 있도록 나 역시 예문을 하나 더 고민하고, 관심사와 엮을 수 있는 재미있는 퀴즈를 준비하곤 했다. 어린 멘티의 열정이 내 열정을 깨워준 것 같았다."),
+          P("무엇보다 아이들과 소통할 때 진짜 중요한 것이 무엇인지 몸소 배웠다. 온라인이라는 비대면 환경의 한계를 뛰어넘는 것은 화려한 교수법이 아니었다. 아이가 내미는 작은 축구공에 진심으로 감탄해 주는 경청, 그리고 틀려도 괜찮다고 웃어주는 따뜻한 유대감이었다. 마음의 문이 열려야 비로소 배움의 문도 열린다는 평범하지만 가장 중요한 사실을 이 멘토링을 통해 깨달았다."),
+          P("어느덧 멘토링이 마무리되었다. 화면 너머에서 비행기 모형을 흔들며 반갑게 인사하던 ○○ 학생의 모습이 아직도 생생하다. 이제는 단순한 낱말 암기를 넘어, 문맥 속 깊은 의미를 파악하고 자신의 생각을 조리 있게 표현하는 멋진 예비 중학생이 되어있을 것이다. 이번 멘토링 시간이 파일럿이라는 꿈을 가진 멘티에게, 든든한 활주로의 시작이 되었기를 바란다. 그리고 내게도 ○○ 학생과 함께했던 이 시간은, 진심으로 소통하고 함께 성장할 수 있게 해준 이정표로 남을 것 같다.")
+        ],
+        toc: [
+          { label: '수기', href: '#sec0' },
+          { label: '함께한 기록', href: '#record' }
+        ],
+        recs: [
+          { src: './assets/e2e215613a50a1ef9469213215bc8048.jpg', alt: '멘티가 웹캠 앞에 전투기 모형을 들어 보이는 화상 수업 화면. 얼굴은 나오지 않음', cap: '웹캠 가까이 내민 비행기 모형' },
+          { src: './assets/c4335bc23f8a38a833386e1d6ac0cb73.jpg', alt: '멘티가 웹캠 앞에 여객기 모형을 들어 보이는 화상 수업 화면. 얼굴은 나오지 않음', cap: '수업 중 보여 준 또 다른 비행기 모형' }
+        ]
+      },
+      {
+        g: 14, tier: '장려상', name: '이O주', title: '서툴렀던 나를\n선생님으로 만들어 준 아이들', tagline: '초등학교 5학년부터 고등학교 1학년까지 일곱 명과 함께한 멘토링', stroke: '#F7A998', strokeOp: 0.7,
+        blocks: [
+          P("처음엔 5명의 학생으로 시작했습니다. 그 5명과 수업을 마친 뒤에 2명이 더 합류해서, 결국 7명의 학생과 함께하게 되었습니다. 초등학생부터 고등학생까지, 과목도 성격도 다 다른 아이들이어서 매 수업이 설레기도 하고 긴장되기도 했습니다.", 'sec0', true),
+          P("사실 힘든 순간도 분명 있었습니다. 수업이 가능하다고 해놓고 시간이 되어도 들어오지 않는 학생이 있었고, 시간을 맞춰야 하는데 연락이 닿지 않아 혼자 한참 기다린 날도 있었습니다. 그럴 땐 내가 뭘 잘못하고 있나 싶어서 마음이 무거웠습니다. 그래도 그런 경우는 정말 소수였고, 대부분의 학생은 저와 즐겁게 수업해 주었습니다."),
+          P("초등학교 5학년 남학생과는 수학을 함께했습니다. 처음에는 답은 곧잘 말하는데 풀이 과정이 조금 허술했습니다. 그런데 회차가 쌓일수록 풀이가 점점 논리정연해지는 게 눈에 보였습니다. 그 변화를 옆에서 지켜보는 게 얼마나 뿌듯했는지 모릅니다. 열심히 풀이를 설명하던 그 모습이 지금 생각해도 참 귀엽습니다."),
+          P("중학교 2학년 남학생에게는 영어를 가르쳤습니다. 처음에는 발음도 많이 틀리고 해석도 어려워했습니다. 수업 때마다 단어시험을 보고 문장 해석 연습을 자주 했더니, 마지막 수업에서는 완벽하고 자신 있게 해석하는 모습을 보여 주었습니다. 그 순간 저도 모르게 웃음이 났습니다."),
+          P("같은 중학교 2학년 여학생은 처음부터 자기만의 공부법이 있고 영어 기본기도 갖춘 학생이었습니다. 저는 조금 더 잘할 수 있는 방법을 알려 주었을 뿐인데 바로 수업에 적용하는 모습이 대단했습니다. 몇 달 동안 함께하다 보니 수업 중에 소소한 일상 이야기를 주고받을 만큼 가까워졌습니다. 수업이 점점 선생님과 학생이 아니라 편한 대화처럼 느껴졌습니다."),
+          P("또 다른 중학교 2학년 남학생은 솔직히 제가 가르친 학생 중 가장 골머리를 앓게 했던 학생입니다. 지각도 잦았고 연락도 잘 안 됐고, 바로 전 시간에 알려 준 개념도 기억하지 못할 때가 많았습니다. 속상하고 막막한 날도 많았습니다. 그래도 포기하지 않고 수업을 이어 갔고, 결국 결석 없이 모든 회차를 끝냈습니다. 마지막 수업을 마쳤을 때의 뿌듯함은 오히려 이 학생과 가장 컸던 것 같습니다."),
+          P("고등학교 1학년 여학생은 수학을 배웠는데 진로에 대한 고민이 많았습니다. 진로에 대해 물어볼 때마다 제가 해 줄 수 있는 이야기를 전부 해 주려고 했습니다. 이 학생은 늘 밝고 명랑하게 수업에 참여해 줘서, 제가 오히려 힘을 얻었습니다. 정말 고마웠습니다."),
+          P("뒤늦게 합류한 두 학생은 앞의 다섯 명보다 함께한 시간이 짧았습니다. 둘 다 고등학교 1학년이었고 수학을 가르쳤습니다. 여학생은 개념을 알려 주면 금방 이해하고 문제도 잘 풀었습니다. 남학생은 개념을 알려 주면 그 원리까지 궁금해하는 탐구적인 학생이었습니다. 수학은 외워야 할 공식이 너무 많아서 부담되고 어렵다는 말을 듣고, 잘 외울 수 있는 팁을 알려 주기도 했습니다. 짧은 시간이었지만 그 안에서도 학생들이 성장하는 모습을 볼 수 있어서 의미 있었습니다."),
+          P("짧다면 짧고 길다면 긴 시간이었습니다. 저는 학생들에게 마지막 수업 때마다 이렇게 말했습니다. 지금까지 부족하고 서툴렀던 제 수업을 함께해 줘서 고맙다고요. 그런데 7명 모두가 저에게 오히려 수업을 함께해 줘서 고맙다고, 이제 끝나서 아쉽다고 말해 주었습니다. 그 말을 들었을 때 가슴이 벅차올랐습니다. 서툴러서 늘 미안했던 제 수업이 학생들에게는 괜찮은 시간이었다는 걸 알게 되었기 때문입니다."),
+          P("멘토링을 하기 전에는 내가 학생들에게 무언가를 가르쳐 주는 일이라고만 생각했습니다. 그런데 돌아보니 저는 가르치는 동안 학생들과 함께 성장하고 있었습니다. 어떻게 설명해야 더 잘 전달될지 고민하고, 학생마다 다른 방식으로 다가가는 법을 배우면서 저도 조금씩 더 나은 사람이 되어 갔습니다. 귀엽고 사랑스러웠던 7명의 학생들과의 시간은 저에게 정말 귀중하고 평생 잊지 못할 경험으로 남았습니다. 함께해 준 학생들에게 다시 한번 고맙다는 말을 전하고 싶습니다.")
+        ],
+        toc: [
+          { label: '수기', href: '#sec0' }
+        ],
+        recs: []
+      }
     ];
-    const recs = [
-      { src: './assets/def654cf7b04c638cd3a3d251f939321.jpg', alt: '삼각함수 문제를 풀이한 수학 수업 판서 화면', cap: '삼각함수 풀이를 함께 짚어 본 판서' },
-      { src: './assets/fd58b82e6e0485309834570c0635e9de.jpg', alt: '의문사 문장을 고쳐 쓴 영어 수업 교재 화면', cap: '의문사 문장을 고쳐 쓴 영어 수업' },
-      { src: './assets/ec592cb682093458cd0dfa62c849d183.jpg', alt: '진로에 맞춘 학습 전략을 정리한 표', cap: '진로에 맞춰 함께 세운 학습 전략' }
-    ];
+    let wi = works.findIndex((q) => q.g === this.state.w);
+    if (wi < 0) wi = 0;
+    const work = works[wi];
+    const A = this.all();
+    const nb = (k) => (A[k] && A[k].done ? A[k] : null);
+    const mk = (k) => { const x = nb(k); return x ? { name: x.name, flat: x.title, href: (x.board === 'Reader' ? '' : 'slides.dc.html') + '#w' + k } : { name: '', flat: '', href: '#top' }; };
+    const go = (k) => () => {
+      const x = nb(k);
+      if (!x) return;
+      if (x.board === 'Reader') {
+        // Same page: the link's #wN hash drives the switch (hashchange -> pick).
+        // Calling setState here re-renders before the browser follows the link,
+        // so it would follow the *new* next link and skip one entry.
+      } else {
+        try { window.localStorage.setItem('mentorW', String(k)); } catch (_) {}
+      }
+    };
+    const g = work.g;
+    const blocks = work.blocks, toc = work.toc, recs = work.recs;
     const n = recs.length;
     const i = this.state.rec;
-    const rec = { ...recs[i], count: (i + 1) + ' / ' + n };
-    const thumbs = recs.map((r, k) => ({
-      src: r.src,
-      label: '사진 ' + (k + 1) + ', ' + r.cap,
-      op: k === i ? 1 : 0.55,
-      mark: k === i ? 'block' : 'none',
-      pick: () => this.setState({ rec: k })
-    }));
+    const rec = n ? { ...recs[i], count: (i + 1) + ' / ' + n } : { src: '', alt: '', cap: '', count: '' };
     return {
-      accentText: '#067F7C', deep, blocks, toc, rec, thumbs,
+      accentText: '#067F7C', deep, blocks, toc, rec, work, hasRecs: n > 0,
+      hasPrev: !!nb(g - 1), hasNext: !!nb(g + 1), prevW: mk(g - 1), nextW: mk(g + 1),
+      goPrev: go(g - 1), goNext: go(g + 1),
+      recThumbs: recs.map((r, k) => ({ src: r.src, label: '사진 ' + (k + 1), op: k === i ? 1 : 0.55, mark: k === i ? 'block' : 'none', pick: () => this.setState({ rec: k }) })),
       prev: () => this.setState({ rec: (i - 1 + n) % n }),
       next: () => this.setState({ rec: (i + 1) % n })
     };

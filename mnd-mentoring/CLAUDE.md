@@ -1,18 +1,18 @@
 # mnd-mentoring — 2026 국방부 온라인 멘토링 참여 수기 공모전 결과
 - lms/CLAUDE.md(상상이상 LMS 규칙)는 이 폴더에 적용하지 않는다. 이 폴더는 디자인 툴 원본(폰트 Noto Sans KR · Gaegu, 색, 레이아웃)을 그대로 따른다.
 - 주소: https://moonseunggyu.github.io/mnd-mentoring/ → index.html이 main.dc.html로 이동.
-- 화면 3개: main.dc.html(메인, 공모 개요 · 수상 멘토 16명), reader.dc.html(글로 된 수기 읽기), slides.dc.html(PPT 형식 수기 슬라이드 보기).
-- 디자인 툴 zip(601.zip 등)은 맨 위 `zip file/`에 두고 커밋하지 않는다. 반영할 때:
-  - 파일명은 영어 소문자로 바꾸고(Main.dc.html → main.dc.html, Reader → reader, Slides → slides), 페이지끼리 걸린 링크(href)도 같이 바꾼다.
+- 화면 3개: main.dc.html(메인, 공모 개요 · 수상 멘토 16명 · 마무리 · 푸터), reader.dc.html(글로 된 수기 12편), slides.dc.html(PPT 형식 수기 4편: 강O현 · 이O은 · 주O현 · 손O영).
+- 멘토 번호: 메인의 "수기 보러가기"는 `reader.dc.html#w0` ~ `slides.dc.html#w15`처럼 `#w번호`로 간다. 번호는 스크립트 `all()` 목록 순서(0 조O연 … 15 손O영)이고, reader·slides는 주소의 `#w번호`로 보여 줄 수기를 고른다.
+- 반영 이력: 601 처음 반영, 602 전체 반영(멘토별 수기), 603은 김O지 멘토(#w1) 함께한 기록 사진 3장 추가만 있어 reader의 그 recs 목록과 이미지 3개만 옮김.
+- 디자인 툴 zip(601.zip, 602.zip 등)은 맨 위 `zip file/`에 두고 커밋하지 않는다. 반영할 때:
+  - 파일명은 영어 소문자로 바꾸고(Main.dc.html → main.dc.html, Reader → reader, Slides → slides), 페이지끼리 걸린 링크(href, 스크립트 안 문자열 포함)도 같이 바꾼다.
   - `<head>`의 `<meta charset>` 바로 아래에 `<meta name="viewport" content="width=device-width, initial-scale=1">`를 넣는다.
-  - 스크립트 안에 `'/_blob/' + id` 이미지 경로가 생기면 GitHub Pages에서 깨지므로 `'./assets/' + id + 확장자`로 바꾼다(601에는 없음).
-  - `_runtime/`과 `assets/`는 zip에 든 것을 그대로 덮어쓴다. 이 폴더 전용이며 다른 폴더와 공유하지 않는다.
-- 원본에서 바꾼 것(새 zip을 반영할 때 이전 파일에서 옮겨 온다):
-  - 슬라이드 화살표(slides): 원본은 화살표가 슬라이드 + 숫자 + 썸네일 전체 높이의 가운데에 있어 처져 보인다. `.stage`와 이전·다음 버튼만 `<div style="position:relative">`로 감싸 슬라이드 세로 가운데에 맞춘다.
-  - 함께한 기록 사진(reader): 슬라이드 화면과 같은 배치로 바꾼다. `padding-left:308px`와 초록 붓칠 배경을 없애고 1040px 가운데 정렬, 16:9 흰 틀(`.stage`, 둥근 14px, 그림자), 사진은 `object-fit: contain`(세로 사진이 잘리지 않게), 슬라이드와 같은 화살표, 숫자 "1 / 3"(32px) 아래 설명(24px), 그 아래 썸네일 줄(`thumbs`, 누르면 그 사진, 지금 사진은 노란 밑줄). `<helmet>`에 `.th{cursor:pointer}`, `.th img{pointer-events:none}`.
-  - GNB(reader · slides): 원본은 메인에만 GNB가 있다. 메인의 `<header>`를 두 화면에도 넣고(로고 → main.dc.html, 메뉴 → main.dc.html#overview · #mentors, 수상 멘토에 aria-current="page"), 스크롤해도 위에 붙게 한다. slides 바깥 div의 `overflow:hidden`은 sticky를 막으므로 `overflow-x:clip`으로 바꾼다. reader는 GNB 높이(약 78px)만큼 목차 sticky `top:40px` → 118px, `scroll-margin-top:40px` → 110px.
-  - GNB 숨김(main · reader · slides 모두): 내리면 숨고 올리면 부드럽게 나타난다. `<header class="gnb">`, `<helmet>` 스타일 끝의 `.gnb`·`.gnb-hide`·`.toc-nav`·`html.gnb-off` CSS 6줄(0.45초 위로 밀기, 키보드 포커스가 들어오면 다시 보임, 움직임 줄이기면 애니메이션 없음), `setupGnb()`(componentDidMount 맨 앞에서 호출, 8px 넘게 움직였을 때만 방향 판단, GNB 높이 안쪽인 맨 위에서는 항상 보임)와 `componentWillUnmount()`를 옮겨 온다. reader 목차 `<nav>`에 `class="toc-nav"`를 달아, GNB가 숨으면 목차가 top 40px로 같이 올라간다.
-- 601 기준 원본 상태(디자인에서 아직 정해지지 않은 것):
-  - 수상 멘토 16명의 "수기 보러가기"는 모두 같은 예시 화면(reader = 조O연 멘토, slides = 이O은 멘토)으로 간다. 멘토별 수기 화면은 아직 없다.
-  - 장려상 손O영 멘토의 작품명이 "[작품명 확인 필요]"로 남아 있다.
-  - 모바일 전용 레이아웃이 없다(PC 1440px 기준 디자인).
+  - 스크립트 안에 `'/_blob/' + id` 이미지 경로가 생기면 GitHub Pages에서 깨지므로 `'./assets/' + id + 확장자`로 바꾼다(602까지는 없음).
+  - `_runtime/`과 `assets/`는 zip에 든 것으로 통째로 바꾼다(zip에 없는 옛 이미지는 지운다). 이 폴더 전용이며 다른 폴더와 공유하지 않는다.
+- 원본에서 바꾼 것(새 zip을 반영할 때 다시 적용한다):
+  - GNB(reader · slides): 원본은 메인에만 GNB가 있다. 메인의 `<header class="gnb">`를 복사해 두 화면의 본문 컨테이너(`max-width:1200px;… padding:40px 48px 120px`) 바로 앞에 넣는다(로고 → main.dc.html, 메뉴 → main.dc.html#overview · #mentors, 수상 멘토에 aria-current="page"). 메인에만 있는 `.gnb` 테두리 CSS 2줄(`.gnb{border-bottom…}`, `.gnb.on{…}`)도 넣는다. slides 바깥 div(`id="top"`)의 `overflow:hidden`은 sticky를 막으므로 `overflow-x:clip`으로 바꾼다. reader는 GNB 높이(약 78px)만큼 목차 sticky `top:40px` → 118px, `scroll-margin-top:40px` → 110px.
+  - GNB 숨김(main · reader · slides 모두): 내리면 숨고 올리면 부드럽게 나타난다. `<helmet>` 스타일 끝의 `.gnb`(transform + border-color 전환)·`.gnb-hide`·`.toc-nav`·`html.gnb-off` CSS 6줄(0.45초 위로 밀기, 키보드 포커스가 들어오면 다시 보임, 움직임 줄이기면 애니메이션 없음), `setupGnb()`(componentDidMount 맨 앞에서 호출, 8px 넘게 움직였을 때만 방향 판단, GNB 높이 안쪽인 맨 위에서는 항상 보임, 스크롤하면 `.on` 테두리)와 `componentWillUnmount()`를 renderVals 앞에 넣는다. reader 목차 `<nav>`에 `class="toc-nav"`를 달아, GNB가 숨으면 목차가 top 40px로 같이 올라간다.
+  - 수기 고르기(reader · slides): 원본은 디자인 툴용으로 localStorage(`mentorW`)를 먼저 보고 주소 `#w번호`는 나중에 본다. 실제 사이트에서는 주소가 먼저여야 하므로 `pick()`에서 순서를 바꾼다(주소 `#w번호` → 없으면 localStorage). 뒤로 가기에도 바뀌게 `window.addEventListener("hashchange", pick)`을 storage 리스너 다음 줄에 넣는다. 이전·다음 수기 링크(`mk`)의 href는 원본 `'#top'`/`'Slides.dc.html'` 대신 `'#w' + k` / `'slides.dc.html#w' + k`(slides는 반대)로 바꿔, 다른 화면으로 넘어갈 때도 주소만으로 그 수기가 열리게 한다. 같은 화면 안 이동일 때 `go()`의 `this.setState({ w: k … })`와 scrollIntoView 두 줄은 지운다(주소가 바뀌면 hashchange → pick이 바꿈). 남겨 두면 클릭 처리 중에 화면이 먼저 바뀌어 링크 주소가 그다음 수기로 바뀐 뒤 브라우저가 그 주소로 가서, 실제 마우스 클릭 때 한 편씩 건너뛴다(조O연에서 "다음: 김O지"를 누르면 신O윤이 열림). 스크립트로 `a.click()` 하는 테스트에서는 재현되지 않으니 실제 클릭(CDP Input.dispatchMouseEvent 등)으로 확인한다.
+  - 602부터 원본에 들어와 따로 고칠 필요 없는 것: 슬라이드 화살표 세로 가운데 정렬(`.stage`와 버튼을 `<div style="position:relative">`로 감쌈), reader 함께한 기록 사진을 슬라이드와 같은 1040px 가운데 16:9 흰 틀 + 썸네일 줄로 배치.
+- 새 zip에서 원본 문구(예: `pick()` 안 localStorage 줄, mk의 href, 본문 컨테이너 style)가 바뀌었으면 해당 자리를 직접 확인한다.
+- 원본 상태(디자인에서 정해지지 않은 것): 모바일 전용 레이아웃이 없다(PC 1440px 기준 디자인). reader·slides에는 메인 같은 푸터가 없다.
